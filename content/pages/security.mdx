@@ -20,10 +20,13 @@ If your organization requires a security review before adopting Shelf, the secti
 - Server-side database connections with standard authentication protocols
 
 ### Access Control
-- Single Sign-On (SSO) integration
-- Role-based access control
-- Organization-level permission management
+- **Single sign-on (SAML 2.0)** — identity-provider agnostic, with **Shibboleth**, **Microsoft Entra ID**, **Okta**, and **Google Workspace** supported as documented providers
+- **Group-to-role mapping** — Shelf roles (Administrator, Self service, Base) are driven by the groups your identity provider already maintains. Each role accepts one or more groups, matching is case-insensitive, and LDAP distinguished names are handled correctly. Where a user's groups map to more than one role, the higher role wins.
+- **Automatic user provisioning** — included with SSO at no extra charge
+- Role-based access control and organization-level permission management
 - User access managed through your identity provider
+
+SSO is available as an add-on on the [Team plan](/pricing) and is included with Enterprise. Setup is documented in our [SSO guide](/knowledge-base/sso-with-google-workspace).
 
 ## Compliance Alignment
 
@@ -34,6 +37,15 @@ We have designed our security practices to align with widely recognized complian
 - **GDPR** — Shelf infrastructure is EU-hosted: data in Frankfurt, Germany, and application servers in Amsterdam, the Netherlands. We process data in accordance with GDPR principles, including data minimization, purpose limitation, and the right to erasure.
 
 We do not yet hold formal third-party certifications for these standards. If your procurement or compliance team needs specifics, [reach out to us directly](/contact) — we are happy to provide detailed answers.
+
+### Procurement Documentation
+
+For institutional buyers whose procurement process requires standardized vendor documentation, Shelf maintains:
+
+- **HECVAT** — the Higher Education Community Vendor Assessment Toolkit, the standard security questionnaire used by universities and colleges.
+- **VPAT** — a Voluntary Product Accessibility Template documenting conformance with Section 508 and WCAG 2.1.
+
+Both are available under an Enterprise agreement. [Contact us](/contact) and we will share them with your procurement or compliance team.
 
 ## Monitoring & Response
 

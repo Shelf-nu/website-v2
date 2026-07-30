@@ -10,7 +10,7 @@ personas:
   - "operations"
 canonicalUrl: "/industries/education"
 date: "2025-01-01"
-updated: "2026-12-05"
+updated: "2026-12-21"
 image: "https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/education-ryan-jacobson.jpg"
 seo:
   title: "Asset Tracking Software for Education"
@@ -127,13 +127,41 @@ That's exactly what Shelf was built for. Schools like [Kansas City Art Institute
 
 ---
 
-## Compliance & Accessibility
+## Campus IT & Procurement
 
-Public universities and government-funded institutions often require vendors to demonstrate accessibility compliance before procurement can proceed.
+Equipment managers usually find Shelf first. Getting it adopted institution-wide means answering campus IT and procurement. Here is what those teams ask.
 
-Shelf maintains a **Voluntary Product Accessibility Template (VPAT)** documenting conformance with Section 508 and WCAG 2.1 standards. If your institution requires a VPAT, accessibility documentation, or has questions about ADA compliance, reach out directly:
+### Single sign-on with your identity provider
 
-**[Request VPAT or Accessibility Documentation →](mailto:carlos@shelf.nu?subject=VPAT%20%2F%20Accessibility%20Documentation%20Request&body=Hi%20Carlos%2C%0A%0AI%27m%20evaluating%20Shelf%20for%20our%20institution%20and%20need%20accessibility%20documentation%20(VPAT%2C%20Section%20508%2C%20WCAG%202.1).%0A%0AInstitution%3A%20%0ARole%3A%20%0A%0AThanks!)**
+Shelf's SSO brokers **SAML 2.0** and is identity-provider agnostic. **Shibboleth**, **Microsoft Entra ID**, **Okta**, and **Google Workspace** are all supported as documented providers — Shibboleth is the standard across research and education institutions.
+
+Roles come from the groups your IdP already maintains. Each Shelf role (Administrator, Self service, Base) accepts one or more group names, so faculty, staff, student, and departmental affiliations can each resolve to the right level of access. Matching is case-insensitive and handles LDAP distinguished names correctly. Automatic user provisioning is included, so accounts are created on first sign-in.
+
+SSO is an add-on on the [Team plan](/pricing) and is included with Enterprise. Setup is documented in our [SSO guide](/knowledge-base/sso-with-google-workspace).
+
+### One workspace per school, department, or site
+
+Many institutions run a separate workspace for each department — media, theatre, athletics, IT, science labs — so each manages its own inventory, users, and permissions independently. Staff can belong to several workspaces, so people who work across departments only need one account. Several workspaces can be combined onto a single annual invoice or purchase order.
+
+See: [Workspaces](/features/workspaces)
+
+### Purchasing, POs, and non-profit pricing
+
+Registered non-profit organizations, including non-profit schools and universities, receive **10% off the Team plan, all add-ons, and SSO** on annual billing. We invoice against purchase orders and can put multiple workspaces on one annual invoice.
+
+The Team plan includes a free 7-day trial with no credit card required. If you are going through a procurement cycle and need longer to evaluate, [contact us](/contact) and we will extend it.
+
+### Security review
+
+Our [security page](/security) documents infrastructure, encryption, access control, data residency, and compliance posture — written for IT and procurement reviews. Shelf is also open source, so campus IT can audit the codebase directly or self-host if institutional policy requires on-premises data storage.
+
+### Compliance & accessibility documentation
+
+Public universities and government-funded institutions often require vendors to demonstrate accessibility and security compliance before procurement can proceed.
+
+Shelf maintains a **HECVAT** (Higher Education Community Vendor Assessment Toolkit) and a **Voluntary Product Accessibility Template (VPAT)** documenting conformance with Section 508 and WCAG 2.1 standards. Both are provided under an Enterprise agreement. To request them, or for questions about ADA compliance, reach out directly:
+
+**[Request HECVAT, VPAT, or Compliance Documentation →](mailto:carlos@shelf.nu?subject=HECVAT%20%2F%20VPAT%20%2F%20Compliance%20Documentation%20Request&body=Hi%20Carlos%2C%0A%0AI%27m%20evaluating%20Shelf%20for%20our%20institution%20and%20need%20compliance%20documentation%20(HECVAT%2C%20VPAT%2C%20Section%20508%2C%20WCAG%202.1).%0A%0AInstitution%3A%20%0ARole%3A%20%0A%0AThanks!)**
 
 ---
 
