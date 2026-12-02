@@ -3,7 +3,7 @@ title: "Alternative Barcodes (Barcode, Datamatrix, QR Code)"
 description: "Learn about Shelf's alternative barcode feature that extends beyond standard QR codes, enabling organizations to integrate multiple barcode formats into their asset tracking systems."
 category: "Assets"
 date: "2024-06-01"
-updated: "2026-11-19"
+updated: "2026-12-02"
 layout: "knowledge-base"
 ---
 
@@ -40,7 +40,14 @@ The barcode is generated and saved immediately. It appears in the **Barcodes** s
 
 ![Add barcode modal — select Code 128 and enter your value](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/barcodes-add-modal.webp)
 
-You can also add barcodes by **scanning existing physical barcodes** using a device camera. The system automatically detects the barcode type and value during scanning.
+You can also add barcodes by **scanning existing physical barcodes** using a device camera. The dialog has two tabs, **Input code** and **Scan code**. On **Scan code**, point the camera at the label: Shelf detects the barcode type and value, pauses on a **Detected Barcode** preview, and saves it when you confirm. The same **+** button and dialog are on kit pages.
+
+**The Scan code tab stores barcodes, not Shelf QR codes.** If you scan one of Shelf's own QR labels there, the scanner pauses on **Shelf QR code detected** and tells you where that code belongs instead:
+
+- On an asset: *"Shelf QR codes cannot be added as barcodes. To link this code to the asset, use "Relink QR Code" in the Actions menu."*
+- On a kit: *"Shelf QR codes cannot be added as barcodes. To add an asset by its code, use "Scan" on the Assets tab. To make this the kit's QR code, use "Relink QR Code" in the Actions menu."*
+
+A code Shelf can read but cannot store pauses on **Code not recognized**, and a barcode format outside the five above on **Unsupported Barcode detected**. In each case **Scan again** resumes the camera. A QR code that was not made by Shelf is read as a barcode; one that holds a web link is saved as **External QR**. See [QR Code Swapping](/knowledge-base/understanding-qr-code-swapping-and-management-in-shelf) for relinking a label.
 
 ![Click the + button next to the code selector to add a barcode](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/barcodes-add-button.webp)
 

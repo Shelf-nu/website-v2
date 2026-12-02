@@ -3,7 +3,7 @@ title: "Importing Assets to Shelf: CSV Guide"
 description: "A comprehensive guide on how to prepare and import asset data using CSV files into Shelf, covering the column mapping review, file requirements, standard columns, custom fields, barcodes, and troubleshooting."
 category: "Assets"
 date: "2024-06-01"
-updated: "2026-11-06"
+updated: "2026-12-02"
 layout: "knowledge-base"
 ---
 
@@ -104,6 +104,8 @@ A stock answer makes every row [quantity-tracked](/knowledge-base/quantity-track
 | `consumptionType` | Conditional | `ONE_WAY` (consumed, no return) or `TWO_WAY` (returned with a consumption report). Required on quantity-tracked rows | "ONE_WAY" |
 
 **Quantity-tracked rows:** leave `type` blank for ordinary one-row-one-item assets. Set it to `QUANTITY_TRACKED` for consumables and bulk stock, and give the row a `quantity` and a `consumptionType`. See [Quantity-Tracked Assets and Consumables](/knowledge-base/quantity-tracked-assets-and-consumables) for what the two consumption types mean in practice.
+
+**A quantity-tracked row with a `custodian`:** the person named gets the row's whole `quantity` in their custody, the same way a custodian on an ordinary row holds that one asset. A row of 40 cables with `custodian` set to Alex imports as 40 in Alex's custody and none available. To bring stock in on the shelf, leave `custodian` empty on that row and [assign custody](/knowledge-base/custody-feature-for-long-term-equipment-lend-outs) for the units a person takes afterwards. A row that also names a `kit` is different: its units go into the kit, and custody comes from the kit.
 
 **Auto-creation:** `category`, `kit`, `location`, `assetModel`, `tags`, and `custodian` are matched by **name** and **created automatically** if they don't already exist in your workspace — you don't need to pre-create them. For `custodian` specifically, Shelf creates a non-registered team member (NRM) with that name. The column is matched by name, not email — using an email address will create an NRM literally named `john@company.com`.
 
