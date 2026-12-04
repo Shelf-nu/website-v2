@@ -3,7 +3,7 @@ title: "Getting Started with Reports"
 description: "Run your first report in Shelf — pick a report, set the timeframe, apply filters, and export the result to CSV or PDF."
 category: "Getting Started"
 date: "2026-04-30"
-updated: "2026-11-17"
+updated: "2026-12-04"
 layout: "knowledge-base"
 ---
 
@@ -161,13 +161,15 @@ Which quantity that is depends on what the number is answering:
 
 | Where you see it | What it multiplies by |
 |---|---|
-| Overdue Items, value at risk | The units **booked** on the overdue booking |
+| Overdue Items, value at risk | The units **still out** on the overdue booking |
 | Asset Distribution, category and status buckets | The asset's **workspace stock** |
 | Asset Distribution, location buckets | The units **placed at that location** |
 | Asset Inventory | The asset's **workspace stock** |
 | Custody Snapshot | The units **that custodian holds** |
 
-For an individually tracked asset all of these are one, so its value appears once and the distinction never comes up. For [quantity-tracked stock](/knowledge-base/quantity-tracked-assets-and-consumables) it is the difference between a report that adds up and one that does not: a $100 item with 5 units booked is $500 of value at risk, not $100.
+For an individually tracked asset all of these are one, so its value appears once and the distinction never comes up. For [quantity-tracked stock](/knowledge-base/quantity-tracked-assets-and-consumables) it is the difference between a report that adds up and one that does not: a $100 item with 5 units out on a late booking is $500 of value at risk, not $100.
+
+Value at risk follows what is still out. On an overdue booking, units that have been checked back in come off the figure, whether they were recorded as returned, consumed, lost or damaged, and units that were booked but not checked out are not counted. Two of those five units back leaves $300 at risk. An individually tracked asset counts while it is checked out on that booking and stops counting once it is checked in. The value on each row, the total above the table and the CSV export show the same number.
 
 A headline figure and the breakdown underneath it now agree. A pool split across two locations has its value split with it rather than counted at full value in both, so the category and status breakdowns each add back up to the headline.
 
