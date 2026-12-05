@@ -1,0 +1,87 @@
+---
+title: "Report an Issue With an Asset"
+description: "Every member of a Team workspace, Base and Self-service users included, can tell the people who run it that an item is broken. Covers where Report an issue is, who is emailed, and how owners, administrators and managers follow open issues on the Issues page and mark them resolved."
+category: "Assets"
+date: "2026-11-26"
+updated: "2026-12-05"
+layout: "knowledge-base"
+keywords:
+  - "report an issue"
+  - "report a problem"
+  - "report broken equipment"
+  - "report damage"
+  - "issues list"
+  - "mark issue resolved"
+---
+
+When a piece of equipment is broken, the person holding it is usually the first to know. **Report an issue** lets every member of a workspace say so from the asset's own page: they type what is wrong, press **Send**, and the people who run the workspace hear about it.
+
+Each issue does three things:
+
+- It is saved as a line in the asset's history, with the reporter's name and their words.
+- It is emailed to the owners, administrators and managers of the workspace.
+- It is listed on the workspace's **Issues** page, where those same roles follow it until someone marks it resolved.
+
+Every role can report one: Owner, Administrator, Manager, Self-service and Base. Base and Self-service users cannot write notes on an asset, so this is their way to pass a fault on.
+
+## Report an Issue
+
+1. Open the asset. Scanning its QR label with your phone camera opens the same page in the browser.
+2. Open the **Actions** menu at the top of the page and choose **Report an issue**. A Base user sees only this item in the menu.
+3. Under **What is wrong?**, describe the fault, for example: the battery does not charge.
+4. Press **Send**.
+
+![The Report an issue dialog on an asset page, with the What is wrong? field, a 1,000 character counter, and the Cancel and Send buttons](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/report-an-issue-dialog.webp)
+
+The dialog then reads **Issue reported** and says where it went: *"The issue is saved in the asset's history and is being emailed to the owners, administrators and managers of this workspace."* It stays open until you press **Close**, so you have a clear sign that it arrived.
+
+An issue is between 3 and 1,000 characters of plain text. It cannot carry a photo.
+
+## What the Workspace Gets
+
+### A line on the asset
+
+The asset's **Activity** tab shows the reporter's name as a link, followed by *reported an issue:* and their text. Owners, Administrators and Managers can open that tab. The line is also part of the asset's activity export. Formatting typed into an issue is shown as plain text, so it cannot place a live link or an image in the asset's history. Lines written before 4 December 2026 read *reported a problem:* and keep that wording.
+
+### An email
+
+The subject is **Issue reported:** followed by the asset's name. The email names the workspace, the asset and the reporter, quotes what they wrote and has a **View asset** button. Replying to it answers the reporter directly, so a quick question back needs no extra step.
+
+Who receives it:
+
+- Every Owner, Administrator and Manager of the workspace.
+- Not the reporter. An administrator who reports an issue does not get their own issue by email.
+- If nobody else holds one of those roles, the issue is still saved, and the dialog says *"No email was sent."*
+
+## Follow Issues Until They Are Resolved
+
+Owners, Administrators and Managers have an **Issues** entry in the sidebar, below **Reminders**. It lists the issues reported in the workspace, newest first, and opens on the ones that are still open.
+
+- Each row shows the start of the issue, the asset, who reported it, when, and an **Open** or **Resolved** badge. Click the text to open the whole issue.
+- Press **Mark resolved** on the row, or in the opened issue, once the fault is dealt with. There is no confirmation step, because **Reopen** on a resolved issue undoes it. The page confirms with *"Issue marked resolved."* If a colleague got there first, it says *"This issue was already resolved."* and nothing is written twice.
+- The status filter switches between **Open**, **Resolved** and **All issues**.
+- **Search issues** looks in the issue text and the asset name. Separate keywords with a comma to match any of them, up to five. Put a keyword in double quotes to find only an exact match.
+
+The same open issues appear on the asset itself. Its overview shows an **Open issues** card with each issue's text, reporter and date and its own **Mark resolved** button. The card lists up to five and links to the rest; **View all** opens the Issues page. The card is not there when the asset has no open issues.
+
+Marking an issue resolved, or reopening it, adds a line to the asset's history that names who did it and whose issue it was. An issue on an archived asset stays in the list and can still be resolved.
+
+Self-service and Base users report issues and do not see them afterwards: they have no Issues page and no **Open issues** card, their own issues included.
+
+## Rules Worth Knowing
+
+- Team workspaces only. A Personal workspace has one person, so there is nobody to report to, and neither **Report an issue** nor the **Issues** entry is offered there.
+- You can report an issue on an asset whose page opens for you, including one that is not available to book. This is deliberate: someone who scans a broken item's label lands on that page.
+- Not on an archived asset. The menu item is greyed out while an asset is archived. Reinstate the asset first.
+- One member can report 10 issues per workspace in an hour, because each one emails several people. After that the dialog says *"You have reported 10 issues in the last hour. Try again later."*
+- An issue does not change the asset. It does not mark the asset unavailable or block it from bookings, and resolving it changes nothing on the asset either. An issue has two states, open and resolved, and no assignee, priority or due date. To take a broken item out of circulation, someone who can edit the asset switches off **Available for bookings** on it, or [archives it](/knowledge-base/archive-and-reinstate-assets). To schedule the repair, set an [asset reminder](/knowledge-base/asset-reminders).
+- An issue lives with its line in the asset's history. If that line is deleted, the issue leaves the Issues page too.
+- Issues are reported and followed in the web app today. The Shelf Companion app has no Report an issue screen yet. On a phone, open the asset in the browser.
+- A kit page has no Report an issue; report it on the asset inside the kit that has the fault.
+
+## Related Articles
+
+- [User Roles and Their Permissions](/knowledge-base/user-roles-and-their-permissions)
+- [Which Emails Shelf Sends, and When](/knowledge-base/which-emails-shelf-sends-and-when)
+- [Asset Reminders](/knowledge-base/asset-reminders)
+- [Archive and Reinstate Assets](/knowledge-base/archive-and-reinstate-assets)
