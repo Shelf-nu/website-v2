@@ -3,7 +3,7 @@ title: "Quantity-Tracked Assets and Consumables"
 description: "Track fungible items by count instead of one record per unit — cables, gloves, supplies, and consumables. Set a quantity, a unit of measure, low-stock alerts, and how stock is consumed."
 category: "Assets"
 date: "2026-06-30"
-updated: "2026-11-13"
+updated: "2026-12-05"
 layout: "knowledge-base"
 seo:
   keywords:
@@ -108,6 +108,8 @@ Placements come from two directions:
 
 - **Manual placements** are the ones you set yourself. You can move units between locations from the placement row, and in the [Shelf Companion](/mobile-app) app from the **Placements** button on the asset.
 - **Kit placements** appear when the asset is inside a [kit that has a location](/knowledge-base/kits#kit-location). The kit holds a slice of the pool, say 20 of the 100 cables, and those units follow the kit. They're marked **via kit** on the asset page; to move them, change the kit's location rather than editing the placement. Change the kit's quantity and the slice at its location follows.
+
+While a pool has two or more manual placements, the **Location** field on its edit form is locked, because saving one location there would move every placed unit to it. The form says so: *"This asset is placed at multiple locations, so its location cannot be changed here."* Use **Manage placements** in the asset page's **Actions** menu to move units between locations. A pool kept at one location, and every individually tracked asset, can still change location on the edit form.
 
 The two are independent, so a pool can be partly placed by hand and partly held by kits at the same time. Take the asset out of the kit and the kit's slice is released back to unplaced.
 
@@ -322,7 +324,7 @@ An asset whose units sit in more than one location is the one exception: the `Lo
 
 ### Batch actions on the asset index
 
-The **Actions** menu on the asset index works on individually tracked assets. Five of its entries — **Assign custody**, **Release custody**, **Update location**, **Add to kit** and **Update asset model** — skip quantity-tracked assets, because each of them needs a number of units that a single batch cannot supply. A mixed selection still runs on the individually tracked assets in it, and the dialog tells you up front how many will be skipped. Do these on the asset itself, where you can name the quantity. For custody, the scanner is the batch route, on the web and in the Companion app: its **Assign custody** and **Release custody** actions ask for a quantity on each scanned pool (see [Batch Scanning Actions](/knowledge-base/batch-scanning-actions#assign-custody)). See [Quantity-Tracked Assets in a Batch](/knowledge-base/using-batch-actions-in-shelf#quantity-tracked-assets-in-a-batch).
+The **Actions** menu on the asset index works on individually tracked assets. Five of its entries — **Assign custody**, **Release custody**, **Update location**, **Add to kit** and **Update asset model** — skip quantity-tracked assets, because each of them needs a number of units that a single batch cannot supply. A mixed selection still runs on the individually tracked assets in it. The dialog warns you up front, and the result message says how many were skipped. Do these on the asset itself, where you can name the quantity. The scanner's **Update location** action does not take pools either: a scanned pool has to come off the list before the rest can be moved, on the web and in the Companion app. For custody, the scanner is the batch route, on the web and in the Companion app: its **Assign custody** and **Release custody** actions ask for a quantity on each scanned pool (see [Batch Scanning Actions](/knowledge-base/batch-scanning-actions#assign-custody)). See [Quantity-Tracked Assets in a Batch](/knowledge-base/using-batch-actions-in-shelf#quantity-tracked-assets-in-a-batch).
 
 ---
 
