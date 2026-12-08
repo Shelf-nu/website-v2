@@ -146,6 +146,15 @@ const PLAN_CLAIM_RULES = [
 
 INFRA_RULES.push(...PLAN_CLAIM_RULES);
 
+// Overdue bookings are reminded daily since shelf.nu#3503 (2026-12-07). See
+// PRODUCT-FACTS.md "Overdue booking emails".
+const OVERDUE_REMINDER_RULES = [
+  { re: /overdue (booking )?(email|notice) is sent \*{0,2}once|no repeat of the overdue|\*\*Once, at the end time\*\*/i,
+    why: "An overdue booking gets a Still overdue email every 24 hours until it is resolved (shelf.nu#3503); the overdue email is no longer a one-off." },
+];
+
+INFRA_RULES.push(...OVERDUE_REMINDER_RULES);
+
 // NOTE: PRICE_RULES deliberately do NOT run over `content`. Blog posts and
 // comparison pages legitimately quote competitor pricing ("Reftab Business
 // $125/mo") and equipment budget ranges ("$1,200 - $1,800/yr") — those are

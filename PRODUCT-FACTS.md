@@ -68,6 +68,11 @@
 - Reminders are **not** driven by date custom fields (still set by hand). No work orders.
 - ❌ **Never say:** "reminders do not repeat", "set the next reminder after each service" as the only option, or that repeating reminders are free.
 
+## Overdue booking emails (verified 2026-12-08 against shelf.nu main @ac6fbb8, shelf.nu#3503; web deploy of that commit succeeded 2026-12-07)
+- **An overdue booking is reminded every day.** The **Overdue** email and push go out at the end time; after that a **Still overdue** email (subject "⚠️ Still overdue (<booking>)", body "It was due back N days ago") goes out every 24 hours, counted from the booking's end time, to the same recipients as the Overdue email, with a push to the custodian. It stops when the booking is no longer Overdue (checked in, extended, cancelled, deleted).
+- **No setting, no other interval, no plan gate of its own** (bookings themselves are Team). No booking note per reminder. Bookings that turned overdue before the 2026-12-07 deploy have no queued reminder and got the single Overdue email.
+- Do not write that the overdue email is sent once or does not repeat.
+
 ## Booking PDF templates (verified 2026-11-10 against shelf.nu main @a914d27, shelf.nu#3354 and #3371)
 - The saved booking PDF layouts are **PDF templates** (model `PdfTemplate`; until 2026-11-09 "PDF documents"). **Every team workspace** has them, whatever its plan (`canUsePdfTemplates` reads only the workspace type: `apps/webapp/app/modules/pdf-template/access.ts`); the old plan gate `canCustomizePdfDocuments` is gone. A **personal workspace** has no templates and no card: it prints the built-in **Checklist** and the print dialog has no **Template** dropdown.
 - Managed by Owners and Administrators under **Settings → Bookings**, card **PDF templates** (`requirePermission` on `workingHours: update`, `settings.bookings.tsx`). Strings: **New template name**, **Add template**, **Edit template**, **Save template**, **Duplicate**, **Make default**, **Delete**, badge **Default template**. New team workspaces start with **Checklist** (default) and **Check-out receipt**.
