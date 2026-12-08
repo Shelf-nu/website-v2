@@ -20,9 +20,11 @@ seo:
 # PLACEHOLDER — Mountview logo. None is in the repo, so none is used. Add one only if Mountview
 # supply a file for this use, then upload it and set:
 # logo: "<url of the approved Mountview logo>"
-# PLACEHOLDER — cover image. No Mountview photo is used. If Mountview supply one with permission, set:
-# coverImage: "<url of the approved photo>"
+# PLACEHOLDER — cover image. No Mountview photo is used: the cover below is a Shelf product
+# screenshot already used on /solutions/equipment-reservations. If Mountview supply a photo with
+# permission, replace coverImage with it and add:
 # mediaCredit: { text: "Photo: Mountview Academy of Theatre Arts" }
+coverImage: "https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/solutions/calendar-hero.jpg"
 profile:
   - label: "Sector"
     value: "Performing arts university"
@@ -73,11 +75,19 @@ Mountview already used a service for bookings and assets. Three things were miss
 
 In Shelf, an individually tracked item that is already booked for a time slot can't be booked again for the same slot. See how [bookings](/features/bookings) work.
 
+![Shelf's availability view: equipment listed down the side, days across the top, and each booking drawn as a bar on the item it holds](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/features/availability.jpg)
+
+*Shelf's availability view, shown in a demo workspace.*
+
 ## Keeping faulty items out of bookings
 
 > "One particularly useful feature is the ability to mark assets as 'not available for bookings'. If an item is broken or otherwise unsuitable for use, we can simply change its availability to ensure it cannot be booked out."
 >
 > — Alex Eales, Music Resources Coordinator
+
+![An asset page in Shelf with the "Available for bookings" switch at the top right, and the item's location, category and QR code below](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/features/asset-overview.webp)
+
+*The "Available for bookings" switch on an asset page, shown in a demo workspace.*
 
 ## Telling identical items apart
 
@@ -86,6 +96,10 @@ In Shelf, an individually tracked item that is already booked for a time slot ca
 > — Alex Eales, Music Resources Coordinator
 
 Scanning an item's label opens that item's own page in Shelf, with its bookings and its activity. More on [QR code asset tracking](/solutions/qr-code-asset-tracking).
+
+![The Bookings tab on an asset page in Shelf, listing every booking that one item has been part of, with dates](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/features/asset-bookings.webp)
+
+*One item's booking history, shown in a demo workspace.*
 
 ## Knowing where each item belongs
 
