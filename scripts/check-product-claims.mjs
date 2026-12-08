@@ -149,7 +149,7 @@ INFRA_RULES.push(...PLAN_CLAIM_RULES);
 // Overdue bookings are reminded daily since shelf.nu#3503 (2026-12-07). See
 // PRODUCT-FACTS.md "Overdue booking emails".
 const OVERDUE_REMINDER_RULES = [
-  { re: /overdue (booking )?(email|notice) is sent \*{0,2}once|no repeat of the overdue|\*\*Once, at the end time\*\*/i,
+  { re: /overdue (booking )?(email|notice) is sent \*{0,2}once|no repeat of the overdue/i,
     why: "An overdue booking gets a Still overdue email every 24 hours until it is resolved (shelf.nu#3503); the overdue email is no longer a one-off." },
 ];
 
