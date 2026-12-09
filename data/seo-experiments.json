@@ -3636,7 +3636,18 @@
       "deployedAt": null,
       "relatedPatterns": [],
       "evaluateAfterDays": 28,
-      "notes": "Measure: GSC clicks/position for 'asset tag generator', 'asset tag maker', 'asset label designer', 'custom asset tags'. Guard: PostHog store_click location=label_designer and signup_click location=tool_label_designer must not fall below exp-077 levels (6 and 7 per 7 weeks). Confounded by the Google December 2026 core update if it rolls out in the window."
+      "notes": "Measure: GSC clicks/position for 'asset tag generator', 'asset tag maker', 'asset label designer', 'custom asset tags'. Guard: PostHog store_click location=label_designer and signup_click location=tool_label_designer must not fall below exp-077 levels (6 and 7 per 7 weeks). Confounded by the Google December 2026 core update if it rolls out in the window.",
+      "baseline": {
+        "clicks": 395,
+        "impressions": 28855,
+        "ctr": 1.37,
+        "position": 21.6,
+        "dateRange": [
+          "2026-09-08",
+          "2026-12-06"
+        ],
+        "capturedAt": "2026-12-09T00:00:00.000Z"
+      }
     }
   ]
 }
