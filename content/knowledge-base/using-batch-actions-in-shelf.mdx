@@ -90,7 +90,7 @@ Follow the prompts to finalize your chosen operation. Once the action succeeds, 
 
 With hand-picked rows, each of these dialogs warns you **before** you confirm and names how many of the selected assets will be skipped. The batch still runs on the individually tracked assets in the selection, and the result message repeats the number skipped.
 
-**After Select all, the dialog can see one page.** **Select all XX entries** reaches assets on pages the dialog has not loaded, so it cannot count the pools among them. **Assign custody**, **Update location** and **Add to kit** therefore warn whenever Select all is on: *"Any quantity-tracked assets in your selection will be skipped."* when none is on the page in front of you, or the number on that page *"and any on others"* when some are. The warning shows even in a workspace that tracks nothing by quantity. **Release custody** and **Update asset model** warn when a pool is on the current page. Whichever dialog you used, the result message gives the real number, for example *"2 quantity-tracked asset(s) were skipped."*, so read it after a Select all.
+**After Select all,** quantity-tracked assets are skipped in the same way, and the dialog may warn about them even when there are none. The result message gives the exact number skipped, for example *"2 quantity-tracked asset(s) were skipped."*, so check it after a Select all.
 
 If *every* asset you selected is quantity-tracked there is nothing left to act on, and the action is refused outright with the same reason.
 
