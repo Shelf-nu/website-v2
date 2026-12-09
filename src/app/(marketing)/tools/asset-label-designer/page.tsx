@@ -13,7 +13,7 @@ import { buildToolPageJsonLd } from "@/lib/tool-jsonld";
 import { pricingPlans } from "@/data/pricing";
 import { getAddOn } from "@/data/pricing.addons";
 
-const TITLE = 'Custom Asset Tags & QR Asset Labels — Free Maker, Print or Order';
+const TITLE = 'Free Asset Label Designer & Tag Maker';
 const DESCRIPTION = 'Design QR asset tags free in your browser, print them yourself or order durable laminated labels, then track every tagged item in Shelf. No signup.';
 
 export const metadata: Metadata = {
@@ -82,7 +82,7 @@ export default function AssetLabelDesignerPage() {
     return (
         <PagefindWrapper
             type="Page"
-            title="Custom Asset Tags and QR Labels — Free Asset Tag Maker"
+            title="Free Asset Label Designer & Tag Maker"
             keywords="custom asset tags, asset tags, asset labels, asset tag labels, qr code asset labels, asset tag stickers, print asset tags, asset tag maker, asset label designer"
         >
         <script
@@ -102,7 +102,7 @@ export default function AssetLabelDesignerPage() {
                             <ArrowRight className="h-3 w-3 mr-1 rotate-180" /> Back to Tools
                         </Link>
                         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6 text-foreground">
-                            Custom Asset Tags and <span className="text-orange-600">QR Labels</span>
+                            Free Asset <span className="text-orange-600">Tag Maker</span>
                         </h1>
                         <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
                             Free asset tag maker: design a scan-safe QR asset tag in your browser and download it as PNG, SVG or PDF. Print it yourself or order durable printed labels, then track every tagged item in Shelf. No signup.
