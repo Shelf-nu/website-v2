@@ -98,6 +98,7 @@ Base-role and Self-Service users do not see the full recipient list.
 | Checkout Reminder | Always | Yes | No | Yes | Yes |
 | Checkin Reminder | Always | Yes | No | Yes | Yes |
 | Overdue | Always | Yes | No | Yes | Yes |
+| Still overdue (every 24 hours while the booking stays overdue) | Always | Yes | No | Yes | Yes |
 | Completed | Always | Yes | No | Yes | Yes |
 | Cancelled | Always | Yes | No | Yes | Yes |
 | Extended | Always | Yes | No | Yes | Yes |
@@ -106,7 +107,7 @@ Base-role and Self-Service users do not see the full recipient list.
 
 **Note:** The Owners, Admins and Managers column applies to the reservation event only. This is intentional — it is a broadcast signal that a new booking needs attention. Subsequent lifecycle events are targeted to specific people attached to the booking.
 
-**Note:** The person performing an action is normally left out of the email it triggers — they already know what they did. Two recipients are exempt, because the whole point of their place on the list is a complete record of the booking: the **custodian** always receives the email, even when they are the one who acted, and so does the **creator** while **Notify booking creator** is on. Someone who is on the list for any other reason — an admin on the always-notify list, say — is left out of the email for their own action as before. The footer of a broadcast email now says *you manage bookings in the workspace* rather than *you are an admin*, since Managers receive it too. The exclusion does not apply at all to scheduled reminders (checkout reminder, check-in reminder, overdue), which are sent to every recipient regardless of who did what.
+**Note:** The person performing an action is normally left out of the email it triggers — they already know what they did. Two recipients are exempt, because the whole point of their place on the list is a complete record of the booking: the **custodian** always receives the email, even when they are the one who acted, and so does the **creator** while **Notify booking creator** is on. Someone who is on the list for any other reason — an admin on the always-notify list, say — is left out of the email for their own action as before. The footer of a broadcast email now says *you manage bookings in the workspace* rather than *you are an admin*, since Managers receive it too. The exclusion does not apply at all to scheduled reminders (checkout reminder, check-in reminder, overdue and the daily still-overdue reminder), which are sent to every recipient regardless of who did what.
 
 ## When a Reservation Is Sent Back to Draft
 
