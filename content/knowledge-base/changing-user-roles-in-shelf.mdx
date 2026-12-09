@@ -3,7 +3,7 @@ title: "Changing User Roles in Shelf"
 description: "Change a team member's role directly from Workspace Settings. Covers the Change role dialog, what happens to their assets and bookings when you lower a role, and who is allowed to make the change."
 category: "Team"
 date: "2024-06-01"
-updated: "2026-11-05"
+updated: "2026-12-02"
 layout: "knowledge-base"
 ---
 
@@ -54,6 +54,8 @@ Raising a role, for example from Base to Self service, transfers nothing. Nothin
 Use **Change role** when someone stays on the team with different permissions, and **Revoke access** when they are leaving.
 
 **Shelf asks before it revokes.** Choosing **Revoke access** opens a confirmation, on the **Team ▸ Users** list and on the person's own page alike. It names the person and their email and says what will happen: *"They can no longer open it and are notified by email. Their team member record and history are kept, and you can invite them again later."* Click **Revoke access** to go ahead, or **Cancel** to leave everything as it was. If Shelf refuses, for example because only the owner may revoke an Administrator, the reason appears inside the dialog.
+
+**Revoking takes the person off audits that are still open.** On every audit that is **Pending** or **Active**, they stop being an assignee, and the audit's **Activity** records it: *"Alex is no longer an assignee: they were removed from the workspace."* Audits that are **Completed**, **Cancelled** or **Archived** keep them as the record of who was assigned. Inviting the person again later does not put them back on those audits; add them with **Edit details** on the audit if they should take part again. The same happens when a membership ends through SSO or because the person deletes their account.
 
 For someone who signs in with SSO, the dialog adds a warning: if your workspace assigns membership from SSO groups, they get access back on their next sign-in unless you also remove them from the mapped group in your identity provider.
 
