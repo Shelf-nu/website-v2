@@ -236,6 +236,26 @@ export const pricingFeatures: PricingFeature[] = [
         },
     },
     {
+        // Refused in Personal workspaces (PERSONAL_WORKSPACE_REFUSAL, modules/problem-report/service.server.ts); no tier check (shelf.nu #3434, #3478)
+        id: "report-an-issue",
+        category: "Asset Management",
+        name: "Issues",
+        description:
+            "Every member can report an issue with an asset; owners, administrators and managers get it by email and follow it on the Issues page until it is marked resolved",
+        availability: {
+            free: "not-included",
+            plus: "not-included",
+            team: "included",
+            enterprise: "included",
+        },
+        internalAvailability: {
+            free: "not-included",
+            tier_1: "not-included",
+            tier_2: "included",
+            custom: "included",
+        },
+    },
+    {
         // Gated by TierLimit.canUseRecurringReminders (shelf.nu #2685)
         id: "recurring-reminders",
         category: "Asset Management",
