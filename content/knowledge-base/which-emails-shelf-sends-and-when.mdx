@@ -3,7 +3,7 @@ title: "Which Emails Shelf Sends, and When"
 description: "Every automatic email Shelf sends from a workspace in one table: booking reminders and their fixed timing, overdue notices, asset reminders, audit reminders, low-stock alerts, reported issues and team emails, with who receives each one."
 category: "Getting Started"
 date: "2026-10-19"
-updated: "2026-12-05"
+updated: "2026-12-10"
 layout: "knowledge-base"
 keywords:
   - "email notifications"
@@ -27,7 +27,7 @@ Who receives booking emails is configured in **Settings > Bookings**: the custod
 | Email | When it is sent |
 |---|---|
 | **Booking reserved** | The moment a booking is reserved |
-| **Checkout reminder** | **1 hour before the start time**, only if the booking was reserved more than an hour ahead |
+| **Checkout reminder** | **1 hour before the start time**. If the booking is reserved with less than an hour to go, it is sent right away. A request still waiting for [approval](/knowledge-base/booking-approval) at that time gets none |
 | **Check-in reminder** | **1 hour before the end time**. If the booking is checked out with less than an hour left, it is sent at checkout instead |
 | **Overdue** | **At the end time**, if the booking is still checked out. The booking's status changes to Overdue at the same moment |
 | **Still overdue** | **Every 24 hours after the end time**, for as long as the booking stays Overdue. The email says how many days ago the equipment was due back |
@@ -63,7 +63,7 @@ Audit emails go to the people assigned to the audit, and the overdue notice also
 
 | Email | When it is sent | Who receives it |
 |---|---|---|
-| **You've been assigned to audit** | When the audit is started with assignees | Each assignee |
+| **You've been assigned to audit** | When you are assigned: at creation, when added later with Edit details, or when an audit you were on is duplicated | Each newly assigned person, except the person making the change |
 | **Audit due in 24 hours** | 24 hours before the due date | Assignees |
 | **Audit due in 4 hours** | 4 hours before the due date | Assignees |
 | **Audit due in 1 hour** | 1 hour before the due date | Assignees |

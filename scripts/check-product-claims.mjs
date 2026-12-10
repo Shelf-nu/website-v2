@@ -184,6 +184,20 @@ const CORRECTED_CLAIMS = [
     why: "A booking custodian without a Shelf account gets neither email nor push (notification-recipients.server.ts, website-v2#488)." },
   { re: /timeline of every product improvement/i,
     why: "/updates is selective since the Public voice rules (website-v2#478, #488)." },
+  // Added 2026-12-10 (pr-kb-analyzer run, shelf.nu main @af91763), once the
+  // PRs that corrected or settled these had merged (website-v2#490-#495).
+  { re: /Update Location has no other blockers/i,
+    why: "The scanner's Update location action also blocks archived and quantity-tracked assets (shelf.nu#3448)." },
+  { re: /single assigned scanner/i,
+    why: "An audit can have several assignees since shelf.nu#2988 (website-v2#492)." },
+  { re: /no list of open (reports|issues)|track it as open or resolved/i, unless: /\bIssues page\b/,
+    why: "Reported issues are listed on the Issues page (Open / Resolved) for Owners, Administrators and Managers (shelf.nu#3478)." },
+  { re: /\*\*Report a problem\*\*/,
+    why: "The asset page action is labelled Report an issue (shelf.nu#3478)." },
+  { re: /barcodes?[^\n]{0,120}(there is no limit|no (quantity )?limits?\b|with no limit)|unlimited barcodes/i,
+    why: "An asset or kit can hold up to 100 barcodes (MAX_BARCODES_PER_ITEM, shelf.nu#3519)." },
+  { re: /(only )?if (the booking|it) was reserved more than an hour ahead/i,
+    why: "A reservation made less than an hour before its start gets its checkout reminder right away (shelf.nu#3517)." },
 ];
 
 const TARGETS = [
