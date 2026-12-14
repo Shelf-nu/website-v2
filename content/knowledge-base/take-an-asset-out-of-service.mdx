@@ -1,0 +1,96 @@
+---
+title: "Take an Asset Out of Service"
+description: "Mark a broken, in-repair or inspection-bound asset as Out of service so nobody books it, checks it out or takes custody of it until it is put back. Covers who can do it, the reason and expected-back date, what happens to existing bookings and kits, and how to put it back in service."
+category: "Assets"
+date: "2026-12-14"
+layout: "knowledge-base"
+keywords:
+  - "out of service"
+  - "take out of service"
+  - "put back in service"
+  - "broken equipment"
+  - "asset in repair"
+  - "block bookings for broken asset"
+---
+
+When a piece of equipment is broken, sent for repair or waiting for an inspection, mark it **Out of service**. From that moment nothing new can start on it: nobody can book it, reserve it, check it out or take custody of it until someone puts it back in service. Its page says why, since when, and when it is expected back.
+
+Out of service is not the same as archiving. An archived asset is retired and leaves your active lists. An out-of-service asset stays in your lists, keeps its custody and bookings, and comes back with one click. See [Archive and Reinstate Assets](/knowledge-base/archive-and-reinstate-assets) for retiring equipment.
+
+## Who Can Do It
+
+Owners, Administrators and Managers can take an asset out of service and put it back. Managers can do it whether or not **Managers can edit assets** is switched on, because it is part of running bookings and custody, not an edit to the asset.
+
+Base and Self-service users cannot change it. They see the state and the reason on any asset they can open. If they find a fault, they can [report an issue](/knowledge-base/report-an-issue-with-an-asset) so that someone who can take the asset out of service hears about it.
+
+It is available on every plan.
+
+## Take an Asset Out of Service
+
+1. Open the asset.
+2. Open the **Actions** menu at the top of the page and choose **Take out of service**.
+3. Under **Reason**, say why, for example: the screen is cracked, sent for repair. The reason is required, between 3 and 200 characters, and everyone who can see the asset can read it.
+4. Optionally, pick an **Expected back (optional)** date.
+5. Press **Take out of service**.
+
+Before you confirm, the dialog tells you how many upcoming or ongoing bookings hold the asset. Those bookings are not changed, but they cannot be reserved or checked out until the asset is back in service (see below).
+
+### Several Assets at Once
+
+On the asset list, select the assets and choose **Take out of service** from the bulk actions menu. One reason and one expected-back date apply to all of them. Assets that cannot be changed are skipped, and the message tells you how many and why: quantity-tracked assets, archived assets, and assets that are already out of service. **Put back in service** works the same way from the same menu.
+
+## What Changes on the Asset
+
+- **The status badge.** An asset that was **Available** now reads **Out of service**. An asset that is in custody or checked out keeps that status, with an **Out of service** chip beside it, so you can still see who has it.
+- **The page header** shows *Since* the date it was taken out, and the expected-back date if you set one, on every tab of the asset page.
+- **The Overview tab** shows an **Out of service** card with the reason, who took the asset out and when, and a **Put back in service** button. It takes the place of the **Available for bookings** card. That switch keeps its setting and comes back when the asset is put back.
+
+### The Expected-Back Date
+
+The date is a reminder for people, not a timer. Once it has passed, the asset is marked **Overdue** next to the date. Nothing happens automatically: the asset stays out of service until someone puts it back. A date in the past is accepted, and the asset shows as overdue straight away.
+
+## What It Blocks
+
+While an asset is out of service, nothing new can start on it:
+
+- It cannot be put into custody.
+- It cannot be added to a booking, and a booking that holds it cannot be reserved or checked out.
+- Shelf names the out-of-service asset in the message, so you know which item to remove from the booking or the list.
+
+Whatever is already running can still finish. An asset that is checked out on a booking can still be checked in, and an asset in custody can still be released. Taking an asset out of service never changes its custody or its bookings, and it does not cancel anything.
+
+**Bookings that already include the asset** stay as they are. To go ahead with one, either remove the asset from it or put the asset back in service.
+
+### Kits
+
+A kit has no out-of-service state of its own. When one of its assets is out of service, the kit shows a **Has out-of-service asset** chip, and the whole kit cannot be booked, checked out or put in custody until that asset is back in service or removed from the kit. Shelf names the asset in its message.
+
+## Put an Asset Back in Service
+
+Choose **Put back in service** from the asset's **Actions** menu, or press **Put back in service** on the **Out of service** card on its Overview tab, then confirm. The reason and the expected-back date are cleared, and bookings, check-out and custody are open to it again.
+
+## History, Lists and Reports
+
+- **Activity.** Each change is a line on the asset's **Activity** tab: who took the asset out of service, the expected-back date if one was set, and the reason; and who put it back. The reason stays in the history after the asset is back in service.
+- **Asset list.** The status filter has an **Out of service** option, which lists every out-of-service asset, including ones that are in custody or checked out.
+- **Dashboard.** The assets-by-status chart has an **Out of service** segment. It counts out-of-service assets that nobody holds, so the list behind it can be longer than the count.
+- **CSV export.** The asset export has three columns after **Status**: **Out of service since**, **Out of service reason** and **Expected back**.
+- **Reports.** The **Asset Activity Summary** lists **Out of service** and **Back in service** rows. See [Getting Started With Reports](/knowledge-base/getting-started-with-reports).
+
+## Rules Worth Knowing
+
+- Individually tracked assets only. A [quantity-tracked asset](/knowledge-base/quantity-tracked-assets-and-consumables) has no out-of-service state.
+- Not on an archived asset. Reinstate it first. An asset that is archived while out of service is still out of service when it is reinstated.
+- Taking an asset out of service is done in the web app today. The Shelf Companion app has no **Take out of service** or **Put back in service** yet. On a phone, open the asset in the browser.
+
+## Out of Service and Report an Issue
+
+The two work together. [Report an issue](/knowledge-base/report-an-issue-with-an-asset) is how anyone in the workspace says something is wrong; it does not change the asset. **Take out of service** is how an Owner, Administrator or Manager stops the asset being used until it is fixed. A typical flow: a student reports that a camera does not charge, the equipment manager takes it out of service with the reason "battery fault, sent for repair", and puts it back when it returns.
+
+## Related Articles
+
+- [Report an Issue With an Asset](/knowledge-base/report-an-issue-with-an-asset)
+- [Archive and Reinstate Assets](/knowledge-base/archive-and-reinstate-assets)
+- [Troubleshooting Booking Conflicts](/knowledge-base/troubleshooting-booking-conflicts)
+- [User Roles and Their Permissions](/knowledge-base/user-roles-and-their-permissions)
+- [Asset Reminders](/knowledge-base/asset-reminders)
