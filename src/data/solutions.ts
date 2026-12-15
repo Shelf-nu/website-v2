@@ -1,4 +1,4 @@
-import { LucideIcon, Link as LinkIcon, Settings, Code2, BarChart2, Layers, BookOpen, Smartphone, ArrowLeftRight, Home, Globe, MapPin, Wrench } from "lucide-react";
+import { LucideIcon, Link as LinkIcon, Settings, Code2, BarChart2, Layers, BookOpen, Smartphone, ArrowLeftRight, Home, Globe, MapPin, Wrench, Laptop } from "lucide-react";
 
 export const solutionIcons: Record<string, LucideIcon> = {
     "asset-tracking": LinkIcon,
@@ -15,6 +15,7 @@ export const solutionIcons: Record<string, LucideIcon> = {
     "equipment-management": Settings,
     "multi-location-asset-tracking": MapPin,
     "maintenance-tracking": Wrench,
+    "chromebook-tracking-for-schools": Laptop,
 };
 
 export const solutions = [
