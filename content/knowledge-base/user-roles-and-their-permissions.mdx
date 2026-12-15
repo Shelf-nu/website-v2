@@ -3,7 +3,7 @@ title: "User Roles and Their Permissions"
 description: "See what each Shelf user role can do — a full permissions matrix for Owner, Administrator, Manager, Self-service and Base, plus how to restrict who books equipment."
 category: "Team"
 date: "2024-06-01"
-updated: "2026-11-20"
+updated: "2026-12-10"
 layout: "knowledge-base"
 ---
 
@@ -39,7 +39,7 @@ The most common question — especially for universities and multi-department te
 3. **Separate departments entirely** — give each department its own **workspace**. Assets, members, and roles are fully isolated between workspaces.
 4. **Make the hand-over explicit** — leave the roles as they are, but require Administrators and Managers, or Self-service users, to scan or select the assets instead of checking a whole booking out or in at once. Two owner-only switches in **Settings ▸ Workspace settings ▸ Bookings**. See [Require Explicit Check-in and Check-out](/knowledge-base/require-explicit-check-in-and-check-out).
 
-Asset notes stay with Owners, Administrators and Managers regardless of those toggles. Base and Self-service users can open an asset and see its details, including every **custom field** that has a value, read-only. Being unable to *manage* custom fields is about creating and editing definitions in Settings, not about reading what an asset records. What is not shown to them is the **Activity** tab, which holds the notes and the last-scan record. Audit activity is different: every role can read audit notes, so the Activity tab on an audit stays visible.
+Asset notes stay with Owners, Administrators and Managers regardless of those toggles. Every role can still [report an issue with an asset](/knowledge-base/report-an-issue-with-an-asset), which is saved in the asset's history and emailed to the Owners, Administrators and Managers. Base and Self-service users can open an asset and see its details, including every **custom field** that has a value, read-only. Being unable to *manage* custom fields is about creating and editing definitions in Settings, not about reading what an asset records. What is not shown to them is the **Activity** tab, which holds the notes and the last-scan record. Audit activity is different: every role can read audit notes, so the Activity tab on an audit stays visible.
 
 <Callout type="takeaway" title="Honest note for evaluators">
 Shelf's roles are **fixed rather than fully custom** — there's no per-person role editor, and access is granted by role and workspace, not asset-by-asset. The three levers above cover the vast majority of "restrict who can touch what" setups. If you have a specific structure in mind, [book a demo](/demo) and we'll map it to the right mix of roles, toggles, and workspaces.
@@ -153,6 +153,8 @@ Every checkmark is what the role can actually do in Shelf today.
     { label: "See assets marked unavailable for bookings in the asset list (other than ones they hold)", values: [true, true, true, false, false] },
     { label: "Read the custom field values recorded on an asset", values: [true, true, true, true, true] },
     { label: "View an asset's Activity tab (notes and scan history)", values: [true, true, true, false, false] },
+    { label: "Report an issue with an asset (Team workspaces)", values: [true, true, true, true, true] },
+    { label: "See reported issues and mark them resolved (Issues page)", values: [true, true, true, false, false] },
     { label: "Add and edit assets", values: [true, true, "If the owner allows", false, false] },
     { label: "Delete assets", values: [true, true, false, false, false] },
     { label: "Archive and reinstate assets", values: [true, true, false, false, false] },

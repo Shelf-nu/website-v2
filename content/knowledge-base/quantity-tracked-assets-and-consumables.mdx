@@ -3,7 +3,7 @@ title: "Quantity-Tracked Assets and Consumables"
 description: "Track fungible items by count instead of one record per unit — cables, gloves, supplies, and consumables. Set a quantity, a unit of measure, low-stock alerts, and how stock is consumed."
 category: "Assets"
 date: "2026-06-30"
-updated: "2026-12-08"
+updated: "2026-12-10"
 layout: "knowledge-base"
 seo:
   keywords:
@@ -125,7 +125,7 @@ Placements say where the units are. For a pool kept at **two or more locations**
 
 ![Assign Quantity Custody dialog with the new From location field, pre-filled with Studio A · 10 sandbags, above the quantity field reading Max: 8](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/custody-source-assign-dialog.webp)
 
-**Reading it back.** The **Placed at locations** card shows **N in custody** under a location some of whose units are out with people. The **Custody Breakdown** lists one line per person, with the location after the quantity, for example *1 pcs · from Equipment Storage*. A hold whose location was never recorded, because it predates this or was assigned from a phone app without the update of 8 October 2026, reads *location not recorded* in grey. On a location's **Assets** tab the pool's row reads *· 2 pcs at this location · 1 in custody*, and for a pool kept at two or more locations the **Custodian** column and filter there count only the custody taken from that location.
+**Reading it back.** The **Placed at locations** card shows **N in custody** under a location some of whose units are out with people. The **Custody Breakdown** lists one line per person, with the location after the quantity, for example *1 pcs · from Equipment Storage*. A hold whose location was never recorded, because it predates this or was assigned from a phone app without the update of 8 October 2026, reads *location not recorded* in grey. On a location's **Assets** tab the pool's row reads *· 2 pcs at this location · 1 in custody*, and for a pool kept at two or more locations the **Custodian** column and filter there count only the custody taken from that location. The count on that row never passes what the asset has: units placed there by hand and units there through a kit are added up and stop at the pool. When a kit put units there, the count is underlined with dots and opens a breakdown on hover, focus or tap, with a **Placed here** line and one **In kit** line per kit; a **via kit** badge links to the kit, and reads *via 2 kits* when there are several.
 
 **Ending a hold.** **Release** and **Mark as consumed** work per location when a person's units came from more than one. Returned units go back to the pool and change no placement. Used-up units come off the location they were taken from, so the placements stay true without a correction afterwards.
 
