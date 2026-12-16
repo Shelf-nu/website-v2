@@ -43,6 +43,9 @@ heroImage:
   alt: "Shelf asset list filtered to Chromebooks: each one assigned to a student or teacher, one marked Out of service, and a loaner assigned to the same student"
   width: 2320
   height: 1624
+heroImageLink:
+  label: "Download the free Chromebook inventory template (.csv)"
+  href: "/templates/chromebook-1to1-inventory.csv"
 heroNote: "Students don't need Shelf accounts. You assign each Chromebook to them by name, so there is no cost per student."
 ---
 
@@ -68,11 +71,11 @@ Export serial numbers from Google Admin or your purchase records, add a column w
 - creates locations such as schools, buildings or carts from a `location` column;
 - creates each person named in the `custodian` column and assigns the device to them.
 
-People are matched by name, not email, so two students called Jordan Lee would become one person. Add something unique, such as a student ID, to the name in the file: "Jordan Lee 10432".
+People are matched by name, not email, so two students called Jordan Lee would become one person. Give each person a unique, school-approved assignee label, such as a name with a homeroom, or a student number if your policy allows it. Importing inventory only? Leave the `custodian` column blank and assign devices later.
 
 **Start from our template.** The [Chromebook 1:1 inventory template (.csv)](/templates/chromebook-1to1-inventory.csv) has the columns Shelf reads, with fictional rows for assigned student devices, a staff device, loaners, a classroom cart and a charger. Replace the rows with your own and import it. Free to download, no sign-up. The [import guide](/knowledge-base/importing-assets-to-shelf-csv-guide) explains every column.
 
-**Who can see student names.** Only people you add to your Shelf workspace can open a device's record and see who has it. Anyone else who scans a Chromebook's QR label, signed out or from another organization, sees a sign-in page and a button to contact the owner: no device details and no names. Students added as assignees have no login, so they see nothing either. Keep names off the labels themselves.
+**Who can see student names.** Device records, including who has each device, live inside your Shelf workspace. Someone who scans a Chromebook's QR label while signed out sees a sign-in page and a button to contact the owner, with no device details and no names. Students added as assignees have no login. Keep names off the labels themselves.
 
 CSV import is part of the Plus and Team plans.
 
@@ -102,7 +105,7 @@ When a student brings in a cracked screen, [take the Chromebook out of service](
 
 Hand the student a loaner by assigning it to them. When their own device is fixed, swap the assignments back; both histories show the whole story.
 
-Schools that run a loaner pool on a schedule can use [bookings](/features/bookings) on the Team plan: a loan has a due date, overdue loans are flagged, and Shelf sends overdue reminder emails until the device is checked in or the loan is extended. In a Team workspace, staff with a Shelf login can also [report an issue](/knowledge-base/report-an-issue-with-an-asset) with a device, and it reaches IT by email.
+Schools that run a loaner pool on a schedule can use [bookings](/features/bookings) on the Team plan. For dated loaners, Shelf flags overdue devices and can email designated staff, such as the person who made the booking or an always-notify list, every day until the device is checked in or the loan is extended. Students without a Shelf login get no emails. See [which emails Shelf sends](/knowledge-base/which-emails-shelf-sends-and-when). In a Team workspace, staff with a Shelf login can also [report an issue](/knowledge-base/report-an-issue-with-an-asset) with a device, and it reaches IT by email.
 
 ---
 
@@ -169,11 +172,11 @@ No. Shelf records the repair on the device: you take it out of service with a re
 
 ### How do I import students?
 
-Put each student's name in the `custodian` column of the device spreadsheet. Shelf creates the person and assigns the device in the same import. Names are matched exactly, so add a student ID to make each name unique.
+Put each student's name in the `custodian` column of the device spreadsheet. Shelf creates the person and assigns the device in the same import. Names are matched exactly, so use a unique, school-approved label for each person. To import inventory only, leave that column blank.
 
 ### How do we handle loaner Chromebooks?
 
-Assign the loaner to the student while their device is out of service, then swap back when it returns. On the Team plan you can also book loaners for set dates, with overdue reminders.
+Assign the loaner to the student while their device is out of service, then swap back when it returns. On the Team plan you can also book loaners for set dates; Shelf flags overdue ones and can email designated staff.
 
 ### How do we collect Chromebooks at the end of the year?
 

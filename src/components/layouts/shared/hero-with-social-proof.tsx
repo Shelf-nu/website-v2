@@ -18,6 +18,7 @@ interface HeroWithSocialProofProps {
     };
     note?: string;
     image?: { src: string; alt: string; width: number; height: number };
+    imageLink?: { label: string; href: string };
 }
 
 const DEFAULT_CTAS = {
@@ -25,7 +26,7 @@ const DEFAULT_CTAS = {
     secondary: { label: "Request a demo", href: "/demo?utm_source=shelf_website&utm_medium=cta&utm_content=feature_hero_demo" },
 };
 
-export function HeroWithSocialProof({ title, description, tagline, ctas = DEFAULT_CTAS, note, image }: HeroWithSocialProofProps) {
+export function HeroWithSocialProof({ title, description, tagline, ctas = DEFAULT_CTAS, note, image, imageLink }: HeroWithSocialProofProps) {
     // With a screenshot, the hero is tighter so the product shows above the fold.
     return (
         <section className={`${image ? "pt-28 md:pt-32" : "pt-32 md:pt-48"} pb-12 md:pb-16 relative overflow-hidden`}>
@@ -70,10 +71,18 @@ export function HeroWithSocialProof({ title, description, tagline, ctas = DEFAUL
                 )}
 
                 {image && (
-                    <div className="mb-16 max-w-5xl mx-auto rounded-xl border border-border/60 shadow-xl overflow-hidden bg-background">
+                    <div className={`${imageLink ? "mb-4" : "mb-16"} max-w-5xl mx-auto rounded-xl border border-border/60 shadow-xl overflow-hidden bg-background`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={image.src} alt={image.alt} width={image.width} height={image.height} className="w-full h-auto" />
                     </div>
+                )}
+
+                {image && imageLink && (
+                    <p className="mb-16 text-sm">
+                        <a href={imageLink.href} className="font-medium text-orange-700 underline underline-offset-4 hover:text-orange-800">
+                            {imageLink.label}
+                        </a>
+                    </p>
                 )}
 
                 {/* Social Proof Divider */}
