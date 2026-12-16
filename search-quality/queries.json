@@ -18,6 +18,8 @@
     { "q": "audits", "expect": "/features/audits" },
     { "q": "audit", "expect": "/features/audits" },
     { "q": "custody", "expect": "/features/custody" },
+    { "q": "chromebook", "expect": "/solutions/chromebook-tracking-for-schools" },
+    { "q": "chromebook tracking", "expect": "/solutions/chromebook-tracking-for-schools" },
     { "q": "reports", "expect": "/features/reports" },
     { "q": "asset reminders", "expect": "/features/asset-reminders" },
     { "q": "reminders", "expect": "/features/asset-reminders" },

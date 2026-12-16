@@ -44,6 +44,10 @@ export function SolutionLayout({ frontmatter, children }: LayoutProps) {
                     title={frontmatter.title}
                     description={frontmatter.description}
                     tagline={frontmatter.heroTagline || "Solution"}
+                    ctas={frontmatter.heroCtas}
+                    note={frontmatter.heroNote}
+                    image={frontmatter.heroImage}
+                    imageLink={frontmatter.heroImageLink}
                 />
 
                 {frontmatter.problemStatements && (
