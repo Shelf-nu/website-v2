@@ -1,6 +1,6 @@
 ---
 title: "Chromebook Tracking for Schools"
-description: "Track every student and staff Chromebook in a 1:1 program: who has each device, which ones are in repair, which loaners are out, and what came back at the end of the year."
+description: "Know who has every Chromebook in your 1:1 program, which ones are in repair, and what has not come back."
 layout: "solution"
 intent: "commercial"
 cluster: "education"
@@ -30,28 +30,31 @@ related:
   - "/industries/education"
   - "/features/custody"
   - "/knowledge-base/take-an-asset-out-of-service"
-image: "https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/solutions/imac.webp"
+image: "/images/solutions/chromebook-tracking-og.png"
+heroCtas:
+  primary:
+    label: "Book a school IT demo"
+    href: "/demo?utm_source=shelf_website&utm_medium=cta&utm_content=chromebook_hero_demo"
+  secondary:
+    label: "See pricing"
+    href: "/pricing?utm_source=shelf_website&utm_medium=cta&utm_content=chromebook_hero_pricing"
+heroImage:
+  src: "/images/solutions/chromebooks-assigned.webp"
+  alt: "Shelf asset list filtered to Chromebooks: each one assigned to a student or teacher, one marked Out of service, and a loaner assigned to the same student"
+  width: 2320
+  height: 1624
+heroNote: "Students don't need Shelf accounts. You assign each Chromebook to them by name, so there is no cost per student."
 ---
 
 # Chromebook Tracking for Schools
 
+**Keep Google Admin for device management. Use Shelf to track who has each Chromebook.**
+
 **Chromebook tracking** is knowing, for every device a school owns, which student or staff member has it, whether it works, and whether it came back. In a 1:1 program that means hundreds or thousands of devices handed out in August, swapped for loaners all year, and collected in June.
 
-**Shelf keeps that record.** Each Chromebook gets a QR asset tag. Each one is assigned to the student or staff member who has it. Broken ones are marked out of service with a reason, loaners are handed out and taken back with a scan, and at the end of the year a filtered list shows exactly what is still out.
+**Shelf keeps that record.** Each Chromebook gets a QR asset tag and is assigned to the student or staff member who has it. Broken ones are marked out of service with a reason, loaners go out and come back with a scan, and at the end of the year a filtered list shows exactly what is still out.
 
 Students do not need a Shelf account. They are added as people the devices are assigned to, so a district with 3,000 students does not pay for 3,000 logins.
-
-![Shelf asset list showing tracked devices](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/solutions/asset-index.webp)
-
----
-
-## What Shelf Is, and What It Is Not
-
-Shelf is the record of your physical devices and who has them. It is not:
-
-- **A help desk.** Shelf has no ticketing. Keep the ticket tool your district already uses for repairs and requests; Shelf answers "whose device is this, and what is its history?"
-- **Chromebook management (MDM).** Shelf does not enroll devices, push policies, lock or locate a Chromebook, and does not sync from the Google Admin console. Use Google Admin for that, and bring serial numbers into Shelf by spreadsheet.
-- **A student information system.** There is no Clever, ClassLink or OneRoster sync. Students come in from a spreadsheet, the same file that holds the serials.
 
 ---
 
@@ -66,6 +69,10 @@ Export serial numbers from Google Admin or your purchase records, add a column w
 - creates each person named in the `custodian` column and assigns the device to them.
 
 People are matched by name, not email, so two students called Jordan Lee would become one person. Add something unique, such as a student ID, to the name in the file: "Jordan Lee 10432".
+
+**Start from our template.** The [Chromebook 1:1 inventory template (.csv)](/templates/chromebook-1to1-inventory.csv) has the columns Shelf reads, with fictional rows for assigned student devices, a staff device, loaners, a classroom cart and a charger. Replace the rows with your own and import it. Free to download, no sign-up. The [import guide](/knowledge-base/importing-assets-to-shelf-csv-guide) explains every column.
+
+**Who can see student names.** Only people you add to your Shelf workspace can open a device's record and see who has it. Anyone else who scans a Chromebook's QR label, signed out or from another organization, sees a sign-in page and a button to contact the owner: no device details and no names. Students added as assignees have no login, so they see nothing either. Keep names off the labels themselves.
 
 CSV import is part of the Plus and Team plans.
 
@@ -109,6 +116,14 @@ Group a classroom cart's Chromebooks into a [kit](/features/kits) so the cart is
 
 Filter the asset list to devices that are still assigned, by school or by grade location, and release each one as it is handed in. Whatever is left on the list at the end of collection week is what is missing.
 
+A collection checklist that works:
+
+1. **Two weeks out:** filter the asset list to devices still assigned at each school, or run the Custody Snapshot report, and share the list with each front office.
+2. **Collection days:** scan each returned Chromebook and its charger, release the assignment, and note any damage on the device.
+3. **Damaged devices:** take them out of service with the fault as the reason, so none is handed out again in August by mistake.
+4. **End of the week:** filter to devices still assigned. That is your missing list, with the name of whoever had each one.
+5. **Over the summer:** put repaired devices back in service and reassign for the new year with a fresh import.
+
 To confirm what is physically on the shelves, run a scan [audit](/features/audits) with the Shelf app: Shelf compares what was scanned with what should be there and lists found, missing and unexpected devices. Audits are an add-on on the Team plan.
 
 ---
@@ -116,6 +131,16 @@ To confirm what is physically on the shelves, run a scan [audit](/features/audit
 ### Staff sign-in
 
 Most districts that run Chromebooks run Google Workspace. Staff can sign in to Shelf with Google Workspace through the SSO add-on on the Team plan. See [SSO with Google Workspace](/knowledge-base/sso-with-google-workspace).
+
+---
+
+## What Shelf Does Not Do
+
+Shelf is the record of your physical devices and who has them. If your district already runs Google Admin and a help desk, Shelf sits next to them. It is not:
+
+- **A help desk.** Shelf has no ticketing. Keep the ticket tool your district already uses for repairs and requests; Shelf answers "whose device is this, and what is its history?"
+- **Chromebook management (MDM).** Shelf does not enroll devices, push policies, lock or locate a Chromebook, and does not sync from the Google Admin console. Use Google Admin for that, and bring serial numbers into Shelf by spreadsheet.
+- **A student information system.** There is no Clever, ClassLink or OneRoster sync. Students come in from a spreadsheet, the same file that holds the serials.
 
 ---
 

@@ -45,6 +45,15 @@ export interface Frontmatter {
 
     // Solutions
     heroTagline?: string;
+    /** Per-page hero buttons. Omit to keep the default Get Started / Request a demo pair. */
+    heroCtas?: {
+        primary: { label: string; href: string };
+        secondary: { label: string; href: string };
+    };
+    /** One short line under the hero buttons, for the page's strongest fact. */
+    heroNote?: string;
+    /** A real product screenshot shown under the hero buttons, above the logo strip. */
+    heroImage?: { src: string; alt: string; width: number; height: number };
     problemStatements?: string[];
     keyFeatures?: string[];
     ctaText?: string;

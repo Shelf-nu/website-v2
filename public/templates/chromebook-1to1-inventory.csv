@@ -1,0 +1,10 @@
+title,description,category,tags,location,custodian,kit,"cf:Serial number,type:text","cf:Purchase date,type:date","cf:Warranty end,type:date"
+Chromebook 0001,Student device. Grade 7.,Chromebooks,"1to1,grade-7",Lincoln Middle School,Avery Brooks 70412,,SN-EXAMPLE-0001,2025-07-15,2028-07-14
+Chromebook 0002,Student device. Grade 7.,Chromebooks,"1to1,grade-7",Lincoln Middle School,Jordan Lee 70433,,SN-EXAMPLE-0002,2025-07-15,2028-07-14
+Chromebook 0003,Student device. Grade 8.,Chromebooks,"1to1,grade-8",Lincoln Middle School,Jordan Lee 80127,,SN-EXAMPLE-0003,2025-07-15,2028-07-14
+Chromebook 0004,Teacher device.,Chromebooks,staff,Lincoln Middle School,Ms. Rivera (staff),,SN-EXAMPLE-0004,2024-07-20,2027-07-19
+Chromebook 0101,Spare for students whose device is in repair.,Chromebooks,loaner,IT office - loaner shelf,,,SN-EXAMPLE-0101,2024-07-20,2027-07-19
+Chromebook 0102,Spare for students whose device is in repair.,Chromebooks,loaner,IT office - loaner shelf,,,SN-EXAMPLE-0102,2024-07-20,2027-07-19
+Chromebook 0201,Cart device. Room 114.,Chromebooks,cart,Room 114,,Cart 114,SN-EXAMPLE-0201,2023-08-01,2026-07-31
+Chromebook 0202,Cart device. Room 114.,Chromebooks,cart,Room 114,,Cart 114,SN-EXAMPLE-0202,2023-08-01,2026-07-31
+Chromebook charger 0001,USB-C 45W charger for Chromebook 0001.,Chargers,1to1,Lincoln Middle School,Avery Brooks 70412,,,2025-07-15,
