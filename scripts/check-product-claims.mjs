@@ -166,6 +166,12 @@ INFRA_RULES.push(...OVERDUE_REMINDER_RULES);
 // Corrected claims (website PR from the pr-kb-analyzer run of 2026-11-08,
 // verified against shelf.nu main @197f3b4). See PRODUCT-FACTS.md "Reports".
 const CORRECTED_CLAIMS = [
+  { re: /Relink new code/i,
+    why: "The asset and kit Actions menus say 'Relink QR Code' (dialog 'Change QR Code'); 'Relink new code' is not a Shelf label (corrected 2026-12-17, shelf.nu#3553)." },
+  { re: /reserved, or in maintenance/i,
+    why: "Neither is an asset status: the statuses are available, in custody, checked out, plus Out of service (shelf.nu#3492; website-v2#501)." },
+  { re: /see every booking in the workspace(?! except)/i,
+    why: "A Draft booking is visible only to its creator, for every role (shelf.nu#3532). Name the drafts exception." },
   { re: /chart(-based)? reports[^\n]{0,40}PDF|PDF[^\n]{0,40}chart(-based)? reports|reports with charts[^\n]{0,40}PDF/i,
     why: "Only Booking Compliance, Asset Inventory and Custody Snapshot download as PDF (REPORTS_WITH_PDF); 'chart-based reports' is the wrong set." },
   { re: /based on booking and custody time/i,

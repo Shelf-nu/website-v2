@@ -3,7 +3,7 @@ title: "Configure What Self Service and Base Users Can See"
 description: "Administrators can customize permission settings in Shelf to control what Self Service and Base users can see regarding custody and booking information for assets, allowing for precise control over team member access."
 category: "Bookings & Custody"
 date: "2024-06-01"
-updated: "2026-11-17"
+updated: "2026-12-17"
 layout: "knowledge-base"
 ---
 
@@ -40,7 +40,7 @@ This feature has been carefully designed to handle special cases:
 - When custody visibility is disabled, Self Service and Base users will see a "Private" badge instead of custodian names on asset lists.
 - Without booking visibility permissions, users will only see their own bookings. That applies everywhere bookings are listed or searched: the **Bookings** index, the calendar, the command palette, a workspace data export, and the **Add to booking** picker on an asset or kit page. Turn the toggle on and all five surfaces open up together, so a booking a user can find in one place is a booking they can find in the others.
 - **The [Shelf Companion](/mobile-app) app follows the same setting.** The phone's **Bookings** tab, its calendar, the booking detail screen, and the booking sections on **Home** all read the toggle now. Before, none of them did: they decided from the role alone, so a Base or Self-service user in a workspace that had switched the setting on saw every booking on the website and an empty Bookings tab on their phone, at the same moment. Opening a booking they were allowed to see now answers rather than reporting it as missing.
-- Draft bookings are the one exception the toggle never reaches. A booking still in **Draft** is visible only to the person who created it, whatever the setting says. This is true on the phone as well as in the browser.
+- Draft bookings are the one exception the toggle never reaches. A booking still in **Draft** is visible only to the person who created it, whatever the setting says and whatever their role: Owners, Administrators and Managers do not see other people's drafts either, not even from a direct link. Being named as the draft's custodian does not open it, so a draft an administrator prepares for a Base user stays with the administrator until it is reserved. This is true on the phone as well as in the browser.
 
 ## What the Toggles Never Reach
 

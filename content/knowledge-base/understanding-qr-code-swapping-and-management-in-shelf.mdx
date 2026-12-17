@@ -3,7 +3,7 @@ title: "Understanding QR Code Swapping and Management in Shelf"
 description: "QR code swapping gives flexibility in your asset operations. This powerful tool allows you to replace an asset's existing QR code with a new one while maintaining all asset data."
 category: "Assets"
 date: "2024-06-01"
-updated: "2026-10-19"
+updated: "2026-12-17"
 layout: "knowledge-base"
 ---
 
@@ -13,10 +13,12 @@ layout: "knowledge-base"
 ![QR code swap dialog on an asset page in Shelf](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/qr-swap-1.webp)
 ### How it works
 
-1. Navigate to the asset page
-2. Click the dropdown menu and select "Relink new code"
-3. Use the camera to scan a new QR code
-4. Confirm the swap
+1. Open the asset (or kit) page
+2. Open the **Actions** menu and choose **Relink QR Code**. The **Change QR Code** dialog opens with the camera.
+3. Scan the new Shelf QR code, then press **Link**. Press **Rescan** if you scanned the wrong one.
+4. Press **Confirm** to make the swap
+
+**Only a Shelf QR code can become the item's QR code.** If you scan a QR code that Shelf did not create, the dialog says *"This QR code was not created by Shelf"*; a barcode gets a message naming its format. Either way it points you to the **+** button next to the code on the item's page, which adds it to the item as an extra code when your workspace has the [Alternative Barcodes](/knowledge-base/alternative-barcodes) add-on. The next valid scan clears the message, so you can carry on without pressing **Rescan** first.
 
 **Good to know:** Once you link a new code to an asset, the previously-linked code becomes **unlinked** — it stays owned by your workspace and can be re-linked to a different asset or kit at any time. No code is ever burned or wasted.
 
