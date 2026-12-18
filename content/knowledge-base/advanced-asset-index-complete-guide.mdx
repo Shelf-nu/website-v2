@@ -3,7 +3,7 @@ title: "Advanced Asset Index: Complete Guide"
 description: "The advanced asset index in Shelf provides powerful ways to view, filter, sort, and manage your assets. This guide covers how to enable it, all the features, and best practices."
 category: "Assets"
 date: "2024-06-01"
-updated: "2026-11-06"
+updated: "2026-12-17"
 layout: "knowledge-base"
 ---
 
@@ -50,7 +50,7 @@ The Advanced Asset Index is a beta feature you enable per-workspace.
 |---|---|---|
 | **Asset ID** | Yes | The workspace's own sequential ID, `SAM-0017` style |
 | **QR ID** | Yes | The ID printed on the Shelf QR label |
-| **Status** | Yes | Available, In custody, Checked out. A quantity-tracked pool can also read Partial custody, Partially checked out, Reserved or Partially reserved, worked out from the same figures as Free now |
+| **Status** | Yes | Available, In custody, Checked out, Out of service (an individually tracked asset someone holds keeps its status with an Out of service chip). A quantity-tracked pool can also read Partial custody, Partially checked out, Reserved or Partially reserved, worked out from the same figures as Free now |
 | **Free now** | Yes, when the workspace has quantity-tracked assets | Units you could hand over today, as *14 of 20 pcs*: the total less custody, kits and units out on bookings. Units promised to a future booking are not subtracted. A dash on individually tracked assets |
 | **Stock status** | Yes, when the workspace has quantity-tracked assets | **Short by N**, **None free**, **Running low** (at or below Min quantity) or **Enough**. Without a Min quantity it can still read **Short by N** or **None free**; otherwise it shows a dash. Hover for the figures. See [Stock columns on the asset list](/knowledge-base/quantity-tracked-assets-and-consumables#stock-columns-on-the-asset-list) |
 | **Description** | Yes | Truncated to fit the row. Hover for the first 600 characters; a longer description ends with *Open the asset to read the full description* |

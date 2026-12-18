@@ -166,6 +166,14 @@ INFRA_RULES.push(...OVERDUE_REMINDER_RULES);
 // Corrected claims (website PR from the pr-kb-analyzer run of 2026-11-08,
 // verified against shelf.nu main @197f3b4). See PRODUCT-FACTS.md "Reports".
 const CORRECTED_CLAIMS = [
+  { re: /\*\*Release custody\*\* and \*\*Update asset model\*\* warn only/i,
+    why: "Since shelf.nu#3571 the bulk Release custody dialog warns about skipped quantity-tracked assets under Select all, like Assign custody, Update location and Add to kit; only Update asset model still warns from the loaded page alone (corrected 2026-12-18)." },
+  { re: /Relink new code/i,
+    why: "The asset and kit Actions menus say 'Relink QR Code' (dialog 'Change QR Code'); 'Relink new code' is not a Shelf label (corrected 2026-12-17, shelf.nu#3553)." },
+  { re: /reserved, or in maintenance/i,
+    why: "'In maintenance' is not an asset status, and 'reserved' is not one for an individually tracked asset: those read available, in custody, checked out or out of service (shelf.nu#3492; website-v2#501)." },
+  { re: /(?<!\b(?:cannot|can't|not|never)\s)see every booking in the workspace(?![,;]?\s*\(?\s*(?:except|but not|other than|apart from)[^.\n)]{0,60}drafts?)/i,
+    why: "A Draft booking is visible only to its creator, for every role (shelf.nu#3532). Name the drafts exception." },
   { re: /chart(-based)? reports[^\n]{0,40}PDF|PDF[^\n]{0,40}chart(-based)? reports|reports with charts[^\n]{0,40}PDF/i,
     why: "Only Booking Compliance, Asset Inventory and Custody Snapshot download as PDF (REPORTS_WITH_PDF); 'chart-based reports' is the wrong set." },
   { re: /based on booking and custody time/i,
