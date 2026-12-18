@@ -166,6 +166,8 @@ INFRA_RULES.push(...OVERDUE_REMINDER_RULES);
 // Corrected claims (website PR from the pr-kb-analyzer run of 2026-11-08,
 // verified against shelf.nu main @197f3b4). See PRODUCT-FACTS.md "Reports".
 const CORRECTED_CLAIMS = [
+  { re: /\*\*Release custody\*\* and \*\*Update asset model\*\* warn only/i,
+    why: "Since shelf.nu#3571 the bulk Release custody dialog warns about skipped quantity-tracked assets under Select all, like Assign custody, Update location and Add to kit; only Update asset model still warns from the loaded page alone (corrected 2026-12-18)." },
   { re: /Relink new code/i,
     why: "The asset and kit Actions menus say 'Relink QR Code' (dialog 'Change QR Code'); 'Relink new code' is not a Shelf label (corrected 2026-12-17, shelf.nu#3553)." },
   { re: /reserved, or in maintenance/i,
