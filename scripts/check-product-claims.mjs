@@ -172,7 +172,7 @@ const CORRECTED_CLAIMS = [
     why: "The asset and kit Actions menus say 'Relink QR Code' (dialog 'Change QR Code'); 'Relink new code' is not a Shelf label (corrected 2026-12-17, shelf.nu#3553)." },
   { re: /reserved, or in maintenance/i,
     why: "'In maintenance' is not an asset status, and 'reserved' is not one for an individually tracked asset: those read available, in custody, checked out or out of service (shelf.nu#3492; website-v2#501)." },
-  { re: /see every booking in the workspace(?![,;]?\s*(?:\(|except)[^.\n]{0,60}drafts?)/i,
+  { re: /(?<!\b(?:cannot|can't|not|never)\s)see every booking in the workspace(?![,;]?\s*\(?\s*(?:except|but not|other than|apart from)[^.\n)]{0,60}drafts?)/i,
     why: "A Draft booking is visible only to its creator, for every role (shelf.nu#3532). Name the drafts exception." },
   { re: /chart(-based)? reports[^\n]{0,40}PDF|PDF[^\n]{0,40}chart(-based)? reports|reports with charts[^\n]{0,40}PDF/i,
     why: "Only Booking Compliance, Asset Inventory and Custody Snapshot download as PDF (REPORTS_WITH_PDF); 'chart-based reports' is the wrong set." },
