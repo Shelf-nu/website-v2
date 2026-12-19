@@ -206,6 +206,9 @@ const CORRECTED_CLAIMS = [
     why: "An asset or kit can hold up to 100 barcodes (MAX_BARCODES_PER_ITEM, shelf.nu#3519)." },
   { re: /(only )?if (the booking|it) was reserved more than an hour ahead/i,
     why: "A reservation made less than an hour before its start gets its checkout reminder right away (shelf.nu#3517)." },
+  // Added 2026-12-19 (pr-kb-analyzer run, shelf.nu main @c70719c).
+  { re: /(adding|registering)[^\n]{0,60}(codes?|barcodes?)[^\n]{0,40}(still )?a web(-only)? job|add(ing)? (a )?(code|barcode)s? (is|are) (only|still) (possible )?on the web/i,
+    why: "Shelf Companion 1.8.0 adds a code to an asset or kit with Add code since the OTA of 2026-12-18 (shelf.nu#3575)." },
 ];
 
 const TARGETS = [
