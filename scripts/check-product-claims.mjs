@@ -166,13 +166,13 @@ INFRA_RULES.push(...OVERDUE_REMINDER_RULES);
 // Corrected claims (website PR from the pr-kb-analyzer run of 2026-11-08,
 // verified against shelf.nu main @197f3b4). See PRODUCT-FACTS.md "Reports".
 const CORRECTED_CLAIMS = [
-  { re: /\*\*Release custody\*\* and \*\*Update asset model\*\* warn only/i,
+  { re: /(\*\*)?Release custody(\*\*)? and (\*\*)?Update asset model(\*\*)? warn only/i,
     why: "Since shelf.nu#3571 the bulk Release custody dialog warns about skipped quantity-tracked assets under Select all, like Assign custody, Update location and Add to kit; only Update asset model still warns from the loaded page alone (corrected 2026-12-18)." },
   { re: /Relink new code/i,
     why: "The asset and kit Actions menus say 'Relink QR Code' (dialog 'Change QR Code'); 'Relink new code' is not a Shelf label (corrected 2026-12-17, shelf.nu#3553)." },
   { re: /reserved, or in maintenance/i,
     why: "'In maintenance' is not an asset status, and 'reserved' is not one for an individually tracked asset: those read available, in custody, checked out or out of service (shelf.nu#3492; website-v2#501)." },
-  { re: /(?<!\b(?:cannot|can't|not|never)\s)see every booking in the workspace(?![,;]?\s*\(?\s*(?:except|but not|other than|apart from)[^.\n)]{0,60}drafts?)/i,
+  { re: /(?<!\b(?:cannot|can't|not|never)\s(?:\w+\s)?)see every booking in the workspace(?![,;]?\s*\(?\s*(?:except|but not|other than|apart from)\s+(?:(?:the\s+)?drafts?\s+(?:that\s+)?(?:other people|others|someone else|other members)|(?:other people's|others'|someone else's|other members')\s+drafts?))/i,
     why: "A Draft booking is visible only to its creator, for every role (shelf.nu#3532). Name the drafts exception." },
   { re: /chart(-based)? reports[^\n]{0,40}PDF|PDF[^\n]{0,40}chart(-based)? reports|reports with charts[^\n]{0,40}PDF/i,
     why: "Only Booking Compliance, Asset Inventory and Custody Snapshot download as PDF (REPORTS_WITH_PDF); 'chart-based reports' is the wrong set." },
@@ -207,7 +207,8 @@ const CORRECTED_CLAIMS = [
   { re: /(only )?if (the booking|it) was reserved more than an hour ahead/i,
     why: "A reservation made less than an hour before its start gets its checkout reminder right away (shelf.nu#3517)." },
   // Added 2026-12-19 (pr-kb-analyzer run, shelf.nu main @c70719c).
-  { re: /(adding|registering)[^\n]{0,60}(codes?|barcodes?)[^\n]{0,40}(still )?a web(-only)? job|add(ing)? (a )?(code|barcode)s? (is|are) (only|still) (possible )?on the web/i,
+  { re: /\b(adding|registering)\b[^\n.;,]{0,60}\b(codes?|barcodes?)\b[^\n.;,]{0,30}\b(is|are) (still |only )?(a )?web(-only| job| only)|\badd(ing)? (a )?(code|barcode)s? (is|are) (only|still) (possible )?on the web/i,
+    unless: /\b(adding|registering)\b[^\n.;,]{0,60}\b(codes?|barcodes?)\b[^\n.;,]{0,30}\b(is|are) (still )?not\b/i,
     why: "Shelf Companion 1.8.0 adds a code to an asset or kit with Add code since the OTA of 2026-12-18 (shelf.nu#3575)." },
 ];
 
