@@ -16,6 +16,7 @@ import { CodeBlock } from "@/components/mdx/code-block";
 import { TrackingMethodQuiz } from "@/components/mdx/tracking-method-quiz";
 import { TrackingDecisionChart } from "@/components/mdx/tracking-decision-chart";
 import { AiImportPrompt } from "@/components/mdx/ai-import-prompt";
+import { TryShelf } from "@/components/mdx/try-shelf";
 import type { ComponentPropsWithoutRef, JSX } from "react";
 
 type HtmlProps<T extends keyof JSX.IntrinsicElements> = ComponentPropsWithoutRef<T>;
@@ -156,6 +157,7 @@ const components = {
     TrackingMethodQuiz,
     TrackingDecisionChart,
     AiImportPrompt,
+    TryShelf,
 };
 
 /**
