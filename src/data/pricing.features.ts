@@ -812,20 +812,20 @@ export const pricingFeatures: PricingFeature[] = [
         description:
             "Physical inventory verification with structured scan workflows, found/missing/unexpected detection, PDF/CSV reports, and an Audit Completion report in the Reports area",
         availability: {
-            free: "not-included",
-            plus: "not-included",
+            free: "limited",
+            plus: "limited",
             team: "limited",
             enterprise: "limited",
         },
         internalAvailability: {
-            free: "not-included",
-            tier_1: "not-included",
+            free: "limited",
+            tier_1: "limited",
             tier_2: "limited",
             custom: "limited",
         },
         metadata: {
-            free: "Not available",
-            plus: "Not available",
+            free: addOnLabel("audits"),
+            plus: addOnLabel("audits"),
             team: addOnLabel("audits"),
             enterprise: addOnLabel("audits"),
         },
