@@ -85,9 +85,12 @@ const components = {
             </HeadingAnchor>
         );
     },
-    h4: (props: HtmlProps<"h4">) => (
-        <h4 className="mt-8 scroll-m-20 text-xl font-semibold tracking-tight" {...props} />
-    ),
+    // h4 gets the same id rule as h2/h3 (no copy-link icon), so deep links
+    // such as /knowledge-base/custom-field-types-in-shelf#link-format-… land on the section.
+    h4: (props: HtmlProps<"h4">) => {
+        const id = props.id || props.children?.toString().toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+        return <h4 className="mt-8 scroll-m-20 text-xl font-semibold tracking-tight" {...props} id={id || undefined} />;
+    },
     p: (props: HtmlProps<"p">) => (
         <p className="leading-7 [&:not(:first-child)]:mt-6 text-muted-foreground" {...props} />
     ),
