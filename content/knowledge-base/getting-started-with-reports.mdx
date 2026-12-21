@@ -3,7 +3,7 @@ title: "Getting Started with Reports"
 description: "Run your first report in Shelf — pick a report, set the timeframe, apply filters, and export the result to CSV or PDF."
 category: "Getting Started"
 date: "2026-04-30"
-updated: "2026-12-04"
+updated: "2026-12-17"
 layout: "knowledge-base"
 ---
 
@@ -168,6 +168,8 @@ Which quantity that is depends on what the number is answering:
 | Custody Snapshot | The units **that custodian holds** |
 
 For an individually tracked asset all of these are one, so its value appears once and the distinction never comes up. For [quantity-tracked stock](/knowledge-base/quantity-tracked-assets-and-consumables) it is the difference between a report that adds up and one that does not: a $100 item with 5 units out on a late booking is $500 of value at risk, not $100.
+
+The **Assets Outstanding** card on Overdue Items reads the same units: a quantity-tracked asset with some units back still counts as outstanding until every unit the booking sent out has come back.
 
 Value at risk follows what is still out. On an overdue booking, units that have been checked back in come off the figure, whether they were recorded as returned, consumed, lost or damaged, and units that were booked but not checked out are not counted. Two of those five units back leaves $300 at risk. An individually tracked asset counts while it is checked out on that booking and stops counting once it is checked in. Each row's value is counted this way, the total above the table adds up the overdue bookings in the report, and the CSV export carries the same value per row.
 

@@ -3,7 +3,7 @@ title: "Getting Started with Shelf Companion for iPhone"
 description: "Download, sign in, and start scanning with the free Shelf Companion app on iPhone, iPad and Android. Covers QR scanning, kits, audits, custody, bookings, the booking calendar, push notifications, and multi-workspace switching."
 category: "Getting Started"
 date: "2026-05-25"
-updated: "2026-12-08"
+updated: "2026-12-19"
 layout: "knowledge-base"
 seo:
   title: "Getting Started with Shelf Companion for iPhone — Quick Guide"
@@ -99,6 +99,8 @@ Workspace permissions apply: what you can edit depends on your role. Since the u
 **What the asset is booked for.** Since the update of 20 October 2026 the asset screen has a **Bookings** section, closed until you tap it. Open it and it lists the asset's bookings, the one it is out on now first, then the newest: the first three, with **Show N older** for the rest. Each row shows the booking's name, dates, custodian and status, and tapping it opens the booking. It lists the same bookings as the **Bookings** tab of the asset page on the web: drafts only for their creator, and for members who cannot see every booking, only their own. Where your workspace hides custodians' names, the name is hidden here too. An asset with more bookings than the app loaded says **Showing X of Y** and points you to the web for the full list.
 
 **The code your workspace labels things with.** The screen carries a **Codes** card that leads with the identifier your workspace chose in its code display preference — the Shelf QR, the SAM ID, or one of the asset's registered barcodes — rather than always leading with the QR. An asset that overrides the workspace choice for itself wins over it. When there is more than one code on the asset, the card's selector lets you switch between them, exactly as the web preview's dropdown does. If the preferred code cannot be shown because the asset does not carry one, the card says so in the server's own words, for example *"Your workspace prefers Code 128 but this item has no Code 128."* Asset list rows print the same resolved code under the name, so a row can be matched against a physical label without opening it. Kit screens follow the same rule. Registered barcodes need the [barcodes add-on](/knowledge-base/alternative-barcodes); without it the card holds the Shelf QR alone.
+
+**Add a code from the phone.** Since the update of 18 December 2026 the **Codes** card has an **Add code** button when your role can edit the asset or kit (it is not offered on an archived asset). It opens a screen with two tabs: on **Input code** you pick the type and type the value, which is checked as you type; on **Scan code** the camera reads the label and shows it on a **Code detected** card. Tap **Add** to attach it. A Shelf QR label is refused there with *"This is a Shelf QR code. It cannot be added as an extra code."* (to give an item a different Shelf QR, use **Relink QR Code** on the web). Without the barcodes add-on the button is greyed out, with a note that tells the workspace owner to turn the add-on on in Shelf on the web and everyone else to ask the owner. Changing or removing a code is still done on the web.
 
 **Who is holding it, and through what.** When an individually tracked asset is out on a booking, the detail screen names the holder on an **In Custody Of** row, the booking on a **Via Booking** row, and when it left on a **Since** row — the phone's form of the web asset page's custody card. Tap the booking row to open it, when your role may open that booking; when it may not, the row still names the booking but does not tap through. Quantity-tracked assets do not get these rows, because a pool can be in several hands at once. Who sees them follows the workspace's [custody visibility](/knowledge-base/configure-what-self-service-and-base-users-can-see) rules, including the exception that lets a booking's own custodian see it.
 
@@ -272,7 +274,7 @@ The app respects whether your workspace has an add-on enabled:
 
 - **Audits add-on enabled** — Audits tab is active. You can run and complete audits.
 - **Audits add-on not enabled** — Audits tab shows an informational "Contact your admin" message. No upgrade link or paywall — those live on the web side, where billing happens.
-- **Barcodes add-on** — Shelf QR codes scan on every plan. With the add-on, the app's scanners also read the other codes registered on your assets and kits: Code 128, Code 39, DataMatrix, EAN-13 and QR codes from another system, on both the general scanner and the audit scanner. Scanning any registered code lands on its asset. Since the update of 21 September 2026 an asset's and a kit's detail screens also **list** the codes it carries, in a **Codes** card that leads with the one your workspace prefers and lets you switch between the rest. Adding and editing codes is still a web job. See [Alternative barcodes](/knowledge-base/alternative-barcodes).
+- **Barcodes add-on** — Shelf QR codes scan on every plan. With the add-on, the app's scanners also read the other codes registered on your assets and kits: Code 128, Code 39, DataMatrix, EAN-13 and QR codes from another system, on both the general scanner and the audit scanner. Scanning any registered code lands on its asset. Since the update of 21 September 2026 an asset's and a kit's detail screens also **list** the codes it carries, in a **Codes** card that leads with the one your workspace prefers and lets you switch between the rest. Since the update of 18 December 2026 you can also add a code from that card with **Add code** (see [View Asset Detail](#6-view-asset-detail)); changing or removing one is still done on the web. See [Alternative barcodes](/knowledge-base/alternative-barcodes).
 
 ## What the App Does Not Do Yet
 
@@ -280,11 +282,11 @@ For clarity, these are real, intentional gaps. They are on our radar, but they a
 
 - **Claiming a brand new QR code as a base or self-service member.** Admins and owners can now claim an unclaimed sticker in the app (see step 4). Claiming is an administrator's job on every platform, so this is a role limit rather than a mobile one.
 - **Workspace administration.** User and role management, bulk imports, custom field setup, reporting, and billing stay on the web.
-- **Adding or editing an asset's codes.** The detail screen lists the codes an asset carries, but registering a new barcode or changing one is a web job.
+- **Changing or removing an asset's codes.** You can add a code from the **Codes** card, but changing a code or removing one is done on the web.
 
 This guide describes **version 1.8.0**. Most of it works on any version from 1.5.0, because the app also takes smaller updates in the background: it downloads them when you open it and uses them the next time you open it. A few things need a newer store version:
 
-- **1.8.0**: counting pooled stock in an audit, the photo source on audit photos, **Discard draft**, links that open inside the app, the scanner's single control row, and layouts for foldable phones
+- **1.8.0**: counting pooled stock in an audit, the photo source on audit photos, **Discard draft**, links that open inside the app, the scanner's single control row, layouts for foldable phones, and **Add code** on asset and kit screens
 - **1.7.0**: push notifications (step 11)
 - **1.6.0**: the tablet layout (step 1)
 - **1.5.0**: [connecting to your own server](/knowledge-base/connect-shelf-companion-to-your-own-server), undoing an audit scan, and the scanner's clearer results
