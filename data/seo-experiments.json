@@ -2961,7 +2961,7 @@
       "before": "Two QR posts split the QR tag queries (GSC 90d): /blog/qr-code-asset-tagging-revolutionizing-asset-management-and-tracking (4,365 words, 2,955 impr, avg pos 14.1) and /blog/the-importance-of-qr-code-asset-management-in-business (922 words; 'qr code asset tracking' 823 impr, pos 7.9). Cluster queries: 'qr code asset tags' 720 impr, 'qr asset tags' 580, 'asset tags with qr code' 464, 'qr code asset tag' 351. /solutions/asset-tracking already ranks 4th for 'qr code asset tracking'.",
       "after": "One QR spoke at /blog/qr-code-asset-tags (definition first, QR vs 1D vs Data Matrix vs RFID, encode a link not data, DENSO WAVE error correction levels, size/print/material, what a Shelf scan shows, setup steps, FAQ, sources). Both old posts 301 here; old MDX deleted; internal links repointed. Links up to /blog/asset-tags-guide and out to /solutions/asset-tracking and /solutions/qr-code-asset-tracking for software intent.",
       "hypothesis": "One focused QR tag page, linked from the hub, should reach page 1 for 'qr code asset tags', 'qr asset tags' and 'asset tags with qr code' without pulling 'qr code asset tracking' away from /solutions/asset-tracking.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Target queries: qr code asset tags, qr asset tags, asset tags with qr code, qr code asset tag, qr code tagging. Guard query: qr code asset tracking (must stay on /solutions/asset-tracking at or above pos 4; if the spoke starts ranking for it instead, de-optimise the spoke). Also watch /solutions/qr-code-asset-tracking, which lists 'qr code asset tags' and 'asset tags with qr code' in its own keywords.",
@@ -3096,7 +3096,20 @@
         ],
         "note": "queries of the two QR posts folded into the spoke, before the 301s",
         "capturedAt": "2026-10-05"
-      }
+      },
+      "result": {
+        "clicks": 19,
+        "impressions": 6593,
+        "ctr": 0.29,
+        "position": 8.3,
+        "dateRange": [
+          "2026-10-12",
+          "2026-12-20"
+        ],
+        "capturedAt": "2026-12-21T10:30:00.000Z",
+        "note": "spoke page aggregate, first post-launch week skipped"
+      },
+      "learnings": "[close-out 2026-12-21] WIN on ranking, not yet on clicks. GSC query level, before 2026-07-04..10-02 (91d, old posts) vs after 2026-10-12..12-20 (70d, spoke). Targets now on page 1: 'qr code asset tags' pos 14.7 -> 9.1 (impr 1,140 -> 3,303), 'qr asset tags' 12.3 -> 8.2 (1,429 -> 2,886), 'asset tags with qr code' 11.7 -> 8.8 (801 -> 1,970), 'qr code asset tag' 13.6 -> 8.6 (416 -> 969), 'qr code tagging' 14.1 -> 7.6. Clicks on the target queries 0 -> 2: pos 8-9 earns almost none, so the next lever is the snippet or a higher rank, not more consolidation. GUARD 'qr code asset tracking': tripped on paper. The spoke now ranks for it (pos 7.0, 394 impr) and /solutions/asset-tracking fell 16.0 -> 37.5. But the premise was wrong: the baseline had /solutions/asset-tracking at pos 16, not 4, and Shelf's best position for the query improved 7.9 -> 7.0. Decision (Carlos, 2026-12-21): close as a win and do NOT de-optimise the spoke; instead route its software-intent traffic to /solutions/qr-code-asset-tracking and signup."
     },
     {
       "id": "exp-058",
