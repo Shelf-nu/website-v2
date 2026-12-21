@@ -1,6 +1,6 @@
 ---
 title: "Single Sign-On (SSO)"
-description: "Shelf brokers SAML 2.0 and works with any compliant identity provider — Shibboleth, Microsoft Entra ID, Okta, and Google Workspace — with roles driven by the groups your IdP already maintains."
+description: "Shelf brokers SAML 2.0 and works with most SAML 2.0 identity providers — Shibboleth, Microsoft Entra ID, Okta, and Google Workspace — with roles driven by the groups your IdP already maintains."
 layout: "feature"
 intent: "commercial"
 cluster: "product-feature"
@@ -9,17 +9,17 @@ personas:
   - "education"
   - "operations"
 canonicalUrl: "/features/sso"
-date: "2026-07-30"
-updated: "2026-07-30"
+date: "2026-12-21"
+updated: "2026-12-21"
 seo:
   title: "SSO for Asset Management — Shibboleth, Entra ID, Okta, SAML 2.0"
-  description: "Shelf SSO brokers SAML 2.0 and is identity-provider agnostic. Map your existing IdP groups to Shelf roles, with automatic user provisioning included."
+  description: "Shelf SSO uses SAML 2.0 and works with most identity providers. Map your existing IdP groups to Shelf roles; accounts are created on first sign-in."
   image: "/images/og/features-workspaces.png"
 ---
 
 Once asset tracking spreads past a single department, identity becomes the deciding question. Your IT team does not want another standalone login to manage, another offboarding checklist to remember, or another password policy to enforce.
 
-Shelf's SSO brokers **SAML 2.0** and is **identity-provider agnostic**. If your IdP speaks SAML 2.0, Shelf works with it.
+Shelf's SSO brokers **SAML 2.0** and is **identity-provider agnostic**. If your IdP speaks SAML 2.0, Shelf almost certainly works with it.
 
 ---
 
@@ -32,7 +32,7 @@ Four providers are documented and supported as first-class:
 - **Okta**
 - **Google Workspace**
 
-These are the ones we document, not the limit of what works. Because Shelf brokers standard SAML 2.0 rather than integrating with each vendor individually, any compliant provider follows the same setup. If yours is not on the list, share its metadata with your Shelf contact and follow the equivalent steps in your own admin console.
+These are the ones we document, not the limit of what works. Because Shelf brokers standard SAML 2.0 rather than integrating with each vendor individually, most providers follow the same setup. If yours is not on the list, share its metadata with your Shelf contact and follow the equivalent steps in your own admin console.
 
 ---
 
@@ -40,9 +40,10 @@ These are the ones we document, not the limit of what works. Because Shelf broke
 
 This is the part most teams want to understand before they commit, because it determines how much ongoing administration SSO actually costs you.
 
-Shelf does not ask you to maintain a separate list of who can do what. It reads the **groups your identity provider already maintains** and maps them to three Shelf roles:
+Shelf does not ask you to maintain a separate list of who can do what. It reads the **groups your identity provider already maintains** and maps them to four Shelf roles:
 
-- **Administrator** — full workspace control
+- **Administrator** — runs the workspace: catalogue, settings and team
+- **Manager** — runs bookings, custody and audits for everyone, without administering the workspace
 - **Self service** — can book and manage their own custody
 - **Base** — baseline access
 
@@ -50,15 +51,15 @@ A few details that matter in practice:
 
 **Each role accepts more than one group.** Role fields take one or more group names separated by commas, so several departments, affiliations, or directory paths can all resolve to the same Shelf role. A university mapping `staff`, `faculty`, and `research-staff` to Administrator does not need three separate configurations.
 
-**The higher role always wins.** If someone belongs to groups that map to more than one role, they get the highest one — Administrator over Self service over Base. No ambiguity, no ordering rules to reason about.
+**The higher role always wins.** If someone belongs to groups that map to more than one role, they get the highest one — Administrator over Manager over Self service over Base. No ambiguity, no ordering rules to reason about.
 
-**Matching ignores capitalization and stray spaces.** `Staff` and `staff` are treated identically. This used to be case-sensitive and was the single most common source of "why isn't my role applying?" confusion.
+**Matching ignores capitalization and stray spaces.** `Staff` and `staff` are treated identically. This used to be case-sensitive and was a frequent source of "why isn't my role applying?" confusion.
 
 **LDAP distinguished names are handled correctly.** A value containing an `=`, such as `ou=staff,dc=example,dc=edu`, is treated as one group and is never split on its internal commas.
 
 **You only need one mapping to start.** If everyone should have the same role, map a single group and you are done. Create more only when different people need different access.
 
-**Automatic user provisioning is included** at no extra charge. Accounts are created on first sign-in rather than invited by hand.
+**Accounts are created on first sign-in.** Anyone in a mapped group gets a Shelf account with the right role the first time they sign in with SSO, so nobody has to invite them.
 
 ---
 
@@ -68,7 +69,7 @@ Campus identity is usually the reason a departmental Shelf workspace becomes an 
 
 A media lab, theatre program, or engineering department starts using Shelf on its own. It works, it spreads to neighbouring departments, and at some point central IT asks the obvious question — why is this outside our IdP?
 
-With Shibboleth, the answer is that it does not have to be. Campus affiliations you already publish — `faculty`, `staff`, `student`, or department-scoped groups — map straight onto Shelf roles. Students land on Self service and can book equipment without anyone provisioning them individually. Staff get Administrator. When someone leaves the institution, their access ends where you already end it, in the directory.
+With Shibboleth, the answer is that it does not have to be. Campus affiliations you already publish — `faculty`, `staff`, `student`, or department-scoped groups — map straight onto Shelf roles. Students land on Self service and can book equipment without anyone setting them up one by one. Staff get Manager or Administrator. When someone leaves, you disable them in the directory and they can no longer sign in. Removing someone from a mapped group revokes their workspace access at their next sign-in, and an admin can apply it at once with **Log out of Shelf**.
 
 Because Shelf's [Workspaces](/features/workspaces) are independent, each school or department can keep running its own inventory and permissions while sitting under the same identity configuration.
 
@@ -76,9 +77,9 @@ Because Shelf's [Workspaces](/features/workspaces) are independent, each school 
 
 ## What This Looks Like at a Company
 
-The same mechanics, a different shape. Entra ID or Okta groups usually already reflect team structure, so operations staff map to Administrator, everyone else to Base or Self service, and joiners and leavers are handled entirely by your existing provisioning process.
+The same mechanics, a different shape. Entra ID or Okta groups usually already reflect team structure, so operations staff map to Administrator, everyone else to Base, Self service or Manager. New joiners need nothing from you: being in the right group is enough.
 
-For companies the win is usually offboarding. Equipment custody records are only trustworthy if the account list is trustworthy, and the account list stays correct when it is your directory rather than a spreadsheet of invitations.
+For companies the win is usually offboarding: a disabled account can no longer sign in, and custody records stay tied to real people rather than to shared logins.
 
 ---
 
@@ -88,13 +89,14 @@ SSO changes how accounts on your domain are created, so a few decisions need to 
 
 1. **You need one non-SSO account to own the workspace.** Its only job is to own the workspace and hold the SSO configuration. **It must exist before SSO is activated** — once your domain is an SSO domain, no new non-SSO accounts can be created on it, and without this account you cannot make administrative changes.
 2. **Decide what happens to any existing workspace.** If you trialled Shelf already, decide whether to keep that workspace with its assets or start fresh, and tell your Shelf contact which one to connect.
-3. **Existing standard accounts on the SSO domain must be removed.** Once an email is tied to a standard account it cannot sign in via SSO. Share the list and your Shelf contact will remove them at the right moment.
+3. **Existing standard accounts on the SSO domain are converted, not deleted.** Each keeps its custody, bookings and history; only the way it signs in changes. Share the list and your Shelf contact converts them before you announce SSO.
 4. **Plan your group mapping.** Decide which groups map to which roles. One mapping is enough to start.
 
 Full step-by-step setup lives in the documentation, with a guide per provider. This page is the overview; the docs are the runbook.
 
 - [Set up SSO with Shibboleth](https://docs.shelf.nu/sso/providers/shibboleth)
 - [Set up SSO with Microsoft Entra ID](https://docs.shelf.nu/sso/providers/microsoft-entra)
+- [Set up SSO with Okta](https://docs.shelf.nu/sso/providers/okta)
 - [Set up SSO with Google Workspace](https://docs.shelf.nu/sso/providers/google-workspace)
 - [SSO overview, prerequisites, and attribute mapping](https://docs.shelf.nu/sso/)
 
@@ -113,12 +115,12 @@ Pricing is per SSO user and tiers down steeply as you grow. On annual billing:
 | 51–250 | $1 |
 | Beyond 250 | $0.05 |
 
-Monthly billing is available at higher per-user rates. As a worked example, 20 SSO users comes to roughly $1,860/year on top of your plan. For large deployments we also offer an unlimited-user SSO option — [contact us](/contact) for a quote.
+On monthly billing the first 15 SSO users are $15/user/month; the higher bands are annual-only. As a worked example, 20 SSO users comes to roughly $1,860/year on top of your plan. For large deployments we also offer an unlimited-user SSO option — [contact us](/contact) for a quote.
 
 Two things worth knowing:
 
 - **Regular username and password users remain unlimited and included** in the Team plan. SSO pricing applies to SSO users, not to everyone in your workspace.
-- **SSO applies to all users in the workspace** once enabled.
+- **SSO is required for everyone on your SSO domain** once enabled. The workspace owner can keep password login as a fallback, and people outside your domain can still be invited normally.
 
 Registered non-profits, including non-profit schools and universities, receive **10% off the Team plan, all add-ons, and SSO** on annual billing.
 

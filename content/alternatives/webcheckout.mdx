@@ -130,7 +130,7 @@ Shelf is open source. Campus IT can review the codebase, contribute improvements
 
 Universities do not adopt a system that sits outside campus identity. Shelf's SSO brokers **SAML 2.0** and is identity-provider agnostic, with **Shibboleth**, **Microsoft Entra ID**, **Okta**, and **Google Workspace** all supported as documented providers. Shibboleth in particular is the standard across research and education institutions.
 
-Roles are driven by the groups your IdP already maintains. Each Shelf role—Administrator, Self service, and Base—accepts one or more group names, so different departments, affiliations, or directory paths can resolve to the same role. Group matching is case-insensitive and handles LDAP distinguished names correctly. When a user belongs to groups mapping to more than one role, the higher role wins. Automatic user provisioning is included, so accounts are created on first sign-in rather than by hand.
+Roles are driven by the groups your IdP already maintains. Each Shelf role—Administrator, Manager, Self service and Base—accepts one or more group names, so different departments, affiliations, or directory paths can resolve to the same role. Group matching is case-insensitive and handles LDAP distinguished names correctly. When a user belongs to groups mapping to more than one role, the higher role wins. Accounts are created on first sign-in, so nobody has to invite them.
 
 SSO is available as an add-on on the [Team plan](/pricing) and is included with Enterprise.
 
