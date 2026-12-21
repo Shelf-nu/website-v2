@@ -1994,17 +1994,18 @@
         "capturedAt": "2026-09-04T11:40:24.872Z"
       },
       "result": {
-        "clicks": null,
-        "impressions": null,
-        "ctr": null,
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
         "position": null,
         "dateRange": [
-          null,
-          null
+          "2026-11-22",
+          "2026-12-19"
         ],
-        "capturedAt": null
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "URL is redirected: no impressions in the 'now' window (28 days)"
       },
-      "status": "active",
+      "status": "completed",
       "deployedAt": "2026-09-08",
       "evaluateAfterDays": 28,
       "tags": [
@@ -2013,7 +2014,7 @@
         "A5",
         "exp-043"
       ],
-      "learnings": "",
+      "learnings": "[read-out 2026-12-21] SUPERSEDED. Windows (28d each): before 2026-08-11..2026-09-07, right after 2026-09-11..2026-10-08, now 2026-11-22..2026-12-19. Page clicks 0 -> 4 -> 0, avg position 13.2 -> 11.8 -> n/a. Site control clicks 3,085 -> 3,466 -> 2,822 (x1.12 right after, x0.91 now). The page was 301-redirected into /blog/qr-code-asset-tags by exp-060 on 2026-10-05, inside the right-after window, so the title revert cannot be read on its own. No impressions now, as expected for a redirected URL; see exp-060 for the cluster result.",
       "startDate": "2026-09-04"
     },
     {
@@ -2035,17 +2036,18 @@
         "capturedAt": "2026-09-04T11:40:45.167Z"
       },
       "result": {
-        "clicks": null,
-        "impressions": null,
-        "ctr": null,
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
         "position": null,
         "dateRange": [
-          null,
-          null
+          "2026-11-22",
+          "2026-12-19"
         ],
-        "capturedAt": null
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "URL is redirected: no impressions in the 'now' window (28 days)"
       },
-      "status": "active",
+      "status": "completed",
       "deployedAt": "2026-09-08",
       "evaluateAfterDays": 60,
       "tags": [
@@ -2054,7 +2056,7 @@
         "S2",
         "site-architecture-leaks"
       ],
-      "learnings": "",
+      "learnings": "[read-out 2026-12-21] NO EFFECT. Windows (28d each): before 2026-08-11..2026-09-07, right after 2026-09-11..2026-10-08, now 2026-11-22..2026-12-19. Page clicks 5 -> 0 -> 0, avg position 31.3 -> 38 -> n/a. Site control clicks 3,085 -> 3,466 -> 2,822 (x1.12 right after, x0.91 now). The 10-24 Nov 2026 core update sits between right after and now. The post was redirected to /solutions/open-source-asset-management, so its own numbers went to zero as intended. Open-source query cluster across all pages: impressions 1,413 -> 1,111 -> 1,068, clicks 19 -> 14 -> 10, nearly all on the homepage (pos 8.5 -> 8.6 -> 8.0). The solution page took over the old post's slot without improving it: old post pos 37.7 before, solution page 37.0 right after and 48.6 now, 0 clicks. No consolidation gain.",
       "startDate": "2026-09-04"
     },
     {
@@ -2165,7 +2167,7 @@
       "before": "Homepage body linked to /features/* only; solution pages were linked from the navbar and footer alone, and /solutions/equipment-management from neither. Most blog and knowledge base articles linked to no solution page. Five article links went through the old /better-asset-management redirect to the homepage.",
       "after": "Homepage 'What do you need to track?' card section right after the customer logos links to 6 solution pages, each card carrying a plain-language title and a descriptive line (server rendered, always in the static HTML). Footer lists Equipment Management. Contextual links added in the most-read articles, including the equipment management roundup -> /solutions/equipment-management. The five redirect links point at /solutions/asset-tracking.",
       "hypothesis": "For the category head terms Google ranks the homepage or a blog roundup instead of the dedicated solution page, while the solution pages already have strong on-page content. The missing signal is links: almost all external links point at the homepage, and internal links to the solution pages were boilerplate only. Descriptive internal links from the homepage and from the articles that earn impressions should move the ranking URL to the solution page and lift its position. Also watch /solutions/equipment-management, /solutions/equipment-reservations, /solutions/equipment-check-in and /solutions/it-asset-management.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-09-21",
       "relatedPatterns": [],
       "notes": "Verify at QUERY level per page (ranking URL + position for the head terms), not page-level averages. Internal-link effects are slower than title changes, hence the 28-day window. Capture the baseline before deploy with the experiments CLI.",
@@ -2299,7 +2301,20 @@
           }
         ]
       },
-      "deployedAt": "2026-09-21"
+      "deployedAt": "2026-09-21",
+      "result": {
+        "clicks": 68,
+        "impressions": 5869,
+        "ctr": 1.16,
+        "position": 27.9,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] NO EFFECT. Windows (28d each): before 2026-08-24..2026-09-20, right after 2026-09-24..2026-10-21, now 2026-11-22..2026-12-19. Page clicks 86 -> 81 -> 68, avg position 18.3 -> 16.8 -> 27.9. Site control clicks 3,247 -> 3,541 -> 2,822 (x1.09 right after, x0.87 now). The 10-24 Nov 2026 core update sits between right after and now. Asset-tracking head terms (query level): the solution page stayed at pos 32.3 -> 37.3 -> 36.2 (39 -> 74 -> 58 impr, 0 clicks) and Google kept ranking the homepage for them (pos 20.8 -> 20.8 -> 21.9). Page clicks tracked the site or slightly worse (x0.94 right after, x0.79 now). Internal links alone did not change the ranking URL."
     },
     {
       "id": "exp-053",
@@ -2308,7 +2323,7 @@
       "before": "No FAQ section, so the page emitted no FAQ structured data. The pricing paragraph quoted third-party Asset Panda figures without saying they were third-party or when they were checked.",
       "after": "A 'Frequently Asked Questions' section before Case Studies with five questions (import from Asset Panda, is Shelf cheaper, configurable templates, mobile app, open source), emitted as FAQ JSON-LD. The pricing paragraph now says Asset Panda does not publish prices and that the figures are third-party reports checked on 5 October 2026. The 'Is Shelf cheaper' answer cites Capterra with the date.",
       "hypothesis": "FAQ structured data plus a dated pricing answer lifts position for 'asset panda alternative(s)' (now 9.3 / 7.5) and CTR for 'asset panda pricing' (now position 15.4, 0 clicks)",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Same FAQ pattern as /alternatives/cheqroom (position 6.6). Verify at QUERY level. Link the FAQ pricing answer to /blog/asset-panda-pricing once that post is live. Capture the baseline before deploy with the experiments CLI.",
@@ -2365,7 +2380,20 @@
         ],
         "note": "exact-query positions; the 9.3/7.5 in the hypothesis were variant averages",
         "capturedAt": "2026-10-05"
-      }
+      },
+      "result": {
+        "clicks": 1,
+        "impressions": 378,
+        "ctr": 0.26,
+        "position": 25.8,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] NO EFFECT. Windows (28d each): before 2026-09-07..2026-10-04, right after 2026-10-08..2026-11-04, now 2026-11-22..2026-12-19. Page clicks 1 -> 1 -> 1, avg position 8.6 -> 9.3 -> 25.8. Site control clicks 3,363 -> 3,541 -> 2,822 (x1.05 right after, x0.84 now). The 10-24 Nov 2026 core update sits between right after and now. The FAQ and pricing note brought no click or position gain right after; impressions went 731 -> 562 -> 378 and the page fell to pos 25.8 after the core update."
     },
     {
       "id": "exp-054",
@@ -2374,7 +2402,7 @@
       "before": "No shelf.nu page targeted Asset Panda pricing queries; /alternatives/asset-panda caught 376 impressions a quarter for 'asset panda pricing' at position 15.4 with 0 clicks",
       "after": "Dedicated, dated pricing explainer",
       "hypothesis": "A dedicated page with a sourced, dated Asset Panda price table and worked totals answers the pricing query better than the alternatives page, so it should rank on page 1 for 'asset panda pricing' and 'asset panda cost' and earn clicks where the alternatives page earned none.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Target queries: asset panda pricing, asset panda cost, asset panda price, how much does asset panda cost, is asset panda free, asset panda pricing per user, asset panda enterprise pricing, asset panda onboarding fee. Measure at query level, plus PostHog signup_click sessions by entry page (goal >= 5%).",
@@ -2425,7 +2453,20 @@
         ],
         "note": "before launch these landed on /alternatives/asset-panda",
         "capturedAt": "2026-10-05"
-      }
+      },
+      "result": {
+        "clicks": 0,
+        "impressions": 330,
+        "ctr": 0,
+        "position": 12.1,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WON THEN LOST. Windows (28d each): before 2026-09-07..2026-10-04, right after 2026-10-08..2026-11-04, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 3 -> 0, avg position n/a -> 8.6 -> 12.1. Site control clicks 3,363 -> 3,541 -> 2,822 (x1.05 right after, x0.84 now). The 10-24 Nov 2026 core update sits between right after and now. New page reached page 1 with 3 clicks right after, then 0 clicks. Target queries on this page, right after -> now: 'how much does asset panda cost' 7.4 -> 15.4, 'asset panda cost' 11.8 -> 19.3, 'asset panda pricing' 12.9 -> 14.6 (105 impr now), 'asset panda price' 16.9 -> 18.9. Shelf's best position for 'asset panda pricing' right after was 3.0, but that was /blog/assettiger-pricing, not this page; this page is now the ranking URL at 14.6."
     },
     {
       "id": "exp-057",
@@ -2434,7 +2475,7 @@
       "before": "No shelf.nu page targeted sign-out sheet or checkout form queries; GSC showed zero impressions for 'equipment sign out sheet' (390 searches a month, US) and its variants. Page 1 was Pinterest, Etsy, a Reddit thread and PDFs.",
       "after": "New post with free downloadable templates (Excel sign-out log with overdue highlighting, printable PDF, Shelf-import-ready item list CSV)",
       "hypothesis": "A post that hands over an ungated Excel and PDF template, then explains where sheets fail, should reach page 1 for 'equipment sign out sheet' and 'equipment checkout form', where page 1 has no software vendor with a usable template. Signup effect is unknown; this is the first Shelf page aimed at searchers who have not yet looked for software.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Target queries: equipment sign out sheet, equipment sign-out sheet template, equipment checkout form, equipment checkout form template, tool sign out sheet, equipment sign out sheet excel, equipment sign out sheet pdf, equipment checkout sheet. Templates at /templates/equipment-sign-out-sheet.xlsx, /templates/equipment-sign-out-sheet.pdf, /templates/equipment-item-list.csv. A template_download PostHog event is NOT wired yet (follow-up PR); until it ships, downloads are not measured. Measure at query level, plus PostHog signup_click sessions by entry page.",
@@ -2485,7 +2526,20 @@
         ],
         "note": "zero impressions sitewide before launch",
         "capturedAt": "2026-10-05"
-      }
+      },
+      "result": {
+        "clicks": 24,
+        "impressions": 2755,
+        "ctr": 0.87,
+        "position": 9.4,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WIN. Windows (28d each): before 2026-09-07..2026-10-04, right after 2026-10-08..2026-11-04, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 35 -> 24, avg position n/a -> 5.6 -> 9.4. Site control clicks 3,363 -> 3,541 -> 2,822 (x1.05 right after, x0.84 now). The 10-24 Nov 2026 core update sits between right after and now. Held page 1 for the main query through the core update: 'equipment sign out sheet' pos 5.4 -> 5.7 with impressions 188 -> 718 (clicks 4 -> 1). Also 'tool sign out sheet' 8.7 -> 8.3, 'equipment sign out sheet pdf' 10 -> 7.8, 'equipment checkout sheet' 10 -> 10.4; 'equipment checkout form' slipped 9.5 -> 26.3. Page impressions 2,275 -> 2,755."
     },
     {
       "id": "exp-056",
@@ -2494,7 +2548,7 @@
       "before": "2023 post, 958 words, generic benefits list with no placement, lookup or numbering guidance. Position 8 to 12 on laptop-tag queries (laptop asset tag 10.4, asset tags for laptops 9.4, computer asset tag 9.3, what is an asset tag on a laptop 7.0), 3 clicks a quarter, and Google's AI answer cites the page for its definition.",
       "after": "About 2,400-word guide that opens with a one-sentence definition, then a tag-type comparison table, placement per device class, firmware asset-tag lookup commands (Windows, Linux, macOS, Chromebook), Dell/Lenovo/HP tools, a numbering format, a school 1:1 section, printing options and a 4-question FAQ, with cited sources.",
       "hypothesis": "Answering the lookup and placement intents (how to find the asset tag number, dell asset tag, chromebook asset tag) and keeping the quotable definition lifts the page from positions 8-12 into the top 5 for laptop and computer asset tag queries and keeps the AI-answer citation.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Brief B1. URL, canonicalUrl and date kept; updated set to 2026-10-05. Measure at QUERY level: laptop asset tag, asset tag on laptop, asset tags for laptops, asset tags for computers, computer asset tag, school computer asset tags, what is an asset tag on a laptop, asset tag number on laptop, dell asset tag, chromebook asset tag. Check whether the AI answer still cites the page. Placement photos are a later human task.",
@@ -2607,7 +2661,20 @@
         ],
         "note": "query level on the rewritten post; AI answer cited this page for \"asset tags for laptops\" on 2026-10-05",
         "capturedAt": "2026-10-05"
-      }
+      },
+      "result": {
+        "clicks": 15,
+        "impressions": 4363,
+        "ctr": 0.34,
+        "position": 9.7,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WON THEN LOST. Windows (28d each): before 2026-09-07..2026-10-04, right after 2026-10-08..2026-11-04, now 2026-11-22..2026-12-19. Page clicks 16 -> 53 -> 15, avg position 9 -> 5.3 -> 9.7. Site control clicks 3,363 -> 3,541 -> 2,822 (x1.05 right after, x0.84 now). The 10-24 Nov 2026 core update sits between right after and now. Impressions 6,238 -> 13,685 -> 4,363. On this page, before -> right after -> now: 'school computer asset tags' 9.9 -> 4.0 -> 30.7, 'computer asset tag' 9.6 -> 7.8 -> 25, 'asset tags for laptops' 8.8 -> 11.2 -> 31, 'asset tags for computers' 9.8 -> 11.6 -> 54. Held: 'laptop asset tag' 10 -> 7.5 -> 6.8, 'asset tag number on laptop' 8.5 -> 6.8 -> 7.8, 'what is an asset tag on a laptop' 6.6 -> 3.4 -> 5.0. /blog/asset-tags-guide now outranks it on the lost queries (e.g. 'computer asset tag' 16.2, 'asset tags for computers' 20.3)."
     },
     {
       "id": "exp-055",
@@ -2616,7 +2683,7 @@
       "before": "No shelf.nu page targeted Sortly pricing queries ('sortly pricing' 170 US searches a month); /alternatives/sortly ranks 1.9 for 'sortly free alternative' and 8.2 for 'sortly free' with no dated pricing answer",
       "after": "Dedicated, dated Sortly pricing explainer: plan table sourced from sortly.com/pricing and the Sortly help center, year-two cost calculated from Sortly's own renewal terms, free plan limits, worked totals, and Shelf prices for the same team sizes",
       "hypothesis": "Third-party pages on page 1 copy the introductory price and disagree with each other. A dated page that shows the year-two price from Sortly's own terms, and the free plan's exact limits, should rank on page 1 for 'sortly pricing' and 'sortly free plan' and convert like the Sortly alternative page.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Target queries: sortly pricing, sortly cost, sortly free plan, sortly free plan limits, is sortly free, sortly price increase, sortly renewal price, sortly alternative free. Measure at query level, plus PostHog signup_click sessions by entry page (goal >= 5%). Link from /alternatives/sortly (pricing row + FAQ) is a follow-up.",
@@ -2674,7 +2741,20 @@
         ],
         "note": "before launch these landed on /alternatives/sortly",
         "capturedAt": "2026-10-05"
-      }
+      },
+      "result": {
+        "clicks": 4,
+        "impressions": 2139,
+        "ctr": 0.19,
+        "position": 5.6,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] SMALL WIN. Windows (28d each): before 2026-09-07..2026-10-04, right after 2026-10-08..2026-11-04, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 9 -> 4, avg position n/a -> 4.8 -> 5.6. Site control clicks 3,363 -> 3,541 -> 2,822 (x1.05 right after, x0.84 now). The 10-24 Nov 2026 core update sits between right after and now. Page 1 from launch and held through the core update, few clicks. On this page, right after -> now: 'sortly pricing' 6.1 -> 8.6 (155 -> 101 impr, 0 clicks), 'sortly cost' 5.2 -> 7.2, 'sortly free plan' 6.7 -> 5.9, 'is sortly free' 6.7 -> 7.6. Watch: /alternatives/sortly ranked pos 1 for 'is sortly free' before and right after; now the pricing page is the ranking URL at 7.6."
     },
     {
       "id": "exp-062",
@@ -2683,7 +2763,7 @@
       "before": "936-word post (updated May 2026) with a short comparison table and generic definitions. Position 7.6 to 11.3 for 'asset management vs inventory management' and its variants, 23.7 for 'asset and inventory management', 19 to 24 for 'asset and inventory management system'. no measurable signup clicks in 90 days.",
       "after": "About 2,000-word rewrite that opens with a one-sentence definition pair, then an 11-row decision table (identity, lifespan, what you count vs book vs depreciate, balance sheet, typical tools, owner), a section on supplies that sit between the two, 'can one tool do both' with Shelf's individually tracked plus quantity-tracked model as the worked example, an ITAM vs inventory section, and a 5-question FAQ from People also ask, with cited sources.",
       "hypothesis": "Page 1 for these queries is weak (forum threads, a county schools PDF, community posts). A quotable definition pair plus a decision table and direct answers to the People-also-ask questions should lift the page into the top 5 for 'asset management vs inventory management' and 'it asset management vs inventory management', and onto page 1 for 'asset and inventory management system', by showing equipment and supplies tracked in one workspace.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Brief B3. URL, canonicalUrl and date kept; updated set to 2026-10-05. Measure at QUERY level: asset management vs inventory management, inventory management vs asset management, asset and inventory management, asset and inventory management system, it asset management vs inventory management, inventory vs asset, asset vs inventory, difference between asset management and inventory management. Check whether the AI answer cites the page.",
@@ -2782,7 +2862,20 @@
         ],
         "note": "query level on the rewritten post",
         "capturedAt": "2026-10-05"
-      }
+      },
+      "result": {
+        "clicks": 1,
+        "impressions": 584,
+        "ctr": 0.17,
+        "position": 39.5,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WON THEN LOST. Windows (28d each): before 2026-09-07..2026-10-04, right after 2026-10-08..2026-11-04, now 2026-11-22..2026-12-19. Page clicks 2 -> 0 -> 1, avg position 12.7 -> 10.8 -> 39.5. Site control clicks 3,363 -> 3,541 -> 2,822 (x1.05 right after, x0.84 now). The 10-24 Nov 2026 core update sits between right after and now. On this page, before -> right after -> now: 'asset management vs inventory management' 15.2 -> 9.9 -> 23.2, 'it asset management vs inventory management' 13.9 -> 7.4 -> 60, 'asset vs inventory' 13 -> 9 -> 76.8, 'inventory vs asset' 10.9 -> 8.6 -> 74.3. The early gain was position only, never clicks. Impressions 1,490 -> 1,611 -> 584."
     },
     {
       "id": "exp-061",
@@ -2791,7 +2884,7 @@
       "before": "No shelf.nu page targeted asset register or equipment inventory template queries; GSC showed zero impressions for 'fixed asset register' (260 searches a month, US), 'asset register' (140), 'fixed asset register template' (70), 'equipment inventory template' (140) and variants. Two 2024 'asset registry' posts (781 and 484 words) never ranked. Page 1 for 'asset register template' had no AI answer and no software vendor with a usable template.",
       "after": "New post with three free downloads: a fixed asset register in Excel (straight-line depreciation, accumulated depreciation and net book value formulas, 5 example rows), an equipment inventory list in Excel and CSV whose headers are Shelf's exact import headers (8 example rows). The two 2024 registry posts 301 to it.",
       "hypothesis": "An ungated register template with working depreciation formulas, plus an inventory list that imports into Shelf, should reach page 1 for 'asset register template' and 'equipment inventory template', where page 1 is directories, a Notion template and Pinterest. Consolidating the two thin registry posts gives the new URL their link equity.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Brief C3. Target queries: asset register template, fixed asset register template, asset register template excel, fixed asset register, asset register, equipment inventory template, equipment inventory list, equipment inventory excel template. Templates at /templates/fixed-asset-register.xlsx, /templates/equipment-inventory-list.xlsx, /templates/equipment-inventory-list.csv. A template_download PostHog event is NOT wired yet (same follow-up as exp-057). Measure at query level, plus PostHog signup_click sessions by entry page.",
@@ -2808,7 +2901,20 @@
         "capturedAt": "2026-10-05T11:15:00.000Z",
         "note": "new page, no GSC data before launch"
       },
-      "deployedAt": "2026-10-05"
+      "deployedAt": "2026-10-05",
+      "result": {
+        "clicks": 37,
+        "impressions": 3999,
+        "ctr": 0.93,
+        "position": 15,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WIN. Windows (28d each): before 2026-09-07..2026-10-04, right after 2026-10-08..2026-11-04, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 44 -> 37, avg position n/a -> 7.4 -> 15. Site control clicks 3,363 -> 3,541 -> 2,822 (x1.05 right after, x0.84 now). The 10-24 Nov 2026 core update sits between right after and now. On this page, right after -> now: 'fixed asset register template' 9.1 -> 4.5 (11 -> 232 impr), 'asset register template excel' 8.8 -> 5.0. Not on page 1: 'asset register template' 13.3 -> 18.4, 'asset register' 34.6 -> 62.1. Clicks right after -> now x0.84 against site x0.80; page impressions 2,587 -> 3,999."
     },
     {
       "id": "exp-059",
@@ -2817,7 +2923,7 @@
       "before": "Five 2023 posts split the asset-tag cluster (GSC 90d, 34,128 impressions, 5 clicks across the cluster): /blog/the-comprehensive-guide-to-asset-tagging-systems (6,173 impr, avg pos 21.4), /blog/how-to-choose-the-best-asset-tags-for-your-equipment (7,092 impr, pos 20.0), /blog/what-to-look-for-when-buying-an-asset-tag-or-asset-label-guide (4,204 impr, pos 15.7), /blog/the-great-asset-tag-debate-bridging-traditional-methods-with-modern-asset-management, /blog/the-fascinating-history-of-asset-tags ('government asset tags' 368 impr, pos 10.7). Query splits: 'property tags equipment' 377 impr at 15.3 on one post and 314 at 19.5 on another; 'asset tag' 273 at 19.4, 76 at 74, 53 at 12, 51 at 41 across four posts; 'asset tagging' 499 at 48.7 on the blog while /glossary/asset-tagging holds 1,446 impr at 17.3. /blog/what-sort-of-asset-tags-can-you-create-with-shelf also live.",
       "after": "One dated hub at /blog/asset-tags-guide (definition first, what a tag must carry, material and code tables, material by environment, PREFIX-SITE-YEAR-SEQUENCE numbering with Luhn check digit, placement table by asset class, government and federal property tags from FAR 52.245-1, DFARS 252.211-7003 and Oregon OAM 10.50.00.PR, buy vs print, mistakes, FAQ, sources). Five old posts 301 to the hub; what-sort-of-asset-tags-can-you-create-with-shelf 301 to /tools/asset-label-designer; old MDX deleted; internal links repointed; /glossary/asset-tagging links the hub in its first paragraph.",
       "hypothesis": "The cluster cannibalises itself: four or five Shelf URLs share each query and none reaches page 1. Folding them into one complete, dated hub (the May 2026 consolidation in PR #146 is the precedent that worked) should put /blog/asset-tags-guide on page 1 for 'asset tag', 'asset tags', 'property tags equipment' and 'asset tag numbering system', and keep 'government asset tags' at or above 10.7.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Target queries: asset tag, asset tags, asset tagging, asset tags for equipment, property tags equipment, fixed asset tags, asset tag numbering system, asset tag format, asset tag system, asset management tags, government asset tags. Evaluate at QUERY level, not page level. Spokes: /blog/qr-code-asset-tags (exp-060) and the laptop post /blog/the-importance-of-pc-asset-tags-for-computer-hardware. Watch that /glossary/asset-tagging does not lose 'asset tagging'.",
@@ -2952,7 +3058,20 @@
         ],
         "note": "queries of the six posts folded into the hub, before the 301s",
         "capturedAt": "2026-10-05"
-      }
+      },
+      "result": {
+        "clicks": 25,
+        "impressions": 6749,
+        "ctr": 0.37,
+        "position": 12.7,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] MIXED. Windows (28d each): before 2026-09-07..2026-10-04, right after 2026-10-08..2026-11-04, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 36 -> 25, avg position n/a -> 9.6 -> 12.7. Site control clicks 3,363 -> 3,541 -> 2,822 (x1.05 right after, x0.84 now). The 10-24 Nov 2026 core update sits between right after and now. Held on this page, right after -> now: 'government asset tags' 5.5 -> 6.0, 'asset tag system' 7.6 -> 8.5, 'fixed asset tags' 10.3 -> 12.3. Lost against the pre-consolidation best page: 'asset tags' 7.0 -> 34.8 (802 impr now), 'asset tags for equipment' 2.0 -> 22.3. Shelf's site-level best is now pos 1 for 'asset tagging' and pos 3 for 'asset tag', but the ranking URLs are /tools/asset-label-designer and /blog/qr-code-asset-tags; the guide itself sits at 33.4 and 21.6 for them."
     },
     {
       "id": "exp-060",
@@ -3118,7 +3237,7 @@
       "before": "No shelf.nu page targeted AssetTiger pricing queries ('asset tiger pricing' 86 and 'assettiger pricing' 83 GSC impressions in 90 days, positions 6.8 / 6.4); review sites such as Expert Market (updated 2 Oct 2025) still describe AssetTiger as free for 250 assets",
       "after": "Dedicated, dated AssetTiger pricing explainer: plan table sourced from assettiger.com/pricing, the free plan's removal dated with Internet Archive captures (free on 26 Jul 2026, 30-day trial from the 11 Sep 2026 capture), trial-end terms, what AssetTiger does well, and Shelf totals for three team sizes",
       "hypothesis": "Searchers asking 'is assettiger free' and 'assettiger pricing' get stale answers from pages written before AssetTiger dropped its free plan. A dated page that shows the change with archive captures should rank on page 1 for 'assettiger pricing' and 'is assettiger free' and convert like the AssetTiger alternative page (7.8% signup sessions).",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-05",
       "relatedPatterns": [],
       "notes": "Target queries: assettiger pricing, asset tiger pricing, is assettiger free, assettiger free plan, how much is assettiger, assettiger vs asset panda price, asset tiger cost. Measure at query level, plus PostHog signup_click sessions by entry page (goal >= 5%). Link from /alternatives/asset-tiger (pricing row + 'Is AssetTiger free?' FAQ) is a follow-up.",
@@ -3135,7 +3254,20 @@
         "capturedAt": "2026-10-05T11:15:00.000Z",
         "note": "new page, no GSC data before launch"
       },
-      "deployedAt": "2026-10-05"
+      "deployedAt": "2026-10-05",
+      "result": {
+        "clicks": 3,
+        "impressions": 776,
+        "ctr": 0.39,
+        "position": 5.6,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] SMALL WIN. Windows (28d each): before 2026-09-07..2026-10-04, right after 2026-10-08..2026-11-04, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 0 -> 3, avg position n/a -> 5.5 -> 5.6. Site control clicks 3,363 -> 3,541 -> 2,822 (x1.05 right after, x0.84 now). The 10-24 Nov 2026 core update sits between right after and now. Page 1 from launch and held through the core update; impressions 455 -> 776. On this page: 'asset tiger pricing' 7.4 -> 7.6 (59 impr now), 'assettiger pricing' 7.8 -> 7.1 (11 impr). Query volume is small."
     },
     {
       "id": "exp-063",
@@ -3144,7 +3276,7 @@
       "before": "Homepage body: hero with two unattributed quotes and a logo marquee, logo grid, founder letter, 5-question FAQ, scale block, 8 case-study cards, feature link grid, and (since PR #321) a six-card solutions picker. 641 words in <main>, 27 body links.",
       "after": "Homepage refresh: tabbed product hero with the Companion app, trust band by segment, why-teams-switch, scale block (750k / 20k+), platform section, 9 verified questions, 6 solution doors, featured stories, founder letter (unchanged), single closing CTA. ~2,160 words in <main>, 46 body links. Title, description, canonical, h1 and the Organization/WebSite/SoftwareApplication JSON-LD are byte-identical; the FAQPage JSON-LD is regenerated from the new question list.",
       "hypothesis": "GUARDRAIL experiment, not a CTR test: the goal is NO LOSS. The homepage is the #1 organic page (2,916 clicks / 182k impr in the 90 days to 2026-09-15). Non-brand clicks (364 of the top-1000 queries) are one cluster at pos 4.5-7: 'free asset management software' (50), 'open source asset management software' (19), 'asset management software free' (17), 'open source asset management' (16), 'free asset tracking software' (12). Those rankings rest on the title (exp-002 winner), description, JSON-LD and links, none of which change. The risk a redesign carries is internal links: the mega menu is not in the static HTML, so feature and case-study pages get homepage link equity only from the body. All 27 live body links are kept (two compact link rows) and 19 are added, including 7 solutions pages that had no homepage body link. Expect: non-brand cluster position flat (+/- 1) and clicks flat or up; a lift in impressions for the newly linked solutions pages is the upside to watch. Evaluate brand and non-brand separately, on full weeks.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-06",
       "relatedPatterns": [],
       "notes": "Do not evaluate on the page aggregate alone: brand queries (1,375 clicks) dominate it and will mask a non-brand move. Parity was checked on the built out/index.html against the live page: same title/description/canonical/h1, same JSON-LD types, 27/27 body links kept, 154 of 423 non-brand query words covered vs 90 live. Re-run the same check against production after deploy. Ranking words worked back in on purpose: 'equipment inventory', 'equipment scheduling', 'asset database', 'open-source', 'higher education', 'double-bookings'. Rebased 2026-10-06: main had added a solutions picker (PR #321, six /solutions links); the refresh keeps all of those links in its segments section.",
@@ -3260,7 +3392,20 @@
           }
         ]
       },
-      "deployedAt": "2026-10-07"
+      "deployedAt": "2026-10-07",
+      "result": {
+        "clicks": 780,
+        "impressions": 68885,
+        "ctr": 1.13,
+        "position": 18.2,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "homepage aggregate over all queries, 'now' window (28 days); non-brand clicks 62, brand 305"
+      },
+      "learnings": "[read-out 2026-12-21] WARNING. Windows (28d each): before 2026-09-09..2026-10-06, right after 2026-10-10..2026-11-06, now 2026-11-22..2026-12-19. Homepage (all queries) clicks 991 -> 960 -> 780, avg position 12.1 -> 10.3 -> 18.2. Site control clicks 3,417 -> 3,534 -> 2,822 (x1.03 right after, x0.83 now). The 10-24 Nov 2026 core update sits between right after and now. Guardrail was no loss; non-brand did not hold. Homepage non-brand clicks 115 -> 96 -> 62 (-17% right after against site +3%), pos 16.1 -> 16.7 -> 19.6, impressions 21,177 -> 22,563 -> 42,350. Brand clicks 461 -> 419 -> 305. The non-brand dip was there before the core update; the further drop to 62 cannot be separated from the update."
     },
     {
       "id": "exp-064",
@@ -3269,7 +3414,7 @@
       "before": "Pricing page in the old style: badge eyebrow, logos, Switch toggle defaulting to MONTHLY, Card plan grid ('Everything in Free' under a plan named Personal), add-ons, app callout, trusted-by, testimonial, CTA block, feature table, Accordion FAQ.",
       "after": "Same content in the refresh's style: segmented billing control defaulting to YEARLY (the audit's sanctioned lever: ~88% never touch the toggle, so the default decides which price nearly everyone sees), 'Everything in Personal', ring-style cards, same add-ons/feature table, FAQ as the shared 'questions' section with FAQPage schema generated from the rendered list, store badges tracked (app_store_click, pricing_callout).",
       "hypothesis": "GUARDRAIL, not a CTR test: body-only redesign in the homepage refresh's style; title, description, canonical, h1 and JSON-LD types unchanged; every body link on the live page kept. Expect flat position and clicks; judge brand and non-brand separately on full weeks. The one behavioural change is the yearly default: watch pricing_cta by plan and billing (baseline 2026-08-05: ~15% CTA rate, 80% of clicks to Free, team/yearly 13 vs team/monthly 29 per 30d).",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-06",
       "relatedPatterns": [],
       "notes": "Stacked on the homepage refresh (exp-063). Metric = pricing_cta rate and the team yearly/monthly split, not signups.",
@@ -3285,7 +3430,20 @@
         "capturedAt": "2026-10-07T08:04:45.307Z"
       },
       "evaluateAfterDays": 28,
-      "deployedAt": "2026-10-07"
+      "deployedAt": "2026-10-07",
+      "result": {
+        "clicks": 34,
+        "impressions": 2598,
+        "ctr": 1.31,
+        "position": 6.5,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WIN. Windows (28d each): before 2026-09-09..2026-10-06, right after 2026-10-10..2026-11-06, now 2026-11-22..2026-12-19. Page clicks 30 -> 24 -> 34, avg position 3 -> 3.5 -> 6.5. Site control clicks 3,417 -> 3,534 -> 2,822 (x1.03 right after, x0.83 now). The 10-24 Nov 2026 core update sits between right after and now. Guardrail passed: no lasting loss. The dip to 24 right after is 6 clicks on a small base and clicks are above baseline now; impressions 1,205 -> 1,587 -> 2,598. Brand and non-brand were not split in this read-out."
     },
     {
       "id": "exp-065",
@@ -3294,7 +3452,7 @@
       "before": "App page with a stock photo of a hand holding a phone, invented floating labels, icon feature cards, untracked store badges.",
       "after": "Real App Store screens (scan, asset, audit, inventory, booking) in the hero and three feature moments; same 'three ways' / app-vs-web / platform content; 'Already using Shelf? Log in' under the hero and a 'New to Shelf?' signup card (signup_click mobile_app_page); store badges tracked (app_store_click with location); FAQ as the shared questions section.",
       "hypothesis": "GUARDRAIL, not a CTR test: body-only redesign in the homepage refresh's style; title, description, canonical, h1 and JSON-LD types unchanged; every body link on the live page kept. Expect flat position and clicks; judge brand and non-brand separately on full weeks. Conversion here is the store click, which was invisible until app_store_click; the 2026-08 audit found ~80% of visitors are existing users and the page converts ~25% on its real job, so do NOT read the intent-rate column for this page.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-06",
       "relatedPatterns": [],
       "notes": "Stacked on the homepage refresh (exp-063). The KB article /knowledge-base/shelf-mobile-app owns the 'shelf app' search cluster (123k impr/90d, pos 8); this page's title is untouched and no redirect is involved.",
@@ -3310,7 +3468,20 @@
         "capturedAt": "2026-10-07T08:04:47.539Z"
       },
       "evaluateAfterDays": 28,
-      "deployedAt": "2026-10-07"
+      "deployedAt": "2026-10-07",
+      "result": {
+        "clicks": 23,
+        "impressions": 1200,
+        "ctr": 1.92,
+        "position": 15.2,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WIN. Windows (28d each): before 2026-09-09..2026-10-06, right after 2026-10-10..2026-11-06, now 2026-11-22..2026-12-19. Page clicks 20 -> 24 -> 23, avg position 4.8 -> 6.3 -> 15.2. Site control clicks 3,417 -> 3,534 -> 2,822 (x1.03 right after, x0.83 now). The 10-24 Nov 2026 core update sits between right after and now. Guardrail passed: clicks held in every window. Average position fell to 15.2 after the core update while impressions doubled (572 -> 950 -> 1,200). Brand and non-brand were not split in this read-out."
     },
     {
       "id": "exp-066",
@@ -3319,7 +3490,7 @@
       "before": "No page. The site never mentioned inFlow; GSC showed only 'inflow vs sortly' at position 82 (86 impressions in 16 months) via /alternatives/sortly.",
       "after": "New /alternatives/inflow page in the alternatives format: inFlow 2026 prices from its pricing page (checked 2026-10-09), honest 'when inFlow is a better fit' section (sales/purchase orders, manufacturing, Showroom B2B portal), inFlow's own locations-as-employees asset-tracking workaround cited, and an 8-question FAQ covering pricing, cost vs Shelf, CSV migration steps (Settings > Export > Product Details into Shelf CSV import), keeping barcodes, consumables, mobile, non-profit discount and open source.",
       "hypothesis": "Demand is small but high-intent (DataForSEO US: inflow pricing 50/mo, inflow inventory pricing 30, inflow inventory alternative(s) 10, sortly vs inflow 20) and page 1 for 'inflow inventory alternative' is weak (Reddit, directories, a 2011 Spiceworks thread). Alternatives pages convert at 6-16% vs 0.5% for informational posts, so a page-1 position should bring a few qualified signups a month and gives sales a link for inFlow switchers.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-09",
       "relatedPatterns": [],
       "notes": "Measure at QUERY level: inflow alternative, inflow inventory alternative, inflow alternatives, inflow pricing, inflow inventory pricing, how much does inflow cost, inflow vs sortly, sortly vs inflow. Re-check inFlow prices quarterly with the other alternatives pages.",
@@ -3335,7 +3506,20 @@
         ],
         "capturedAt": "2026-10-09T00:00:00.000Z"
       },
-      "deployedAt": "2026-10-09"
+      "deployedAt": "2026-10-09",
+      "result": {
+        "clicks": 0,
+        "impressions": 120,
+        "ctr": 0,
+        "position": 13.3,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WON THEN LOST. Windows (28d each): before 2026-09-11..2026-10-08, right after 2026-10-12..2026-11-08, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 0 -> 0, avg position n/a -> 5.6 -> 13.3. Site control clicks 3,466 -> 3,576 -> 2,822 (x1.03 right after, x0.81 now). The 10-24 Nov 2026 core update sits between right after and now. 0 clicks in every window. On this page, right after -> now: 'inflow alternatives' 1.7 (48 impr) -> 55.5 (2 impr), 'inflow inventory alternative' 8.1 -> 15.6, 'inflow alternative' 3.8 -> 20. Page impressions 488 -> 120."
     },
     {
       "id": "exp-067",
@@ -3344,7 +3528,7 @@
       "before": "No page. The site never compared Shelf with MaintainX (CMMS group had UpKeep and Limble only).",
       "after": "New /alternatives/maintainx page: MaintainX per-user prices from its pricing page (checked 2026-10-09), Autodesk ownership, honest 'when MaintainX is a better fit' (PM programs, technicians, parts + POs, machine data, free requesters), help-center finding that check-out, bookings and custody are not described, and an 8-question FAQ (price, cost vs Shelf, equipment check-out, CSV migration via Reporting > Export Data > Assets, keeping codes, preventive maintenance, mobile, open source).",
       "hypothesis": "DataForSEO US 2026-10-09: maintainx pricing 320/mo, maintainx alternative 40/mo (CPC about $84, a buying search). Alternatives pages convert at 6-16% vs 0.5% for blog posts. A pricing FAQ plus a clear 'equipment check-out vs maintenance' angle should reach page 1 for 'maintainx alternative' and pick up long-tail pricing queries from teams that want tool and equipment tracking rather than a CMMS.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-09",
       "relatedPatterns": [],
       "notes": "Measure at QUERY level: maintainx alternative, maintainx alternatives, maintainx competitor, maintainx pricing, maintainx cost, maintainx vs. Re-check MaintainX prices quarterly with the other alternatives pages.",
@@ -3360,7 +3544,20 @@
         ],
         "capturedAt": "2026-10-09T00:00:00.000Z"
       },
-      "deployedAt": "2026-10-09"
+      "deployedAt": "2026-10-09",
+      "result": {
+        "clicks": 0,
+        "impressions": 127,
+        "ctr": 0,
+        "position": 13.2,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] NO EFFECT. Windows (28d each): before 2026-09-11..2026-10-08, right after 2026-10-12..2026-11-08, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 0 -> 0, avg position n/a -> 7.4 -> 13.2. Site control clicks 3,466 -> 3,576 -> 2,822 (x1.03 right after, x0.81 now). The 10-24 Nov 2026 core update sits between right after and now. Never ranked for its target: 'maintainx alternative' pos 28.2 (5 impr) right after, 46 (2 impr) now; no other target query has data. 0 clicks in every window; page impressions 216 -> 127."
     },
     {
       "id": "exp-068",
@@ -3369,7 +3566,7 @@
       "before": "Image-only scanner: decodes one uploaded image at a time, no camera. Position ~15 for 'online barcode scanner' and 'barcode scanner online' while every page above it also scans live with the webcam or phone camera.",
       "after": "Live camera scanning (rear camera by default, camera switcher, permission-denied and no-camera fallbacks), continuous multi-scan into a list with skip-duplicates, multi-image upload, copy one/all, CSV export (code, format, scanned_at). Title, description, H1, intro, How it works and FAQ rewritten for camera + image; FAQ adds phone/webcam and export questions; link to the new /tools/qr-code-scanner.",
       "hypothesis": "Matching the SERP's feature set (camera + image) and saying so in the title should lift the page into the top 5 for online barcode scanner / barcode scanner online / scan barcode online / barcode reader online (about 5,400 searches/month each for the first two).",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-12",
       "relatedPatterns": [],
       "notes": "Measure at QUERY level: online barcode scanner, barcode scanner online, scan barcode online, barcode reader online, barcode scanner, webcam barcode scanner, scan barcode with camera. Also watch tool_interact events (camera_start, scan, image_decode, csv_download) for engagement.",
@@ -3385,7 +3582,20 @@
         ],
         "capturedAt": "2026-10-12T12:53:37.060Z"
       },
-      "deployedAt": "2026-10-12"
+      "deployedAt": "2026-10-12",
+      "result": {
+        "clicks": 321,
+        "impressions": 34608,
+        "ctr": 0.93,
+        "position": 11.5,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] MIXED. Windows (28d each): before 2026-09-14..2026-10-11, right after 2026-10-15..2026-11-11, now 2026-11-22..2026-12-19. Page clicks 482 -> 513 -> 321, avg position 10.8 -> 9.2 -> 11.5. Site control clicks 3,429 -> 3,561 -> 2,822 (x1.04 right after, x0.82 now). The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. Target queries moved up and held through the core update, before -> right after -> now: 'online barcode scanner' 8.9 -> 8.7 -> 6.3, 'barcode scanner online' 9.4 -> 8.8 -> 7.3, 'scan barcode online' 12.1 -> 9.5 -> 7.8, 'barcode reader online' 10.9 -> 9.3 -> 9.4; 'barcode scanner' 11.9 -> 7.0 -> 12.2 (clicks 2 -> 11 -> 35). Clicks on these five queries 70 -> 57 -> 65, while clicks on all other queries went 412 -> 456 -> 256: page clicks are x0.67 now against site x0.82, and the loss is outside the targets."
     },
     {
       "id": "exp-069",
@@ -3394,7 +3604,7 @@
       "before": "No page. 'qr code scanner online' and 'qr code reader online' had no Shelf page; the barcode scanner was image-only.",
       "after": "New /tools/qr-code-scanner using the same scanner component in a QR-first variant: camera + image, readable payloads (URL with domain shown first, Wi-Fi with hidden password, vCard/MECARD contact, mailto, tel, SMS, geo), links never opened automatically, how-to for iPhone / Android / laptop, a QR link safety section and an 8-question FAQ.",
       "hypothesis": "qr code scanner online and qr code reader online get about 14,800 searches/month each, and page 1 is small tool sites offering camera + image upload. A faster, private, no-app page with readable payloads should reach page 1.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-12",
       "relatedPatterns": [],
       "notes": "Measure at QUERY level: qr code scanner online, qr code reader online, scan qr code online, scan qr code from image, qr scanner webcam, qr code scanner, qr code reader.",
@@ -3410,7 +3620,20 @@
         ],
         "capturedAt": "2026-10-12T00:00:00.000Z"
       },
-      "deployedAt": "2026-10-12"
+      "deployedAt": "2026-10-12",
+      "result": {
+        "clicks": 14,
+        "impressions": 2230,
+        "ctr": 0.63,
+        "position": 13,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] SMALL WIN. Windows (28d each): before 2026-09-14..2026-10-11, right after 2026-10-15..2026-11-11, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 15 -> 14, avg position n/a -> 14.5 -> 13. Site control clicks 3,429 -> 3,561 -> 2,822 (x1.04 right after, x0.82 now). The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. About 14 clicks per 28 days, held through the core update; impressions 3,457 -> 2,230. On this page, right after -> now: 'qr code scanner online' 9.2 -> 11.5 (1,112 -> 224 impr), 'scan qr code online' 11 -> 21.6, 'qr code reader online' 13.4 -> 19.3. Shelf does rank pos 1 for 'qr code scanner online' now, but the ranking URL is /tools/barcode-scanner, not this page."
     },
     {
       "id": "exp-070",
@@ -3419,7 +3642,7 @@
       "before": "No barcode generator on the site. Free tools covered QR generation, barcode scanning and asset labels, but nothing that makes Code 128 / EAN / UPC barcodes or prints them on label sheets.",
       "after": "New /tools/barcode-generator: in-browser generator (bwip-js, lazy-loaded) for Code 128, Code 39, EAN-13, UPC-A, EAN-8, ITF-14, Data Matrix and QR with per-type validation and check digits; single mode with PNG/SVG/PDF; bulk mode from a pasted list, a CSV column or a prefix+number sequence (up to 1,000) with valid/invalid counts; vector PDF label sheets for Avery 5160/8160, 5163, L7160, L7651, one-per-page and a custom grid, plus ZIP of PNG/SVG. Content: type-choice table, how to print labels, barcodes for asset tracking (Shelf QR + Alternative Barcodes add-on), GS1 note, 7-question FAQ (FAQPage JSON-LD). Linked from /tools, the navbar blurb, the scanner page, sitemap and llms.txt.",
       "hypothesis": "'barcode generator' gets 450,000 US searches a month but its page 1 is out of reach; the realistic targets have low competition and page 1 made of small tool sites: bulk barcode generator 1,600/mo, barcode label generator 590/mo, code 128 generator 390/mo, plus long tail (free barcode generator, barcode generator for inventory, batch barcode generator, code 39 / EAN-13 / UPC generator, barcode sheet, avery barcode labels). Free tools are the 2nd-biggest signup source after the homepage and these searchers are inventory/asset people, so a working bulk + label-sheet tool should rank for the long tail within weeks and feed signups.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-12",
       "relatedPatterns": [],
       "notes": "Measure at QUERY level: bulk barcode generator, barcode label generator, code 128 generator, code 128 barcode generator, code 39 generator, ean 13 generator, ean 13 barcode generator, upc generator, upc barcode generator, free barcode generator, barcode generator for inventory, batch barcode generator, barcode sheet generator, avery barcode labels, barcode generator. Also watch PostHog tool_interact (tool=barcode_generator) for generate_bulk and download_pdf_sheet counts, and signup_click from this page.",
@@ -3435,7 +3658,20 @@
         ],
         "capturedAt": "2026-10-12T00:00:00.000Z"
       },
-      "deployedAt": "2026-10-12"
+      "deployedAt": "2026-10-12",
+      "result": {
+        "clicks": 70,
+        "impressions": 4915,
+        "ctr": 1.42,
+        "position": 10.4,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WIN. Windows (28d each): before 2026-09-14..2026-10-11, right after 2026-10-15..2026-11-11, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 31 -> 70, avg position n/a -> 9.9 -> 10.4. Site control clicks 3,429 -> 3,561 -> 2,822 (x1.04 right after, x0.82 now). The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. Clicks more than doubled through the core update while site clicks fell; impressions 1,139 -> 4,915. The clicks come from the long tail: the named targets have almost no impressions yet ('bulk barcode generator' pos 12.8, 'barcode sheet generator' 12.3, 'code 128 generator' 22.7, each under 15 impr)."
     },
     {
       "id": "exp-071",
@@ -3444,7 +3680,7 @@
       "before": "No page for blurry or unreadable QR codes. The scanner tools gave up after one plain decode pass and showed a generic 'no barcode detected' message.",
       "after": "New /tools/blurry-qr-code-reader using the shared scanner in a 'blurry' variant (opens on Image). All scanner pages gain a time-boxed clean-up pass when a still image fails (inverted colors, contrast stretch, local threshold for uneven lighting, unsharp mask, resizing; 2D codes), inverted camera frames for light-on-dark codes, a 'Read after ...' note and specific retake advice when nothing reads. Content: what the clean-up does and its limits, 8 causes of scan failure with fixes, QR error correction levels L/M/Q/H, how to retake a photo, making codes that keep scanning, 7-question FAQ (FAQPage JSON-LD). Linked from /tools, /tools/qr-code-scanner, /tools/barcode-scanner, sitemap and llms.txt.",
       "hypothesis": "'blurry qr code' gets 14,800 US searches/month, plus 'qr code not scanning' 1,900, 'qr code won't scan' 260 and 'why won't my qr code scan' 110. Page 1 for 'blurry qr code' is weak (a Reddit thread, small sharpen-and-decode tools, a YouTube video, an old blog post), so a working in-browser reader with honest, specific fixes should reach page 1 within weeks.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-12",
       "relatedPatterns": [],
       "notes": "Measure at QUERY level: blurry qr code, read blurry qr code, qr code not scanning, qr code won't scan, why won't my qr code scan, damaged qr code, scan damaged qr code, inverted qr code, engraved qr code. Also watch PostHog tool_interact (tool=blurry_qr_code_reader) image_decode with enhanced=yes vs image_no_code, and the same enhanced split on barcode_scanner and qr_code_scanner.",
@@ -3460,7 +3696,20 @@
         ],
         "capturedAt": "2026-10-12T00:00:00.000Z"
       },
-      "deployedAt": "2026-10-12"
+      "deployedAt": "2026-10-12",
+      "result": {
+        "clicks": 189,
+        "impressions": 4821,
+        "ctr": 3.92,
+        "position": 5.7,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WIN. Windows (28d each): before 2026-09-14..2026-10-11, right after 2026-10-15..2026-11-11, now 2026-11-22..2026-12-19. Page clicks 0 (new page) -> 92 -> 189, avg position n/a -> 7.3 -> 5.7. Site control clicks 3,429 -> 3,561 -> 2,822 (x1.04 right after, x0.82 now). The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. Clicks doubled through the core update while site clicks fell; impressions 1,946 -> 4,821. On this page: 'blurry qr code' 11 -> 8.4, 'damaged qr code' 7.9 (new)."
     },
     {
       "id": "exp-072",
@@ -3470,7 +3719,7 @@
       "after": "One-sentence definition of equipment management software + a 7-point 'what to look for' list at the top, a 5-question FAQ (definition, vs CMMS, free options, cost, features), updated 2026-10-12.",
       "hypothesis": "Google's AI Overview for 'equipment management software' (2026-10-12) opens with a definition + feature list + named tools and does not cite shelf.nu. The cited pattern elsewhere (/solutions/equipment-check-in, quoted first for 'equipment checkout software') is a crisp one-sentence definition. Adding one plus feature and FAQ answers should get the page cited and Shelf named.",
       "notes": "Measure: AI Overview citation for equipment management software / best equipment management software (scratchpad audit/aio.py), plus GSC query position. Competitor prices in the table are dated April 2026: re-verify in the quarterly check.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-12",
       "deployedAt": "2026-10-12",
       "relatedPatterns": [],
@@ -3485,7 +3734,20 @@
           "2026-10-11"
         ],
         "capturedAt": null
-      }
+      },
+      "result": {
+        "clicks": 6,
+        "impressions": 3857,
+        "ctr": 0.16,
+        "position": 41.2,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WON THEN LOST. Windows (28d each): before 2026-09-14..2026-10-11, right after 2026-10-15..2026-11-11, now 2026-11-22..2026-12-19. Page clicks 1 -> 12 -> 6, avg position 15.5 -> 14.4 -> 41.2. Site control clicks 3,429 -> 3,561 -> 2,822 (x1.04 right after, x0.82 now). The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. 'equipment management software' query group on this page: pos 23.7 -> 21.5 -> 56.1 (954 -> 1,280 -> 717 impr, clicks 0 -> 2 -> 3). Page impressions 5,528 -> 7,882 -> 3,857. AI Overview citation was not re-checked in this read-out."
     },
     {
       "id": "exp-073",
@@ -3495,7 +3757,7 @@
       "after": "One-sentence definition, an 8-point 'what to look for' list, a 'Shelf at a glance' block (free plan, Team $67/$370, QR + Alternative Barcodes, scan location, no GPS/Bluetooth tags, no work orders) and a 5-question FAQ (FAQPage JSON-LD via the solutions layout).",
       "hypothesis": "The AI Overview for 'tool tracking software' (2026-10-12) lists definition, named tools and 'core features to look for' and does not cite shelf.nu. Matching that structure with honest facts should earn a citation and lift the page from ~28 toward page 1.",
       "notes": "Measure: AI Overview citation for tool tracking software / tool tracking system, GSC query position.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-12",
       "deployedAt": "2026-10-12",
       "relatedPatterns": [],
@@ -3510,7 +3772,20 @@
           "2026-10-11"
         ],
         "capturedAt": null
-      }
+      },
+      "result": {
+        "clicks": 11,
+        "impressions": 4454,
+        "ctr": 0.25,
+        "position": 27.7,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] NO EFFECT. Windows (28d each): before 2026-09-14..2026-10-11, right after 2026-10-15..2026-11-11, now 2026-11-22..2026-12-19. Page clicks 23 -> 25 -> 11, avg position 21.4 -> 23.3 -> 27.7. Site control clicks 3,429 -> 3,561 -> 2,822 (x1.04 right after, x0.82 now). The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. Tool-tracking query group on this page: pos 28.6 -> 29.9 -> 32.2 (662 -> 982 -> 1,123 impr, clicks 1 -> 0 -> 0). The definition structure did not move the page toward page 1. AI Overview citation was not re-checked in this read-out."
     },
     {
       "id": "exp-074",
@@ -3519,7 +3794,7 @@
       "before": "SEO title 'IT Asset Management Software — Free, Open Source'; 339 impressions / 0 clicks in 90 days at positions 55-90; generic copy; FAQ in bold (no FAQPage schema); 4.7% entry-session intent vs 20-40% on other solution pages.",
       "after": "Retargeted to physical IT asset tracking (title 'IT Asset Tracking for Laptops, Loaners and Chromebooks'): definition-first opening, explicit 'Shelf is not' (network discovery, software licenses, MDM), IT workflows (onboarding/offboarding custody, loaner pools, Chromebook carts as kits, serials + warranty reminders, SSO, moving from spreadsheets/Snipe-IT), 8-question FAQ as ### (FAQPage JSON-LD), pricing answer.",
       "hypothesis": "IT hardware is a top paying segment (11/258 signups paid, 4.3%, 180d) but the page targets the enterprise ITAM head term it cannot win. Matching the physical-tracking intent (it asset tracking 210/mo CPC $81, it asset inventory 210 CPC $47, laptop loaner program 170, chromebook tracking 110) and giving AI answers a clear definition and boundaries should get the page ranked and cited, and raise entry intent toward the other solution pages.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-14",
       "deployedAt": "2026-10-14",
       "relatedPatterns": [],
@@ -3535,7 +3810,20 @@
           "2026-10-12"
         ],
         "capturedAt": "2026-10-14T00:00:00.000Z"
-      }
+      },
+      "result": {
+        "clicks": 10,
+        "impressions": 936,
+        "ctr": 1.07,
+        "position": 21.7,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] SMALL WIN. Windows (28d each): before 2026-09-16..2026-10-13, right after 2026-10-17..2026-11-13, now 2026-11-22..2026-12-19. Page clicks 6 -> 4 -> 10, avg position 41.4 -> 23.1 -> 21.7. Site control clicks 3,428 -> 3,557 -> 2,822 (x1.04 right after, x0.82 now). The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. Position gain held through the core update; clicks are a small base. For the 'it asset' query group Google still ranks the homepage (pos 19.1 -> 19.9 -> 26.4, 84 -> 148 -> 475 impr); this page shows for 1 impression there. No usable target-query data for this page in the read-out."
     },
     {
       "id": "exp-075",
@@ -3544,7 +3832,7 @@
       "before": "Generic opening; no rental-vs-internal distinction; FAQ in bold (no FAQPage schema); recurring-booking answer evasive; page 2 for booking queries.",
       "after": "Definition-first opening; explicit 'for teams that share equipment internally, not rental shops (Booqable, Rentman, EZRentOut); Shelf takes no payments'; 6-point what-to-look-for list; FAQ as ### (FAQPage) with new 'Who can book' (Base requests + admin approval, Self-service books) and 'payments/deposits: no'; recurring answer made honest (duplicate a booking); meta description says teams, not rental shops.",
       "hypothesis": "Google's AI Overview for 'equipment booking system' asks whether users are external customers or internal staff/students. Owning the internal case explicitly should earn the AI citation and page-1 rank for internal-intent queries (equipment booking system, equipment reservation system, lab/university equipment booking) while sending rental intent elsewhere.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-14",
       "deployedAt": "2026-10-14",
       "relatedPatterns": [],
@@ -3560,7 +3848,20 @@
           "2026-10-12"
         ],
         "capturedAt": "2026-10-14T00:00:00.000Z"
-      }
+      },
+      "result": {
+        "clicks": 13,
+        "impressions": 3601,
+        "ctr": 0.36,
+        "position": 17.4,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] NO EFFECT. Windows (28d each): before 2026-09-16..2026-10-13, right after 2026-10-17..2026-11-13, now 2026-11-22..2026-12-19. Page clicks 15 -> 20 -> 13, avg position 10.6 -> 13.2 -> 17.4. Site control clicks 3,428 -> 3,557 -> 2,822 (x1.04 right after, x0.82 now). The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. Booking query group on this page: pos 12.6 -> 11.3 -> 14.4 (806 -> 1,129 -> 1,486 impr, 1 click in each window). No move onto page 1. AI Overview citation was not re-checked in this read-out."
     },
     {
       "id": "exp-076",
@@ -3569,7 +3870,7 @@
       "before": "271 sitemap URLs. 26 thin, off-fit or false-claim URLs (whole /use-cases and /concepts sections, /solutions/calibration-tracking, 3 glossary terms, /tools/asset-roi-calculator, 13 blog posts) had 22 clicks / 6,831 impressions in 90 days (15 of the clicks on /glossary/check-in-check-out); 4 dated posts to noindex had 3 clicks / 1,340 impressions; one post presented invented companies as success stories; film-school post claimed training records, SMS, quizzes and policy pages; maintenance copy implied recurring schedules.",
       "after": "241 sitemap URLs. 26 URLs deleted with every internal link repointed or removed; /glossary/check-in-check-out 301s to /solutions/equipment-check-in (swapped for the /roi-calculator rule, still 130 rules); 4 posts noindexed and dropped from the sitemap; case-study post rewritten from real case studies; calibration folded into /solutions/maintenance-tracking as a register + reminder, not a metrology system; false claims fixed on 9 kept pages.",
       "hypothesis": "Removing thin, off-fit and false pages costs ~0 traffic (22 of 10,187 site clicks in 90 days, most of them on a URL that now redirects to its canonical) and removes claims AI assistants could repeat to buyers. /solutions/equipment-check-in should absorb the glossary's check-in/check-out queries ('check in check out software' etc.).",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-14",
       "deployedAt": "2026-10-14",
       "relatedPatterns": [],
@@ -3585,7 +3886,20 @@
           "2026-10-12"
         ],
         "capturedAt": null
-      }
+      },
+      "result": {
+        "clicks": 2822,
+        "impressions": 278272,
+        "ctr": 1.01,
+        "position": 15.5,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "whole-site aggregate, 'now' window (28 days); site-wide change, no single page"
+      },
+      "learnings": "[read-out 2026-12-21] NO EFFECT. Windows (28d each): before 2026-09-16..2026-10-13, right after 2026-10-17..2026-11-13, now 2026-11-22..2026-12-19. Site clicks 3,428 -> 3,557 -> 2,822 (x1.04 right after, x0.82 now), avg position 10 -> 8.7 -> 15.5; there is no separate control for a site-wide change. The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. Site-wide prune, read as a guardrail: no visible loss right after. /solutions/equipment-check-in clicks 186 -> 208 -> 181, pos 5.4 -> 6.3 -> 12.2; check-in/check-out query group on it pos 1.6 -> 2.4 -> 7.6 with impressions 1,009 -> 1,474 -> 1,657 and clicks 5 -> 2 -> 9. The later site drop coincides with the core update and cannot be attributed to the prune."
     },
     {
       "id": "exp-077",
@@ -3619,7 +3933,7 @@
       "before": "Title 'Equipment Management Software for Universities: Streamlining Campus Resources'; generic guide copy (headings like 'Summarize key takeaways'), no pricing, no roles, no case-study facts, empty seo.keywords; university demand split across this page, /blog/intelligent-asset-management-software-for-universities-creative-labs and /solutions/educational-resource-management.",
       "after": "Title 'Equipment Checkout and Asset Tracking Software for Universities'; definition-first opening; who on campus uses it; how it works in Shelf (QR labels, Base requests + admin hand-over, Self-service, no double-booking, working hours, kits, overdue, custody, Audits add-on, department workspaces, SSO incl. Shibboleth, Companion app); KCAI / EMU / Purdue facts; Team price + add-ons + non-profit discount + VPAT; Cheqroom/WebCheckout switching; honest 'what Shelf does not do'; 8-question FAQ; seo.keywords for the university query cluster; contextual link from /industries/education.",
       "hypothesis": "One strong commercial page for the university cluster (asset/inventory tracking software/solution/tool for universities, campus inventory software, college equipment tracking, Cheqroom-for-universities questions) lifts it from p8-16 / 0 clicks to top 5 and clicks. The two overlapping pages will be redirected into it once redirect capacity is freed.",
-      "status": "active",
+      "status": "completed",
       "createdAt": "2026-10-14",
       "deployedAt": "2026-10-14",
       "relatedPatterns": [],
@@ -3635,7 +3949,20 @@
           "2026-10-12"
         ],
         "capturedAt": "2026-10-14T00:00:00.000Z"
-      }
+      },
+      "result": {
+        "clicks": 0,
+        "impressions": 2165,
+        "ctr": 0,
+        "position": 45.4,
+        "dateRange": [
+          "2026-11-22",
+          "2026-12-19"
+        ],
+        "capturedAt": "2026-12-21T16:00:00.000Z",
+        "note": "page aggregate, 'now' window (28 days)"
+      },
+      "learnings": "[read-out 2026-12-21] WON THEN LOST. Windows (28d each): before 2026-09-16..2026-10-13, right after 2026-10-17..2026-11-13, now 2026-11-22..2026-12-19. Page clicks 0 -> 6 -> 0, avg position 11.3 -> 11.2 -> 45.4. Site control clicks 3,428 -> 3,557 -> 2,822 (x1.04 right after, x0.82 now). The right-after window ends just inside the 10-24 Nov 2026 core update; the rest of the update sits between right after and now. Impressions 151 -> 4,549 -> 2,165. University query cluster on this page: pos 12.0 -> 10.3 -> 44.5 (125 -> 2,610 -> 1,599 impr, 0 clicks in every window)."
     },
     {
       "id": "exp-079",
