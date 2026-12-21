@@ -20,4 +20,21 @@
 /blog-categories/* /blog 301
 /equipment-depreciation-calculator /tools/equipment-depreciation-calculator 301
 /macrs-depreciation-calculator /tools/macrs-depreciation-calculator 301
+# --- Legacy URLs still visited (PostHog 404_hit, 90d to 2026-12-21) + /product ---
+# /product was a client-side redirect page (200, indexable, homepage title). Now a real 301.
+/product /features 301
+/use-cases /solutions 301
+/careers /about 301
+/blog/new-shelf-pwa-progresive-web-application-live-learn-how-to-use /knowledge-base/shelf-mobile-app 301
+/blog/introducing-shelf-v2 /updates 301
+/blog/releasing-teams /features/workspaces 301
+/blog/how-to-track-school-equipment /industries/education 301
+/blog/why-spreadsheets-fail /blog/asset-register-template 301
+/blog/self-host-shelf /solutions/open-source-asset-management 301
+/docs/self-hosting /solutions/open-source-asset-management 301
+/blog/what-are-digital-twins-and-how-can-you-use-them-for-your-business /blog 301
+/glossary/preventive-maintenance /solutions/maintenance-tracking 301
+/solutions/calibration-tracking /solutions/maintenance-tracking 301
+/concepts/asset-lifecycle /solutions/fixed-asset-tracking 301
+
 /blog/redirect-canary /blog/asset-tags-guide 301
