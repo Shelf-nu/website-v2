@@ -11,7 +11,7 @@ personas:
   - "operations"
 canonicalUrl: "/alternatives/webcheckout"
 date: "2026-01-01"
-updated: "2026-12-17"
+updated: "2026-12-21"
 seo:
   title: "WebCheckout Alternative — Modern Equipment Check-Out"
   description: "Evaluating WebCheckout? Compare legacy education checkout systems with Shelf’s modern QR-first booking and kit management."
@@ -126,6 +126,18 @@ Shelf is open source. Campus IT can review the codebase, contribute improvements
 
 ---
 
+### 9. Campus Single Sign-On with Your Existing Identity Provider
+
+Universities do not adopt a system that sits outside campus identity. Shelf's SSO brokers **SAML 2.0** and is identity-provider agnostic, with **Shibboleth**, **Microsoft Entra ID**, **Okta**, and **Google Workspace** all supported as documented providers. Shibboleth in particular is the standard across research and education institutions.
+
+Roles are driven by the groups your IdP already maintains. Each Shelf role—Administrator, Manager, Self service and Base—accepts one or more group names, so different departments, affiliations, or directory paths can resolve to the same role. Group matching is case-insensitive and handles LDAP distinguished names correctly. When a user belongs to groups mapping to more than one role, the higher role wins. Accounts are created on first sign-in, so nobody has to invite them.
+
+SSO is available as an add-on on the [Team plan](/pricing) and is included with Enterprise.
+
+See: [SSO setup guide](/features/sso)
+
+---
+
 ### Reports — Operational Visibility
 
 WebCheckout ships an extensive set of checkout, allocation, and equipment-history reports tuned for academic media-center operations. Shelf's [Reports area](/features/reports) takes a lighter, self-serve approach: ready-to-run operational reports (Booking Compliance, Top Booked Assets, Top Booked Kits, Monthly Booking Trends, Overdue Items, Asset Inventory, Asset Activity Summary, Asset Utilization, Idle Assets, Asset Distribution, Custody Snapshot) with timeframe and filter controls, included on the Plus and Team plans. Every report exports to CSV; Booking Compliance, Asset Inventory and Custody Snapshot also export to PDF.
@@ -137,6 +149,7 @@ WebCheckout ships an extensive set of checkout, allocation, and equipment-histor
 - **Universities modernizing from legacy checkout systems**: Replacing a desk-and-barcode workflow with QR-based self-service that students and staff adopt immediately
 - **Media departments experiencing checkout desk bottlenecks**: Peak-hour congestion disappears when students can scan and go from any location, not just the main desk
 - **Programs expanding beyond a single equipment room**: Workspaces let media, theatre, athletics, IT, and science labs each manage equipment independently under one platform
+- **Institutions standardizing on campus SSO**: Shibboleth, Microsoft Entra ID, Okta, or Google Workspace sign-in, with Shelf roles mapped from the groups your identity provider already maintains
 - **Institutions tired of module fatigue**: Getting custody, bookings, kits, and QR codes in one plan without evaluating and purchasing separate add-ons
 - **Departments that cycle through student workers**: New staff become productive in minutes instead of attending multi-day training sessions
 - **Budget-conscious programs**: Predictable pricing without implementation fees, training packages, or escalating module costs
@@ -149,7 +162,7 @@ WebCheckout remains a strong choice for specific institutional scenarios:
 
 - **Deep academic calendar integration**: Institutions that need reservations tied directly to course sections, academic terms, and student enrollment systems—where checkout privileges change automatically based on registration status
 - **Complex patron hierarchy requirements**: Environments with granular access rules where faculty, graduate students, undergraduates, work-study students, and community borrowers each have different checkout limits, loan durations, and equipment access levels
-- **Active Directory and campus system integration**: Institutions that rely heavily on AD sync, campus card integration, and SIS (Student Information System) data to manage patron records automatically
+- **Campus card and SIS-driven patron records**: Institutions that need borrower records and checkout privileges generated automatically from Student Information System enrollment or campus card systems. Shelf authenticates users and assigns roles through your identity provider—including Shibboleth—but does not sync SIS enrollment or campus card data
 - **Established WebCheckout deployments with years of data**: Media centers that have built their entire operational workflow around WebCheckout’s specific features and have historical data they want to preserve in place
 - **Institutions that need staff scheduling alongside equipment**: WebCheckout includes a personnel scheduling module, which is useful for media centers that also manage student worker shifts
 

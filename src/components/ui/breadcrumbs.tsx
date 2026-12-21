@@ -29,6 +29,8 @@ const LABEL_MAP: Record<string, string> = {
     "blue-tally": "BlueTally",
     "brite-check": "BriteCheck",
     "share-my-toolbox": "ShareMyToolbox",
+    // Acronyms
+    "sso": "SSO",
 };
 
 // Function to prettify slugs (e.g., "asset-tracking" -> "Asset Tracking")

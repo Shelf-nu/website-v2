@@ -47,7 +47,7 @@ export const pricingFaqs: PricingFAQ[] = [
     },
     {
         question: "What does the SSO add-on cost?",
-        answer: `SSO (SAML 2.0 — works with Microsoft Entra, Google Workspace, Okta, and other identity providers) is a paid add-on on the Team plan, priced per user who signs in via SSO. On annual billing: ${ssoTiers
+        answer: `SSO (SAML 2.0 — works with Shibboleth, Microsoft Entra ID, Google Workspace, Okta, and other SAML 2.0 identity providers) is a paid add-on on the Team plan, priced per user who signs in via SSO. On annual billing: ${ssoTiers
             .map((t, i) => `${formatUSD(t.yearlyPerUser)}/user/mo for ${tierProse(t, i)}`)
             .join(", ")}. Bands are cumulative, so the first ${ssoTiers[0].to} users always bill at the first-tier rate. Example: 20 SSO users is ${formatUSD(
             ssoAnnualCost(20)
