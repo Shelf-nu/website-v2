@@ -27,7 +27,7 @@ const teamPlan = pricingPlans.find((p) => p.id === "team")!;
 export const pricingFaqs: PricingFAQ[] = [
     {
         question: "What is your pricing?",
-        answer: `Shelf offers four plans: Personal (free), Plus (${plusPlan.priceMonthly}/month or ${plusPlan.priceYearly}/year), Team (${teamPlan.priceMonthly}/month or ${teamPlan.priceYearly}/year), and Enterprise (custom pricing). The Personal plan is designed for hobbyists and small personal collections. Plus is for power users who need unlimited custom fields and CSV import/export. Team unlocks multi-user collaboration with bookings and reservations. Enterprise adds SSO/SAML, dedicated hosting, custom agreements, and compliance documentation. Audits, Alternative Barcodes, and SSO are available as paid add-ons on the Team plan.`
+        answer: `Shelf offers four plans: Personal (free), Plus (${plusPlan.priceMonthly}/month or ${plusPlan.priceYearly}/year), Team (${teamPlan.priceMonthly}/month or ${teamPlan.priceYearly}/year), and Enterprise (custom pricing). The Personal plan is designed for hobbyists and small personal collections. Plus is for power users who need unlimited custom fields and CSV import/export. Team unlocks multi-user collaboration with bookings and reservations. Enterprise adds SSO/SAML, dedicated hosting, custom agreements, and compliance documentation. Audits, Alternative Barcodes, and SSO are available as paid add-ons. Audits can be added by the workspace owner on any plan, including the free one.`
     },
     {
         question: "How is an asset defined?",
