@@ -96,8 +96,8 @@ export function Hero({
                     <div className="flex flex-col items-center gap-4">
                         <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
                             <Button size="lg" className="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white shadow-lg shadow-orange-500/20" asChild>
-                                <TrackedLink href="https://app.shelf.nu/join?utm_source=shelf_website&utm_medium=cta&utm_content=homepage_hero_signup" eventName="signup_click" eventProps={{ location: "hero" }}>
-                                    Sign up free
+                                <TrackedLink href="https://app.shelf.nu/join?plan=team&trial=true&utm_source=shelf_website&utm_medium=cta&utm_content=homepage_hero_signup" eventName="signup_click" eventProps={{ location: "hero", plan: "team" }}>
+                                    Start free trial
                                 </TrackedLink>
                             </Button>
                             <Button variant="outline" size="lg" className="w-full sm:w-auto" asChild>
@@ -107,7 +107,7 @@ export function Hero({
                             </Button>
                         </div>
                         <div className="flex flex-col sm:flex-row items-center gap-2 text-sm text-muted-foreground/60">
-                            <span>Free forever <span className="mx-1 opacity-50">|</span> 7-day Team trial <span className="mx-1 opacity-50">|</span> No credit card</span>
+                            <span>7-day Team trial <span className="mx-1 opacity-50">|</span> No credit card <span className="mx-1 opacity-50">|</span> or <TrackedLink href="https://app.shelf.nu/join?utm_source=shelf_website&utm_medium=cta&utm_content=homepage_hero_free" eventName="signup_click" eventProps={{ location: "hero_free", plan: "free" }} className="underline underline-offset-4 hover:text-foreground">use the free plan</TrackedLink></span>
                             <span className="hidden sm:inline opacity-50">|</span>
                             <MigrationDropdown />
                         </div>

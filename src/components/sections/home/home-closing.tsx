@@ -22,11 +22,11 @@ export function HomeClosing() {
             <Container className="relative">
                 <div className="mx-auto max-w-3xl text-center">
                     <h2 className="text-3xl font-bold tracking-tight text-balance text-white md:text-5xl">Ready to organize your assets?</h2>
-                    <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-neutral-400">Join thousands of teams who trust Shelf to manage their physical assets. Free forever, or try the Team plan free for 7 days.</p>
+                    <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-neutral-400">Join thousands of teams who trust Shelf to manage their physical assets. Try the Team plan free for 7 days, no credit card. The free plan stays free forever.</p>
                     <div className="mt-8 flex justify-center">
                         <Button size="lg" variant="secondary" className="h-12 bg-white px-8 text-neutral-900 hover:bg-neutral-200" asChild>
-                            <TrackedLink href="https://app.shelf.nu/join?utm_source=shelf_website&utm_medium=cta&utm_content=homepage_bottom_signup" eventName="signup_click" eventProps={{ location: "home_bottom" }}>
-                                Get Started for Free <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+                            <TrackedLink href="https://app.shelf.nu/join?plan=team&trial=true&utm_source=shelf_website&utm_medium=cta&utm_content=homepage_bottom_signup" eventName="signup_click" eventProps={{ location: "home_bottom", plan: "team" }}>
+                                Start free trial <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
                             </TrackedLink>
                         </Button>
                     </div>

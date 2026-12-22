@@ -608,12 +608,12 @@ export function Navbar() {
                                     >
                                         Log in
                                     </Link>
-                                    <Link href="https://app.shelf.nu/join?utm_source=shelf_website&utm_medium=cta&utm_content=navbar_signup" onClick={() => trackEvent("signup_click", { location: "navbar" })}>
+                                    <Link href="https://app.shelf.nu/join?plan=team&trial=true&utm_source=shelf_website&utm_medium=cta&utm_content=navbar_signup" onClick={() => trackEvent("signup_click", { location: "navbar", plan: "team" })}>
                                         <Button
                                             size="sm"
                                             className="bg-orange-600 hover:bg-orange-700 text-white ring-1 ring-orange-500/20 transition-all hover:shadow-md hover:shadow-orange-500/10"
                                         >
-                                            Sign up free
+                                            Start free trial
                                         </Button>
                                     </Link>
                                 </>
@@ -635,15 +635,15 @@ export function Navbar() {
                             </Link>
                         ) : (
                             <Link
-                                href="https://app.shelf.nu/join?utm_source=shelf_website&utm_medium=cta&utm_content=navbar_mobile_signup"
+                                href="https://app.shelf.nu/join?plan=team&trial=true&utm_source=shelf_website&utm_medium=cta&utm_content=navbar_mobile_signup"
                                 className="sm:hidden"
-                                onClick={() => trackEvent("signup_click", { location: "navbar_mobile_persistent" })}
+                                onClick={() => trackEvent("signup_click", { location: "navbar_mobile_persistent", plan: "team" })}
                             >
                                 <Button
                                     size="sm"
                                     className="bg-orange-600 hover:bg-orange-700 text-white text-xs h-8 px-3"
                                 >
-                                    Sign up free
+                                    Start free trial
                                 </Button>
                             </Link>
                         )}
@@ -854,12 +854,12 @@ export function Navbar() {
                                             </Button>
                                         </Link>
                                         <Link
-                                            href="https://app.shelf.nu/join?utm_source=shelf_website&utm_medium=cta&utm_content=navbar_signup"
+                                            href="https://app.shelf.nu/join?plan=team&trial=true&utm_source=shelf_website&utm_medium=cta&utm_content=navbar_signup"
                                             className="block w-full"
-                                            onClick={() => trackEvent("signup_click", { location: "navbar_mobile" })}
+                                            onClick={() => trackEvent("signup_click", { location: "navbar_mobile", plan: "team" })}
                                         >
                                             <Button className="w-full justify-center bg-orange-600 hover:bg-orange-700 text-white">
-                                                Sign up free
+                                                Start free trial
                                             </Button>
                                         </Link>
                                     </>
