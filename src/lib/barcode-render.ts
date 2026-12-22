@@ -114,9 +114,17 @@ export function svgDataUrl(svg: string): string {
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-export async function renderPng(bwip: Bwip, settings: RenderSettings, value: string): Promise<Blob> {
+/** PNG pixels per module. Four keeps the bars crisp when the image is scaled down a little. */
+export const DEFAULT_PNG_SCALE = 4;
+
+export async function renderPng(
+    bwip: Bwip,
+    settings: RenderSettings,
+    value: string,
+    size: { scale?: number; heightMm?: number } = {},
+): Promise<Blob> {
     const canvas = document.createElement("canvas");
-    bwip.toCanvas(canvas, bwipOptions(settings, value, 4));
+    bwip.toCanvas(canvas, bwipOptions(settings, value, size.scale ?? DEFAULT_PNG_SCALE, size.heightMm));
     return new Promise((resolve, reject) => {
         canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("PNG export failed"))), "image/png");
     });

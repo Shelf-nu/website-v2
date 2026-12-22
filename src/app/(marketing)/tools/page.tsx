@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ScanBarcode, ScanQrCode, ScanEye, PenTool, Tag, Calculator, DollarSign, TrendingDown, Barcode } from 'lucide-react';
+import { ArrowRight, ScanBarcode, ScanQrCode, ScanEye, PenTool, Tag, Calculator, DollarSign, TrendingDown, Barcode, Layers } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { Pill } from "@/components/ui/pill";
 import { PagefindWrapper } from "@/components/search/pagefind-wrapper";
@@ -39,6 +39,18 @@ const allTools = [
         href: "/tools/barcode-generator",
     },
     {
+        title: "Bulk Barcode Generator",
+        description: "Turn a pasted list or a CSV file into up to 1,000 barcodes. Download a ZIP of PNG or SVG files, or a PDF label sheet.",
+        icon: Layers,
+        href: "/tools/bulk-barcode-generator",
+    },
+    {
+        title: "Code 128 Barcode Generator",
+        description: "Make a Code 128 barcode from any text. Set the size and bar height, then download PNG or SVG.",
+        icon: Barcode,
+        href: "/tools/code-128-barcode-generator",
+    },
+    {
         title: "Asset Label Designer",
         description: "Design scan-safe QR labels for equipment and inventory. Export to PDF/PNG.",
         icon: Tag,
@@ -70,10 +82,10 @@ const allTools = [
     },
 ];
 
-/** Six scan-and-label tools in rows of three, three calculators in a row of three, so no card sits alone. */
+/** Eight scan-and-label tools in rows of three (3, 3, 2), three calculators in a row of three, so no card sits alone. */
 const toolGroups = [
-    { title: "Scan and label", tools: allTools.slice(0, 6), columns: "md:grid-cols-2 lg:grid-cols-3" },
-    { title: "Calculators", tools: allTools.slice(6), columns: "md:grid-cols-3" },
+    { title: "Scan and label", tools: allTools.slice(0, 8), columns: "md:grid-cols-2 lg:grid-cols-3" },
+    { title: "Calculators", tools: allTools.slice(8), columns: "md:grid-cols-3" },
 ];
 
 export default function ToolsIndexPage() {

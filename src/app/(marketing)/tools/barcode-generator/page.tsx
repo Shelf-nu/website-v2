@@ -233,6 +233,22 @@ export default function BarcodeGeneratorPage() {
                         <div className="space-y-6 pt-8 border-t border-border">
                             <h2 className="text-2xl font-bold tracking-tight">Related free tools</h2>
                             <div className="grid sm:grid-cols-3 gap-6">
+                                <Link href="/tools/bulk-barcode-generator" className="group block p-4 rounded-xl border border-border hover:border-orange-300 hover:bg-orange-50/30 transition-colors">
+                                    <div className="font-semibold text-foreground group-hover:text-orange-600 transition-colors mb-1">
+                                        Bulk Barcode Generator
+                                    </div>
+                                    <div className="text-sm text-muted-foreground">
+                                        A list or CSV file in, a ZIP or PDF of barcodes out.
+                                    </div>
+                                </Link>
+                                <Link href="/tools/code-128-barcode-generator" className="group block p-4 rounded-xl border border-border hover:border-orange-300 hover:bg-orange-50/30 transition-colors">
+                                    <div className="font-semibold text-foreground group-hover:text-orange-600 transition-colors mb-1">
+                                        Code 128 Barcode Generator
+                                    </div>
+                                    <div className="text-sm text-muted-foreground">
+                                        One Code 128 barcode with size and height options.
+                                    </div>
+                                </Link>
                                 <Link href="/tools/barcode-scanner" className="group block p-4 rounded-xl border border-border hover:border-orange-300 hover:bg-orange-50/30 transition-colors">
                                     <div className="font-semibold text-foreground group-hover:text-orange-600 transition-colors mb-1">
                                         Free Barcode Scanner

@@ -3988,6 +3988,56 @@
         ],
         "capturedAt": "2026-12-09T00:00:00.000Z"
       }
+    },
+    {
+      "id": "exp-080",
+      "page": "/tools/bulk-barcode-generator",
+      "field": "new-page",
+      "before": "No page for bulk barcode generation. Bulk mode lives behind a tab on /tools/barcode-generator, which carries the term in its title.",
+      "after": "New /tools/bulk-barcode-generator: the shared barcode generator opened on its bulk view (no single/bulk switch), six sample values on load, a visible 1,000-per-batch note, paste / CSV / sequence input, per-line validation, ZIP of PNG or SVG and PDF label sheets. Content: three-step how-to, one Team-trial box (signup_click location=tool_bulk_barcode), 5-question FAQ (FAQPage JSON-LD). Linked from /tools, /tools/barcode-generator, /tools/code-128-barcode-generator, sitemap and llms.txt.",
+      "hypothesis": "'bulk barcode generator' gets about 1,600 US searches a month at keyword difficulty 2 (DataForSEO). Free tools kept growing through the November 2026 core update, and a page whose URL, title and H1 match the query should outrank a tab on the generic generator page.",
+      "status": "active",
+      "createdAt": "2026-12-22",
+      "deployedAt": null,
+      "relatedPatterns": [],
+      "evaluateAfterDays": 28,
+      "notes": "Measure at QUERY level: bulk barcode generator, batch barcode generator, barcode generator csv, barcode generator from excel. Guard: /tools/barcode-generator (exp-070) also targets 'bulk barcode generator' in its title and sat at position 10.4 on 2026-12-19; watch which URL Google picks for the query and that the two pages' combined clicks do not fall. PostHog: tool_interact tool=bulk_barcode_generator (generate_bulk, download_zip, download_pdf_sheet) and signup_click location=tool_bulk_barcode.",
+      "baseline": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null,
+        "dateRange": [
+          "2026-09-23",
+          "2026-12-21"
+        ],
+        "capturedAt": "2026-12-22T00:00:00.000Z"
+      }
+    },
+    {
+      "id": "exp-081",
+      "page": "/tools/code-128-barcode-generator",
+      "field": "new-page",
+      "before": "No page per barcode type. Code 128 is the default type on /tools/barcode-generator.",
+      "after": "New /tools/code-128-barcode-generator: a single-type generator (text in, PNG size, bar height and show-text options, PNG and SVG download) on the shared bwip-js engine, default barcode drawn at build time. Content: what Code 128 is, code sets A/B/C, Code 128 vs Code 39 vs QR, print tips, one Team-trial box (signup_click location=tool_code128), 5-question FAQ (FAQPage JSON-LD). Linked from /tools, /tools/barcode-generator, /tools/bulk-barcode-generator, sitemap and llms.txt.",
+      "hypothesis": "'code 128 barcode generator' gets about 1,600 US searches a month at keyword difficulty 12 (DataForSEO). The site has one generic generator page and nothing per type; a focused page should rank for the type query where the generic page does not.",
+      "status": "active",
+      "createdAt": "2026-12-22",
+      "deployedAt": null,
+      "relatedPatterns": [],
+      "evaluateAfterDays": 28,
+      "notes": "Measure at QUERY level: code 128 barcode generator, code 128 generator, code128 generator, code 128 barcode. Guard: /tools/barcode-generator (exp-070) has 'Code 128' in its title; watch which URL Google picks. PostHog: tool_interact tool=code128_generator (generate_single, download_png, download_svg) and signup_click location=tool_code128. If this page wins, the same template fits Code 39, EAN-13 and UPC-A.",
+      "baseline": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null,
+        "dateRange": [
+          "2026-09-23",
+          "2026-12-21"
+        ],
+        "capturedAt": "2026-12-22T00:00:00.000Z"
+      }
     }
   ]
 }
