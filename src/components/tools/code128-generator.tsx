@@ -123,7 +123,7 @@ export function Code128Generator({ initialSvg }: { initialSvg: string }) {
                                 <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" /> {preview.error}
                             </span>
                         ) : (
-                            <span className="text-muted-foreground">Letters, digits and punctuation, up to 80 characters.</span>
+                            <span className="text-muted-foreground">Letters, digits and punctuation, up to 80 characters. Spaces at the start and end are removed.</span>
                         )}
                     </div>
                 </div>
@@ -153,6 +153,7 @@ export function Code128Generator({ initialSvg }: { initialSvg: string }) {
                             step={1}
                             value={Number.isFinite(heightMm) ? heightMm : ""}
                             onChange={(e) => setHeightMm(e.target.value === "" ? NaN : Number(e.target.value))}
+                            onBlur={() => setHeightMm(height)}
                         />
                     </div>
                 </div>
