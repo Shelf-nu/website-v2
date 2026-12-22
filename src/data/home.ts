@@ -181,7 +181,7 @@ export const HOME_QUESTIONS: { id: string; question: string; answer: string; hre
     {
         id: "late-booking",
         question: "What happens when a booking runs late?",
-        answer: "It is marked overdue and turns red on the calendar, and the people on the booking get an overdue notice by email. Overdue items also show on the dashboard and in the Overdue Items report, so a late return is caught before it hits the next reservation. If the gear is simply needed longer, extend the booking's end date.",
+        answer: "It is marked overdue and turns red on the calendar, and the people on the booking get an overdue notice by email, repeated daily while it stays overdue. Overdue items also show on the dashboard and in the Overdue Items report, so a late return is caught before it hits the next reservation. If the gear is simply needed longer, extend the booking's end date.",
         href: "/knowledge-base/extending-booking-end-dates-in-shelf",
         linkLabel: "Extending a booking",
     },

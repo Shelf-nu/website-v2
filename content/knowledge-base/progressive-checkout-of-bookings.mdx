@@ -3,7 +3,7 @@ title: "Progressive Checkout: Hand Out Booking Items as They're Picked Up"
 description: "Progressive checkout lets you check out a booking's assets one at a time by scanning, or in bulk from the Actions menu, instead of only all at once — perfect when gear leaves the cage in stages."
 category: "Bookings & Custody"
 date: "2026-06-17"
-updated: "2026-11-17"
+updated: "2026-12-22"
 layout: "knowledge-base"
 ---
 
@@ -37,17 +37,15 @@ Once the booking is **Ongoing** or **Overdue**, the same button reads **Check ou
 
 A [quantity-tracked](/knowledge-base/quantity-tracked-assets-and-consumables) asset can be kept at several locations at once. When a booking holds such a pool, placed at **two or more locations**, check-out asks once where its units leave from, so that units used up on the booking can come off the right location at check-in. Bookings with individual assets, kits, or pools kept at one location look and work exactly as before.
 
-- **Check out**, the one-click action, opens a short confirmation titled **Where do the units come from?** with one **From location** select per such pool. Each option reads as the location and what it holds, for example *Store Room · 60 pcs*, with **Unplaced · N pcs** for units not placed anywhere. The location with the most units left is pre-selected.
+- **Check out**, the one-click action, opens a short confirmation titled **Where do the units come from?** with one **From location** select per such pool. Each option reads as the location and how many of its units are free to go, for example *Store Room · 60 of 60 pcs available*, with **Unplaced** for units not placed anywhere. The location with the most units left is pre-selected.
 - **Check out selected items** and **Scan to check out** put the same select on the pool's row, next to the quantity.
 - **Fulfil reservations & check out** asks in its confirmation, for the pools that actually go out.
 
 ![The check-out confirmation titled Where do the units come from?, explaining that the item is kept at more than one location, with one From location select for AA Batteries · 10 pcs pre-selected with Store Room · 60 pcs](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/checkout-source-dialog.webp)
 
-Once the units are out, the pool's row on the booking says where they left from in small grey text, *from Studio*, beside its status, while the **Location** column keeps showing where the pool is kept. The location's own **Assets** tab reads *· 40 pcs at this location · 10 on a booking* for as long as the booking is Ongoing or Overdue.
+Once the units are out, the pool's row on the booking says where they left from in small grey text, *from Studio*, beside its status, while the **Location** column keeps showing where the pool is kept. The location's own **Assets** tab reads *· 30 here · 10 out on bookings* for as long as the booking is Ongoing or Overdue.
 
 ![A booking asset row for AA Batteries reading Checked out, Consumable, from Studio, with Store Room in the Location column](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/checkout-source-booking-row.webp)
-
-![A location page row for AA Batteries reading 40 pcs at this location · 10 on a booking](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/checkout-source-location-row.webp)
 
 Check-in has no new field. Units you mark as consumed, lost or damaged come off the recorded location; returned units change no placement. A pool that comes in through a kit records the kit's location instead and is never asked about. A booking checked out before this existed recorded nothing, and its used-up units are handled as before: the pool's unplaced units absorb them, and otherwise the asset's **Over-placed** row says so.
 
@@ -58,11 +56,11 @@ The [Shelf Companion app](/mobile-app) asks the same question since its update o
 When a booking has any progressive checkout or check-in activity, the single check-in progress bar is replaced by a segmented **lifecycle bar** that shows the whole journey at a glance. Its legend has four buckets:
 
 - **Booked** (gray): reserved items not yet checked out
-- **Partial** (amber): a quantity-tracked line with some, but not all, of its units out
+- **Partial** (amber): a quantity-tracked line with some, but not all, of its units out, or some, but not all, of them back
 - **Fully out** (purple): items currently in the custodian's hands
 - **Returned** (green): items already checked back in
 
-Only [quantity-tracked](/knowledge-base/quantity-tracked-assets-and-consumables) lines can sit in **Partial**, because an individually tracked asset has either left or it hasn't. The bar's tooltip says as much: *"Partial means a quantity-tracked asset has some, but not all, units out."*
+Only [quantity-tracked](/knowledge-base/quantity-tracked-assets-and-consumables) lines can sit in **Partial**, because an individually tracked asset has either left or it hasn't. The bar's tooltip says as much: *"Partial means a quantity-tracked asset has some, but not all, units out, or some, but not all, units back."*
 
 The headline above the bar adapts to the phase you're in. While any items are still **Booked**, it reads **"Check-out progress"** and counts how many items have left. Once everything has left, it switches to **"Check-in progress"** and counts how many have come back. A legend underneath shows the exact count in each bucket.
 
@@ -113,9 +111,9 @@ The phone lists the booking in the same order as the web booking page, so the it
 
 ### Tracking Who Took What, and When
 
-As soon as one item has been scanned out, the booking's asset list adds **"Checked out on"** and **"Checked out by"** columns, mirroring the existing check-in columns, so you can see when each item left and who processed it. (For kits, Shelf shows the kit-level status rather than per-asset dates.)
+As soon as one item has gone out, the booking's asset list adds **"Checked out on"** and **"Checked out by"** columns, mirroring the existing check-in columns, so you can see when each item left and who processed it.
 
-The columns fill in from the scanning and bulk sessions that recorded each handover. An item that went out with the plain **Check out** button, which takes everything at once in a single action, shows a dash in both columns, and a booking checked out entirely that way does not show the columns at all. Shelf records the checkout of every item either way, so check-in and reporting are unaffected; it is only these two display columns that need a session to name a time and a person.
+The columns fill in however an item moved: the plain **Check out** and **Check in** buttons, quick check-in, and the scanning and bulk sessions each record a time and a person. A cell shows a dash in three cases: a kit's own row (the rows of the assets inside it fill in), the check-in cells of a quantity-tracked line until all of its units are back, and a move made before Shelf recorded who made it.
 
 ### Adding More Items While a Booking Is Open
 

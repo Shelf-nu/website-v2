@@ -11,7 +11,7 @@ personas:
   - "it"
 canonicalUrl: "/alternatives/maintainx"
 date: "2026-10-09"
-updated: "2026-11-08"
+updated: "2026-12-22"
 hideLayoutTable: true
 seo:
   title: "MaintainX Alternative for Equipment Tracking and Check-Out"
@@ -56,7 +56,7 @@ MaintainX became part of Autodesk in 2026 ([Autodesk announcement](https://adskn
 - **Premium:** $65 per user per month billed annually ($75 monthly). Adds meter-based maintenance, parts inventory, purchase orders and the API
 - **Enterprise:** custom pricing. Adds sensor integrations, SSO and multi-site tools
 
-A user is anyone with a login who uses the app. Requester accounts, for people who only submit maintenance requests, are free. That is a real strength for reporting problems, but anyone who checks equipment in or out needs more than a request form.
+A user is anyone with a login who uses the app. Requester accounts, for people who only submit maintenance requests, are free. That is a real strength for reporting problems, but anyone who checks equipment in or out needs more than a request form. On Shelf Team, with unlimited users, every member can also [report an issue](/knowledge-base/report-an-issue-with-an-asset) with an asset; the report is saved on the asset and emailed to the owners, administrators and managers, and listed as open until one of them marks it resolved, but it is not a work order.
 
 Shelf is priced per workspace, not per person. The free plan has unlimited assets for one user. The Team plan is $67/month or $370/year with unlimited users, and adds bookings. See [pricing](/pricing).
 
@@ -72,10 +72,10 @@ Shelf is priced per workspace, not per person. The free plan has unlimited asset
 | **Who has an item** | Not described in MaintainX's help center | Custody on each asset, with full history |
 | **Bookings for future dates** | Not described in MaintainX's help center | Yes, with a calendar and conflict checks (Team) |
 | **Kits** | "Kitted" is a parts status for a work order | Kits of equipment that are booked, checked out and returned as one unit |
-| **Work orders and preventive maintenance** | Yes, a core strength | No work orders. [Asset reminders](/features/asset-reminders) for inspections, returns and service dates, repeating daily to yearly on Plus and Team |
+| **Work orders and preventive maintenance** | Yes, a core strength | No work orders. [Asset reminders](/features/asset-reminders) for inspections, returns and service dates, repeating daily to yearly on Plus and Team. An owner, administrator or manager can take an asset in repair [out of service](/knowledge-base/take-an-asset-out-of-service) with a reason and an optional expected-back date, which keeps it out of new bookings, check-outs and custody until it is put back |
 | **Parts and purchasing** | Parts inventory and purchase orders on Premium and up | [Quantity-tracked assets](/features/consumables-tracking) with low-stock alerts; no purchase orders |
 | **QR codes** | Yes, on assets, parts and locations | QR code on every asset; keep existing barcodes with the [Alternative Barcodes](/knowledge-base/alternative-barcodes) add-on |
-| **Audits** | Procedures and inspections inside work orders | Scan-based audits that show found, missing and unexpected items (Audits add-on) |
+| **Audits** | Procedures and inspections inside work orders | Scan-based audits that show found, missing and unexpected items, and count the units of pooled stock (Audits add-on) |
 | **Mobile** | iOS and Android apps, with offline mode | Free [Shelf Companion](/mobile-app) app for iPhone, iPad and Android, plus the web app in any browser |
 | **Asset export** | CSV on Premium and Enterprise, admins only | CSV export of your assets on Plus, Team and Enterprise |
 | **Open source** | No | Yes (AGPL-3.0), self-hosting possible |
@@ -96,7 +96,9 @@ See: [Custody](/features/custody)
 
 ### 2. Bookings for shared equipment
 
-When many people share the same gear, they need to reserve it ahead of time. Shelf's bookings reserve specific items, or a number of a model, for a date range. Shelf blocks a booking that would clash with another one, and check-out and check-in update custody in the same step. Overdue items are flagged so someone can follow up.
+When many people share the same gear, they need to reserve it ahead of time. Shelf's bookings reserve specific items, or a number of a model, for a date range. Shelf blocks a booking that would clash with another one, and check-out and check-in update custody in the same step. Overdue items are flagged, and the people on the booking are reminded every day while it stays overdue.
+
+Fleets of identical gear can also be reserved by model on the Team plan: book four HDMI cables or six camera bodies as a count and hand out whichever units are on the shelf at pickup, while each unit keeps its own QR label and history. See [Book by Model](/features/bookings#book-by-model).
 
 See: [Bookings](/features/bookings)
 

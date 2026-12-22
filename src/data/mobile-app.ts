@@ -89,6 +89,9 @@ export const bestOnWeb = [
 export interface MobileAppFAQ {
     question: string;
     answer: string;
+    /** Optional "read more" link shown under the answer */
+    href?: string;
+    linkLabel?: string;
 }
 
 export const mobileAppFaqs: MobileAppFAQ[] = [
@@ -126,7 +129,9 @@ export const mobileAppFaqs: MobileAppFAQ[] = [
     },
     {
         question: "Does the app send push notifications?",
-        answer: "Yes, from version 1.7.0, on the Plus, Team and Enterprise plans. You get a push when a booking you are the custodian of is reserved, changed, due to go out or come back, or overdue; when you are assigned an audit and before it is due; and when an asset reminder that includes you comes due. Tap it to open that booking, audit or asset. Turn push on in the app under Settings, Notifications, and switch off any kind there or under Account settings on the web. Emails keep arriving as before. See: /knowledge-base/push-notifications-on-shelf-companion",
+        answer: "Yes, from version 1.7.0, on the Plus, Team and Enterprise plans. You get a push when a booking you are the custodian of is reserved, changed, due to go out or come back, or overdue; when you are assigned an audit and before it is due; and when an asset reminder that includes you comes due. Tap it to open that booking, audit or asset. Turn push on in the app under Settings, Notifications, and switch off any kind there or under Account settings on the web. Emails keep arriving as before.",
+        href: "/knowledge-base/push-notifications-on-shelf-companion",
+        linkLabel: "Push notifications on Shelf Companion",
     },
     {
         question: "Can I capture audit evidence (photos, notes) from the app?",
