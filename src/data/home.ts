@@ -181,7 +181,7 @@ export const HOME_QUESTIONS: { id: string; question: string; answer: string; hre
     {
         id: "late-booking",
         question: "What happens when a booking runs late?",
-        answer: "It is marked overdue and turns red on the calendar, and the people on the booking get an overdue notice by email. Overdue items also show on the dashboard and in the Overdue Items report, so a late return is caught before it hits the next reservation. If the gear is simply needed longer, extend the booking's end date.",
+        answer: "It is marked overdue and turns red on the calendar, and the people on the booking get an overdue notice by email, repeated daily while it stays overdue. Overdue items also show on the dashboard and in the Overdue Items report, so a late return is caught before it hits the next reservation. If the gear is simply needed longer, extend the booking's end date.",
         href: "/knowledge-base/extending-booking-end-dates-in-shelf",
         linkLabel: "Extending a booking",
     },
@@ -195,7 +195,7 @@ export const HOME_QUESTIONS: { id: string; question: string; answer: string; hre
     {
         id: "hardware",
         question: "Do I need special hardware?",
-        answer: "No. Shelf works with any smartphone or tablet. Our Shelf Companion app for iPhone, iPad and Android lets you scan QR codes using your phone camera, and the web app also works in any modern phone browser. You can also use standard USB scanners if you prefer.",
+        answer: "No. Shelf works with any smartphone or tablet. Our Shelf Companion app for iPhone, iPad and Android lets you scan QR codes using your phone camera, and the web app also works in any modern phone browser. You can also use a USB or Bluetooth scanner that reads QR codes and types like a keyboard with the web app.",
         href: "/knowledge-base/using-external-barcode-scanners-with-shelf",
         linkLabel: "Using external barcode scanners",
     },

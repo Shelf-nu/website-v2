@@ -47,7 +47,7 @@ export function HomeClosing() {
                     <div className="text-center sm:text-left">
                         <p className="text-xs font-semibold uppercase tracking-[0.1em] text-orange-400">Shelf Companion</p>
                         <h3 className="mt-3 text-2xl font-bold tracking-tight text-white">Out in the field? Take Shelf with you.</h3>
-                        <p className="mt-3 text-base leading-relaxed text-neutral-400">Scan labels, check gear in and out, and update assets from your phone. Free with every Shelf account, on iPhone and Android.</p>
+                        <p className="mt-3 text-base leading-relaxed text-neutral-400">Scan labels, check gear in and out, and update assets from your phone. Free with every Shelf account, on iPhone, iPad and Android.</p>
                         <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                             <AppStoreBadge location="home_bottom" variant="outline" className={badgeClass} />
                             <PlayStoreBadge location="home_bottom" variant="outline" className={badgeClass} />

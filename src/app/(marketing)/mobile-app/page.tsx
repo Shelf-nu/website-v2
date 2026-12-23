@@ -64,7 +64,7 @@ const mobileAppSchema = {
 
 /** Stable ids for the `question_open` event, derived from the question text. */
 const questionId = (q: string) => q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 48);
-const appQuestions = mobileAppFaqs.map((faq) => ({ id: questionId(faq.question), question: faq.question, answer: faq.answer }));
+const appQuestions = mobileAppFaqs.map((faq) => ({ id: questionId(faq.question), question: faq.question, answer: faq.answer, href: faq.href, linkLabel: faq.linkLabel }));
 
 /** Real app screens in the frame the homepage uses for them. */
 function PhonePair({ screens, className }: { screens: CompanionScreen[]; className?: string }) {

@@ -8,7 +8,7 @@ layout: blog
 canonicalUrl: >-
   /blog/equipment-sign-out-sheet
 date: "2026-10-05"
-updated: "2026-10-05"
+updated: "2026-12-22"
 author: carlos-virreira
 category: asset-tracking-management
 seo:
@@ -142,7 +142,7 @@ Shelf is equipment checkout software that does what the sheet cannot do on its o
 
 **2. Use custody for who-has-what.** Custody records which person holds each item, with a timestamped log on the item's page. Custody is on every Shelf plan, including Free. That one feature fixes failure 5: every item keeps its own history of who had it and when.
 
-**3. Use bookings for due dates and reminders.** Bookings let people reserve gear for a date range, and Shelf blocks double bookings. Shelf emails the custodian a reminder one hour before the end time, and an overdue notice when the end time passes. That fixes failure 1. Bookings are on the Team plan, with unlimited users, so each person signs in with their own account. That fixes failure 3. See [Bookings](/features/bookings).
+**3. Use bookings for due dates and reminders.** Bookings let people reserve gear for a date range, and Shelf blocks double bookings. Shelf emails the custodian a reminder one hour before the end time, an overdue notice when the end time passes, and a reminder every day while the booking stays overdue. That fixes failure 1. Bookings are on the Team plan, with unlimited users, so each person signs in with their own account. That fixes failure 3. See [Bookings](/features/bookings).
 
 **4. Scan to check out and in.** Print the QR labels and stick one on each item. Staff scan with a phone browser or with Shelf Companion, the free app for iPhone and Android. An owner can switch on a rule that makes staff scan or select each item at check-in, instead of returning a whole booking in one click. Kits flag any missing part when they come back. That closes most of failure 2.
 
@@ -170,7 +170,7 @@ At minimum: the item, its asset ID, the borrower's name and contact, the checkou
 
 ### Can I get overdue reminders from a spreadsheet?
 
-Not out of the box. Excel and Google Sheets can highlight an overdue row, as our template does, but neither sends a reminder when a date passes. Google Sheets' built-in notifications fire when someone edits the file, not when a due date arrives. Time-based emails need a script you write and maintain, such as Google Apps Script on a timer. Equipment checkout software like Shelf sends the reminder and the overdue notice for you, on the Team plan.
+Not out of the box. Excel and Google Sheets can highlight an overdue row, as our template does, but neither sends a reminder when a date passes. Google Sheets' built-in notifications fire when someone edits the file, not when a due date arrives. Time-based emails need a script you write and maintain, such as Google Apps Script on a timer. Equipment checkout software like Shelf sends the reminder, the overdue notice and a daily follow-up for you, on the Team plan.
 
 ### Google Sheets or Excel?
 
