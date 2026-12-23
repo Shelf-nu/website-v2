@@ -14,7 +14,7 @@ import { upload } from "../lib/upload.mjs";
 
 async function main() {
   const dryRun = Boolean(process.env.DRY_RUN);
-  const tmpDir = dryRun ? process.env.OUT_DIR : await mkdtemp(join(tmpdir(), "shelf-scanner-mode-"));
+  const tmpDir = (dryRun && process.env.OUT_DIR) || (await mkdtemp(join(tmpdir(), "shelf-scanner-mode-")));
   let browser;
   try {
     browser = await launchBrowser();
