@@ -20,16 +20,16 @@ export function CTA() {
                     </h2>
                     <p className="text-neutral-400 text-lg mb-10 max-w-xl mx-auto">
                         Join thousands of teams who trust Shelf to manage their physical assets.
-                        Free forever, or try the Team plan free for 7 days.
+                        Try the Team plan free for 7 days, no credit card. The free plan stays free forever.
                     </p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <Button size="lg" variant="secondary" className="bg-white text-neutral-900 hover:bg-neutral-200 h-12 px-8" asChild>
                             <TrackedLink
-                                href="https://app.shelf.nu/join?utm_source=shelf_website&utm_medium=cta&utm_content=global_bottom_cta_signup"
+                                href="https://app.shelf.nu/join?plan=team&trial=true&utm_source=shelf_website&utm_medium=cta&utm_content=global_bottom_cta_signup"
                                 eventName="signup_click"
-                                eventProps={{ location: "global_bottom_cta" }}
+                                eventProps={{ location: "global_bottom_cta", plan: "team" }}
                             >
-                                Get Started for Free <ArrowRight className="ml-2 h-4 w-4" />
+                                Start free trial <ArrowRight className="ml-2 h-4 w-4" />
                             </TrackedLink>
                         </Button>
                         <Button size="lg" variant="outline" className="text-white border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:text-white h-12 px-8" asChild>
