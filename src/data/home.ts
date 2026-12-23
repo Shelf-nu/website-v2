@@ -195,7 +195,7 @@ export const HOME_QUESTIONS: { id: string; question: string; answer: string; hre
     {
         id: "hardware",
         question: "Do I need special hardware?",
-        answer: "No. Shelf works with any smartphone or tablet. Our Shelf Companion app for iPhone, iPad and Android lets you scan QR codes using your phone camera, and the web app also works in any modern phone browser. You can also use a USB or Bluetooth barcode scanner that types like a keyboard with the web app.",
+        answer: "No. Shelf works with any smartphone or tablet. Our Shelf Companion app for iPhone, iPad and Android lets you scan QR codes using your phone camera, and the web app also works in any modern phone browser. You can also use a USB or Bluetooth scanner that reads QR codes and types like a keyboard with the web app.",
         href: "/knowledge-base/using-external-barcode-scanners-with-shelf",
         linkLabel: "Using external barcode scanners",
     },
