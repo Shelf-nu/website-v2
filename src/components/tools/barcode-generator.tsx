@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Download, FileSpreadsheet, Info, ListOrdered, Loader2, ShieldCheck, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -35,13 +35,8 @@ import {
     type SymbologyId,
     type TemplateId,
 } from "@/lib/barcode-generator";
-import type * as Render from "@/lib/barcode-render";
+import { useBarcodeEngine } from "@/components/tools/shared/use-barcode-engine";
 
-type RenderModule = typeof Render;
-type Bwip = Awaited<ReturnType<RenderModule["loadBwip"]>>;
-type Engine = { bwip: Bwip; render: RenderModule };
-
-const TOOL = "barcode_generator";
 const DEFAULT_SYMBOLOGY: SymbologyId = "code128";
 const DEFAULT_VALUE = "ASSET-0001";
 const PREVIEW_LIMIT = 60;
@@ -143,36 +138,22 @@ function BarcodeImage({ svg, alt, className }: { svg: string; alt: string; class
     return <img src={src} alt={alt} className={cn("max-w-full h-auto", className)} />;
 }
 
-export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
-    // --- Lazy engine -------------------------------------------------------
-    // bwip-js (~1 MB) loads on the first interaction with the tool, not with the page.
-    const [engine, setEngine] = useState<Engine | null>(null);
-    const [engineError, setEngineError] = useState<string | null>(null);
-    const engineRef = useRef<Promise<Engine> | null>(null);
+interface BarcodeGeneratorProps {
+    /** Build-time SVG of the default single barcode, shown before the engine loads. */
+    initialSvg?: string;
+    /** "bulk" opens on the bulk view and hides the single / bulk switch (/tools/bulk-barcode-generator). */
+    lockedMode?: "bulk";
+    /** `tool` property of the `tool_interact` events. */
+    tool?: string;
+    /** Example list shown in the paste box on first load. Not counted as usage. */
+    sampleValues?: string;
+}
 
-    const getEngine = useCallback((): Promise<Engine> => {
-        if (!engineRef.current) {
-            setEngineError(null);
-            const loading = import("@/lib/barcode-render").then(async (render) => {
-                const loaded = { bwip: await render.loadBwip(), render };
-                setEngine(loaded);
-                return loaded;
-            });
-            loading.catch(() => {
-                engineRef.current = null;
-                setEngineError("The barcode engine didn't load. Check your connection and try again.");
-            });
-            engineRef.current = loading;
-        }
-        return engineRef.current;
-    }, []);
-
-    const ensureEngine = useCallback(() => {
-        getEngine().catch(() => undefined);
-    }, [getEngine]);
+export function BarcodeGenerator({ initialSvg, lockedMode, tool = "barcode_generator", sampleValues = "" }: BarcodeGeneratorProps) {
+    const { engine, engineError, getEngine, ensureEngine } = useBarcodeEngine();
 
     // --- Shared settings ---------------------------------------------------
-    const [mode, setMode] = useState<"single" | "bulk">("single");
+    const [mode, setMode] = useState<"single" | "bulk">(lockedMode ?? "single");
     const [symbology, setSymbology] = useState<SymbologyId>(DEFAULT_SYMBOLOGY);
     const [showText, setShowText] = useState(true);
     const sym = getSymbology(symbology);
@@ -209,7 +190,7 @@ export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
 
     // --- Bulk ------------------------------------------------------------------
     const [source, setSource] = useState<"paste" | "csv" | "sequence">("paste");
-    const [pasteText, setPasteText] = useState("");
+    const [pasteText, setPasteText] = useState(sampleValues);
     const [csv, setCsv] = useState<CsvState | null>(null);
     const [csvError, setCsvError] = useState<string | null>(null);
     const [sequence, setSequence] = useState<SequenceOptions>({ prefix: "ASSET-", start: 1, count: 30, padding: 4, suffix: "" });
@@ -281,7 +262,7 @@ export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
                 valueColumn: hasHeader ? guessValueColumn(rows[0]) : 0,
                 extraColumn: null,
             });
-            trackEvent("tool_interact", { tool: TOOL, action: "upload_csv", rows: String(rows.length) });
+            trackEvent("tool_interact", { tool, action: "upload_csv", rows: String(rows.length) });
         } catch {
             setCsvError("Couldn't read that file. Save it as CSV (comma or semicolon) or plain text and try again.");
         }
@@ -347,6 +328,7 @@ export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
     }, [engine, layoutError, labelItems, settings, layout, sym.dimension]);
 
     // --- Analytics (debounced, once per type / source per page view) -----------
+    const showingSample = source === "paste" && sampleValues !== "" && pasteText === sampleValues;
     const firedRef = useRef(new Set<string>());
     useEffect(() => {
         if (mode !== "single" || !single.svg || isDefaultView) return;
@@ -354,21 +336,21 @@ export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
         if (firedRef.current.has(key)) return;
         const t = setTimeout(() => {
             firedRef.current.add(key);
-            trackEvent("tool_interact", { tool: TOOL, action: "generate_single", symbology });
+            trackEvent("tool_interact", { tool, action: "generate_single", symbology });
         }, 1500);
         return () => clearTimeout(t);
-    }, [mode, single.svg, symbology, isDefaultView]);
+    }, [mode, single.svg, symbology, isDefaultView, tool]);
 
     useEffect(() => {
-        if (mode !== "bulk" || bulkValid.length === 0) return;
+        if (mode !== "bulk" || bulkValid.length === 0 || showingSample) return;
         const key = `bulk:${source}:${symbology}`;
         if (firedRef.current.has(key)) return;
         const t = setTimeout(() => {
             firedRef.current.add(key);
-            trackEvent("tool_interact", { tool: TOOL, action: "generate_bulk", symbology, source, count: String(bulkValid.length) });
+            trackEvent("tool_interact", { tool, action: "generate_bulk", symbology, source, count: String(bulkValid.length) });
         }, 1500);
         return () => clearTimeout(t);
-    }, [mode, bulkValid.length, source, symbology]);
+    }, [mode, bulkValid.length, source, symbology, tool, showingSample]);
 
     // --- Downloads --------------------------------------------------------------
     const downloadSingle = async (format: "png" | "svg" | "pdf") => {
@@ -384,7 +366,7 @@ export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
             } else {
                 render.downloadBlob(await render.renderSinglePdf(bwip, settings, singleCheck.value), `${name}.pdf`);
             }
-            trackEvent("tool_interact", { tool: TOOL, action: `download_${format}`, symbology, mode: "single" });
+            trackEvent("tool_interact", { tool, action: `download_${format}`, symbology, mode: "single" });
         } catch (err) {
             console.error("Barcode download failed:", err);
         }
@@ -399,7 +381,7 @@ export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
                 ? new Blob([render.renderSvg(bwip, settings, v)], { type: "image/svg+xml;charset=utf-8" })
                 : await render.renderPng(bwip, settings, v);
         render.downloadBlob(blob, `${name}.${format}`);
-        trackEvent("tool_interact", { tool: TOOL, action: `download_${format}`, symbology, mode: "bulk" });
+        trackEvent("tool_interact", { tool, action: `download_${format}`, symbology, mode: "bulk" });
     };
 
     const downloadSheet = async () => {
@@ -418,7 +400,7 @@ export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
                 `PDF ready: ${labelItems.length.toLocaleString("en-US")} label${labelItems.length === 1 ? "" : "s"} on ${pages} page${pages === 1 ? "" : "s"}. Print at 100% / “Actual size”.`,
             );
             trackEvent("tool_interact", {
-                tool: TOOL,
+                tool,
                 action: "download_pdf_sheet",
                 symbology,
                 template,
@@ -445,7 +427,7 @@ export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
                 (done) => setBusy(`Building ZIP… ${done} / ${bulkValid.length}`),
             );
             engine.render.downloadBlob(blob, `barcodes-${format}-${bulkValid.length}.zip`);
-            trackEvent("tool_interact", { tool: TOOL, action: "download_zip", symbology, format, count: String(bulkValid.length) });
+            trackEvent("tool_interact", { tool, action: "download_zip", symbology, format, count: String(bulkValid.length) });
         } catch (err) {
             console.error("ZIP failed:", err);
             setOutputMessage(`Couldn't build the ZIP: ${engine.render.cleanError(err)}`);
@@ -509,18 +491,24 @@ export function BarcodeGenerator({ initialSvg }: { initialSvg?: string }) {
             onKeyDownCapture={ensureEngine}
         >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <Segmented
-                    label="Mode"
-                    value={mode}
-                    onChange={(m) => {
-                        setMode(m);
-                        trackEvent("tool_interact", { tool: TOOL, action: `mode_${m}` });
-                    }}
-                    options={[
-                        { id: "single", label: "Single barcode" },
-                        { id: "bulk", label: "Bulk & label sheets" },
-                    ]}
-                />
+                {lockedMode ? (
+                    <p className="text-sm text-muted-foreground">
+                        Up to {MAX_BULK.toLocaleString("en-US")} barcodes per batch. Split longer lists into batches.
+                    </p>
+                ) : (
+                    <Segmented
+                        label="Mode"
+                        value={mode}
+                        onChange={(m) => {
+                            setMode(m);
+                            trackEvent("tool_interact", { tool, action: `mode_${m}` });
+                        }}
+                        options={[
+                            { id: "single", label: "Single barcode" },
+                            { id: "bulk", label: "Bulk & label sheets" },
+                        ]}
+                    />
+                )}
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <ShieldCheck className="h-4 w-4 text-orange-600 shrink-0" />
                     Runs in your browser. Nothing is uploaded.

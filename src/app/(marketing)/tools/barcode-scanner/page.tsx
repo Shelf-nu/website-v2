@@ -60,11 +60,11 @@ const FAQS: Faq[] = [
     },
     {
         question: "Can I use this for asset tracking?",
-        answer: "For a quick check, yes. To track equipment over time, Shelf gives every asset its own QR code. Scanning it in the Shelf web app or the free Shelf Companion app for iPhone and Android opens the asset, where you can see and update who has it, where it is and its history. You can start with a free Shelf account.",
+        answer: "For a quick check, yes. To track equipment over time, Shelf gives every asset its own QR code. Scanning it in the Shelf web app or the free Shelf Companion app for iPhone, iPad and Android opens the asset, where you can see and update who has it, where it is and its history. You can start with a free Shelf account.",
         content: (
             <>
                 For a quick check, yes. To track equipment over time, Shelf gives every asset its own QR code. Scanning it in the Shelf web app or the free{" "}
-                <Link href="/knowledge-base/shelf-mobile-app" className="text-orange-600 hover:underline">Shelf Companion app</Link> for iPhone and Android
+                <Link href="/knowledge-base/shelf-mobile-app" className="text-orange-600 hover:underline">Shelf Companion app</Link> for iPhone, iPad and Android
                 opens the asset, where you can see and update who has it, where it is and its history. You can{" "}
                 <Link href="/pricing" className="text-orange-600 hover:underline">start with a free Shelf account</Link>.
             </>

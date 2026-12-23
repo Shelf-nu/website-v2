@@ -63,6 +63,7 @@ const ARTICLES = {
   "unsaved-changes-bar": "articles/unsaved-changes-bar.mjs",
   "homepage-refresh": "articles/homepage-refresh.mjs",
   "homepage-refresh-picks": "articles/homepage-refresh-picks.mjs",
+  "scanner-mode-on-a-phone": "articles/scanner-mode-on-a-phone.mjs",
 };
 
 const slug = process.argv[2];

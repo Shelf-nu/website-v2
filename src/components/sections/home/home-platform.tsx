@@ -66,7 +66,7 @@ export function HomePlatform() {
                         <p className="mt-4 text-base leading-relaxed text-body">
                             The Companion app is where the field meets the record. Point the camera at a label and the asset opens; check it out to a person, log its location, or run through a room to confirm what&apos;s there.
                         </p>
-                        <Facts items={["Scans Shelf QR labels, plus Code 128 and DataMatrix with the barcodes add-on", "Check in, check out and assign custody on the spot", "Free with every account, on iPhone and Android"]} />
+                        <Facts items={["Scans Shelf QR labels, plus Code 128 and DataMatrix with the barcodes add-on", "Check in, check out and assign custody on the spot", "Free with every account, on iPhone, iPad and Android"]} />
                         <Link href="/mobile-app" className={`${linkClass} mt-7`}>
                             Get the app <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>

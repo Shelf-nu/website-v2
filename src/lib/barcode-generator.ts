@@ -99,6 +99,12 @@ export function getSymbology(id: SymbologyId): Symbology {
     return SYMBOLOGIES.find((s) => s.id === id) ?? SYMBOLOGIES[0];
 }
 
+/**
+ * Opening state of /tools/code-128-barcode-generator. The page draws this
+ * barcode at build time, and the tool shows that image until its settings change.
+ */
+export const CODE128_DEFAULTS = { value: "ASSET-0001", heightMm: 15, showText: true } as const;
+
 export type ValidationResult =
     | { ok: true; value: string; note?: string }
     | { ok: false; error: string };

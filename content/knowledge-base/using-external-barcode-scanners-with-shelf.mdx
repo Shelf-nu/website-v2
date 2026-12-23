@@ -1,9 +1,9 @@
 ---
 title: "Using External Barcode Scanners with Shelf"
-description: "Shelf supports handheld and wireless barcode scanners on the desktop interface, allowing you to scan QR asset tags using barcode scanning equipment for rapid processing of multiple items."
+description: "Use a USB or Bluetooth barcode scanner that types like a keyboard on the scan pages of the Shelf web app, on a computer or in a phone-sized browser. Covers Scanner mode, what the scan field accepts, bookings, search and troubleshooting."
 category: "Other"
 date: "2024-06-01"
-updated: "2026-11-13"
+updated: "2026-12-23"
 layout: "knowledge-base"
 ---
 
@@ -12,23 +12,25 @@ layout: "knowledge-base"
 To use this feature, you will need:
 
 - A handheld or wireless barcode scanner with QR code support
-- The scanner must be properly connected to your computer (via USB or Bluetooth)
+- The scanner must be connected to the device you use Shelf on (via USB or Bluetooth, or built in) and type what it reads, as a keyboard would
 - The scanner should be configured to send an Enter/Return after scanning (most scanners do this by default)
 
 ## Scanner Modes
 
-Shelf's scanner interface offers two modes:
+The scan pages in the web app have a switch in the top-right corner with two modes:
 
+- **Scanner**: a text field that takes what a connected barcode scanner sends, or what you type
+- **Camera**: the camera of your computer, tablet or phone
 
-![Scanner Modes](https://cdn.prod.website-files.com/641c35b7e5057648c76fa79f/67caf71f39a7de52b724c9ec_Switch%20between%20modes.jpg)
-- **Camera mode**: Uses your computer's webcam to scan QR codes
-- **Barcode scanner mode**: Uses a connected handheld or wireless barcode scanner
+![The web scanner on a phone-sized screen in Scanner mode, with the Scanner and Camera icons at the top right and an empty field under Waiting for scan](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/scanner-mode-on-a-phone.webp)
 
-You can toggle between these modes using the dropdown in the top-right corner of the scanner interface. This article focuses specifically on using the **Barcode scanner mode**.
+The switch is there on small screens too, so a phone with a Bluetooth scanner, or a handheld with a built-in one, can use **Scanner** in its browser. On a narrow screen it shows two icons without labels. Shelf remembers your last pick in that browser and opens the next scan page the same way. Until you pick one, a wide screen starts in **Scanner** and a phone in **Camera**.
+
+This article is about **Scanner** mode.
 
 ## What the Scan Field Accepts
 
-The text field in **Barcode scanner** mode is not limited to Shelf's own QR codes. Whatever your scanner sends into it, or whatever you type by hand, is matched in this order:
+The text field in **Scanner** mode is not limited to Shelf's own QR codes. Whatever your scanner sends into it, or whatever you type by hand, is matched in this order:
 
 1. **A SAM ID** — the workspace's sequential asset number, such as `SAM-0042`. Anything shaped like one (letters, a hyphen, and four or more digits) is treated as a SAM ID first.
 2. **A Shelf QR code** — either the full URL printed in the label's code, or the bare QR ID underneath it.
@@ -45,7 +47,7 @@ Two details worth knowing:
 - **The SAM ID always wins.** If an asset really does carry `TOOL-4712` as its SAM ID *and* a different asset carries it as a barcode value, the scan opens the asset whose SAM ID it is.
 - **The fallback needs the add-on.** Without the [alternative-barcodes add-on](/knowledge-base/alternative-barcodes) there are no barcode values to fall back to, and a SAM-shaped code that matches no asset still reports **SAM ID not found**.
 
-This applies to the desktop scanner in **Barcode scanner** mode, to typed entry, and to the **Enter code** field in [Shelf Companion](/knowledge-base/shelf-ios-companion-getting-started). It is a server-side change, so the phone picks it up with no app update to install.
+This applies to **Scanner** mode, to typed entry, and to the **Enter code** field in [Shelf Companion](/knowledge-base/shelf-ios-companion-getting-started). It is a server-side change, so the phone picks it up with no app update to install.
 
 ---
 
@@ -55,8 +57,8 @@ To scan assets with your barcode scanner:
 
 
 ![Using a Barcode Scanner with Shelf](https://cdn.prod.website-files.com/641c35b7e5057648c76fa79f/67caf741a7b2ba86d249dc75_Instructions.jpg)
-1. Ensure the scanner interface is in "Barcode scanner" mode
-2. **Important**: Click inside the text field to ensure it is focused
+1. Open the scanner and pick **Scanner** in the top-right switch
+2. Check that the line above the text field reads **Waiting for scan...**. If it does not, click inside the field
 3. Use your handheld or wireless barcode scanner to scan the QR code on your asset
 4. The system will automatically process the scanned code and redirect you to the relevant asset page
 
@@ -87,6 +89,10 @@ The Scan to Add interface allows you to scan multiple assets in succession:
 
 Shelf will also show any potential conflicts directly from the scan to add interface, and it refuses the ones that would double-commit something. An individually tracked asset that is already reserved or checked out over your booking's dates is turned away. A [quantity-tracked](/knowledge-base/quantity-tracked-assets-and-consumables) asset is turned away when the units the booking would then hold are more than the pool can supply on those dates, so a fast run of scans cannot push a pool past what you own. Scanning is held to exactly the same rule as adding items through **Manage assets**.
 
+## Scan a Label Into a Search Box
+
+A scanner types the whole link that a Shelf label holds. The search on the **Assets** page, the asset search in **Manage assets** on a booking and the search in an audit read that link as the item's QR ID, so scanning a label there finds the asset. Links that are not Shelf labels are searched as typed.
+
 ## Tips for Optimal Barcode Scanner Performance
 
 - Always ensure the text field is focused before scanning
@@ -102,7 +108,7 @@ If you are experiencing issues with your barcode scanner:
 1. **Scanner not registering**: Ensure the text field on the Shelf interface is focused (clicked)
 2. **Scanner reads but nothing appears**: Check if your scanner is correctly configured to send data to the active input field
 3. **Partial code reading**: Verify that your scanner is properly configured for QR codes, not just linear barcodes
-4. **Batch scanning issues**: Confirm you are using the "Scan to Add" feature in the Bookings area, as this is the only place that supports batch processing
+4. **Only one item at a time**: The scanner opens an asset when its action is *view asset*. To collect several items, pick another action (see [Batch Scanning Actions](/knowledge-base/batch-scanning-actions)), or scan from inside a booking, kit, location or audit
 
 For additional support with your specific barcode scanner model, contact support at [support@shelf.nu](mailto:support@shelf.nu).
 

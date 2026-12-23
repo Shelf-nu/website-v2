@@ -11,7 +11,7 @@ personas:
   - "education"
 canonicalUrl: "/alternatives/asset-panda"
 date: "2026-01-01"
-updated: "2026-11-08"
+updated: "2026-12-22"
 seo:
   title: "Asset Panda Alternative — Open Source, No Per-User Fees"
   description: "Asset Panda starts at $50 per user/month with a 5-user minimum — about $3,000/year. Shelf is open source with flat pricing and unlimited users. Free to start."
@@ -79,6 +79,10 @@ Asset Panda excels at recording asset details, tracking depreciation, and mainta
 
 Shelf's booking system is designed for high-frequency shared equipment environments: real-time availability calendars, automatic double-booking prevention, and multi-day reservation support. When a camera kit is booked for Tuesday, everyone in the organization can see that and plan accordingly -- no separate calendar, no Slack messages asking if the projector is free.
 
+Fleets of identical gear can also be reserved by model on the Team plan: book four HDMI cables or six camera bodies as a count and hand out whichever units are on the shelf at pickup, while each unit keeps its own QR label and history. See [Book by Model](/features/bookings#book-by-model).
+
+Where a loan needs a sign-off, Shelf's [booking approval](/knowledge-base/booking-approval) makes reservations by Base users, Self-service users or both wait for an Owner, Administrator or Manager to approve them; the gear is held while the request waits.
+
 See: [Bookings](/features/bookings)
 
 ![Bookings overview showing reservation calendar](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/features/bookings.jpg)
@@ -114,6 +118,8 @@ See: [Kits](/features/kits)
 Asset Panda organizes everything in a single configurable database with role-based access controlling visibility. This works for single-team deployments but introduces complexity when multiple departments -- IT, facilities, media production, education labs -- need to manage their own equipment independently within the same organization.
 
 Shelf uses workspaces to separate inventories by department, program, or location. Each team manages their own equipment without seeing unrelated assets from other departments. Administrators retain cross-workspace visibility for reporting and auditing. No permission matrix to maintain, no filters to manage.
+
+Inside a workspace, a **Manager** runs the counter: they see, check out, check in and cancel every booking except other people's drafts, assign custody to anyone and run audits (with the Audits add-on), without changing workspace settings, billing or who is on the team. **Self-service** users book and check out for themselves; **Base** users request gear for an Administrator or Manager to hand over. See [user roles and their permissions](/knowledge-base/user-roles-and-their-permissions).
 
 See: [Workspaces](/features/workspaces)
 

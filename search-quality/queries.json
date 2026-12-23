@@ -8,6 +8,8 @@
     { "q": "qr code scanner", "expect": "/tools/qr-code-scanner" },
     { "q": "blurry qr code", "expect": "/tools/blurry-qr-code-reader" },
     { "q": "barcode generator", "expect": "/tools/barcode-generator" },
+    { "q": "bulk barcode generator", "expect": "/tools/bulk-barcode-generator" },
+    { "q": "code 128 barcode generator", "expect": "/tools/code-128-barcode-generator" },
     { "q": "roi calculator", "expect": "/blog/the-true-roi-of-asset-management-a-nuanced-perspective" },
     { "q": "depreciation calculator", "expect": "/tools/equipment-depreciation-calculator" },
     { "q": "asset label designer", "expect": "/tools/asset-label-designer" },

@@ -172,7 +172,7 @@ const CORRECTED_CLAIMS = [
     why: "The asset and kit Actions menus say 'Relink QR Code' (dialog 'Change QR Code'); 'Relink new code' is not a Shelf label (corrected 2026-12-17, shelf.nu#3553)." },
   { re: /reserved, or in maintenance/i,
     why: "'In maintenance' is not an asset status, and 'reserved' is not one for an individually tracked asset: those read available, in custody, checked out or out of service (shelf.nu#3492; website-v2#501)." },
-  { re: /(?<!\b(?:cannot|can't|not|never)\s(?:\w+\s)?)see every booking in the workspace(?![,;]?\s*\(?\s*(?:except|but not|other than|apart from)\s+(?:(?:the\s+)?drafts?\s+(?:that\s+)?(?:other people|others|someone else|other members)|(?:other people's|others'|someone else's|other members')\s+drafts?))/i,
+  { re: /(?<!\b(?:cannot|can't|not|never)\s(?:\w+\s)?)see every booking in the workspace(?![,;]?\s*\(?\s*(?:except|but not|other than|apart from)\s+(?:(?:the\s+)?drafts?\s+(?:that\s+)?(?:other people|others|someone else|other members)|(?:other people's|others'|someone else's|other members')\s+drafts?|drafts?\s+(?:created|made)\s+by\s+(?:someone else|other people|others|other members)))/i,
     why: "A Draft booking is visible only to its creator, for every role (shelf.nu#3532). Name the drafts exception." },
   { re: /chart(-based)? reports[^\n]{0,40}PDF|PDF[^\n]{0,40}chart(-based)? reports|reports with charts[^\n]{0,40}PDF/i,
     why: "Only Booking Compliance, Asset Inventory and Custody Snapshot download as PDF (REPORTS_WITH_PDF); 'chart-based reports' is the wrong set." },
@@ -202,14 +202,23 @@ const CORRECTED_CLAIMS = [
     why: "Reported issues are listed on the Issues page (Open / Resolved) for Owners, Administrators and Managers (shelf.nu#3478)." },
   { re: /\*\*Report a problem\*\*/,
     why: "The asset page action is labelled Report an issue (shelf.nu#3478)." },
+  { re: /no Report an issue screen|issues are reported (and followed )?(only in the web app|in the web app (only|today))/i,
+    why: "Shelf Companion has Report an issue on the asset screen since the OTA of 2026-12-22 (shelf.nu#3539)." },
+  { re: /only place that supports batch processing|barcode scanners (work |are supported )?only on (the )?desktop/i,
+    why: "Scanner mode is on the web scan pages at every width, and several of them collect batches (shelf.nu#3590)." },
   { re: /barcodes?[^\n]{0,120}(there is no limit|no (quantity )?limits?\b|with no limit)|unlimited barcodes/i,
     why: "An asset or kit can hold up to 100 barcodes (MAX_BARCODES_PER_ITEM, shelf.nu#3519)." },
   { re: /(only )?if (the booking|it) was reserved more than an hour ahead/i,
     why: "A reservation made less than an hour before its start gets its checkout reminder right away (shelf.nu#3517)." },
   // Added 2026-12-19 (pr-kb-analyzer run, shelf.nu main @c70719c).
-  { re: /\b(adding|registering)\b[^\n.;,]{0,60}\b(codes?|barcodes?)\b[^\n.;,]{0,30}\b(is|are) (still |only )?(a )?web(-only| job| only)|\badd(ing)? (a )?(code|barcode)s? (is|are) (only|still) (possible )?on the web/i,
-    unless: /\b(adding|registering)\b[^\n.;,]{0,60}\b(codes?|barcodes?)\b[^\n.;,]{0,30}\b(is|are) (still )?not\b/i,
+  { re: /\b(adding|registering)\b[^\n.;,]{0,60}\b(codes?|barcodes?)\b[^\n.;,]{0,30}\b(is|are) (still |only )?(a )?web(-only| job| only)|\badd(ing)? (a )?(code|barcode)s? (is|are) only (possible )?on the web/i,
+    unless: /\b(adding|registering)\b[^\n.;,]{0,60}\b(codes?|barcodes?)\b[^\n.;,]{0,30}\b(is|are) (still )?not (a )?web/i,
     why: "Shelf Companion 1.8.0 adds a code to an asset or kit with Add code since the OTA of 2026-12-18 (shelf.nu#3575)." },
+  // Added 2026-12-22 (pr-kb-analyzer run, shelf.nu main @7593cc5).
+  { re: /some, but not all, units out\.\*?"/i,
+    why: "The progress bar tooltip now ends '...units out, or some, but not all, units back.' (shelf.nu#3578)." },
+  { re: /shows a dash in both columns|are added up and stop at the pool/i,
+    why: "Every check-out path fills the Checked out on/by columns (shelf.nu#3564); shared hand-placed and kit units at a location are counted once, not added and capped (shelf.nu#3599)." },
 ];
 
 const TARGETS = [
