@@ -10,7 +10,7 @@ personas:
   - "operations"
 canonicalUrl: "/solutions/equipment-reservations"
 date: "2025-01-01"
-updated: "2026-12-22"
+updated: "2026-12-24"
 seo:
   title: "Equipment Booking & Reservation System — Scheduling Software"
   description: "Equipment booking system for teams that share gear, not rental shops. Staff and students reserve cameras, laptops, tools and lab equipment; double-bookings are blocked. Free to start, open source."
@@ -121,7 +121,7 @@ See: [Kits](/features/kits)
 
 ### Broken Gear Stays Off the Calendar
 
-When a camera breaks, an owner, administrator or manager takes it **out of service** with a reason and an optional expected-back date. Nobody can book it, check it out or take custody of it until it is put back in service, and a kit that holds it cannot go out either. Bookings that already include it are not changed, and Shelf names the item if someone tries to reserve or check out one of them. See [Take an Asset Out of Service](/knowledge-base/take-an-asset-out-of-service).
+When a camera breaks, an owner, administrator or manager takes it **out of service**, on the web or in the Shelf Companion app, with a reason and an optional expected-back date. Nobody can book it, check it out or take custody of it until it is put back in service, and a kit that holds it cannot go out either. Bookings that already include it are not changed, and Shelf names the item if someone tries to reserve or check out one of them. See [Take an Asset Out of Service](/knowledge-base/take-an-asset-out-of-service).
 
 ![Flexible data types for tracking any equipment attribute](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/solutions/data-types-shelf.jpg)
 
@@ -212,7 +212,7 @@ No. Shelf is built for equipment shared inside an organization, so it has no onl
 
 ### How does Shelf prevent double-bookings?
 
-Shelf's booking system checks availability in real time. When a user selects a time slot, the system only shows open windows—preventing conflicts before they happen.
+Shelf's booking system checks availability in real time. When a user selects a time slot, the system only shows open windows—preventing conflicts before they happen. Shelf checks again when gear is handed out, and refuses an early check-out that would run into someone else's reservation.
 
 ### Can I book kits with accessories?
 

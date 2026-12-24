@@ -3,7 +3,7 @@ title: "Alternative Barcodes (Barcode, Datamatrix, QR Code)"
 description: "Learn about Shelf's alternative barcode feature that extends beyond standard QR codes, enabling organizations to integrate multiple barcode formats into their asset tracking systems."
 category: "Assets"
 date: "2024-06-01"
-updated: "2026-12-19"
+updated: "2026-12-24"
 layout: "knowledge-base"
 ---
 
@@ -49,7 +49,7 @@ You can also add barcodes by **scanning existing physical barcodes** using a dev
 - On an asset: *"Shelf QR codes cannot be added as barcodes. To link this code to the asset, use "Relink QR Code" in the Actions menu."*
 - On a kit: *"Shelf QR codes cannot be added as barcodes. To add an asset by its code, use "Scan" on the Assets tab. To make this the kit's QR code, use "Relink QR Code" in the Actions menu."*
 
-Typing a Shelf QR link or QR ID as an **External QR** value is refused the same way, in this dialog and in the phone app: *"This is a Shelf QR code. It cannot be added as an extra code."*
+Typing a Shelf QR link or QR ID as an **External QR** value is refused the same way in this dialog, in the asset and kit forms and in the phone app: *"This is a Shelf QR code. It cannot be added as an extra code."* A [CSV import](/knowledge-base/importing-assets-to-shelf-csv-guide#barcode-support-paid-add-on) reports it as a row error. An item that already holds such a value can still be saved as long as you leave the value alone.
 
 A code Shelf can read but cannot store pauses on **Code not recognized**, and a barcode format outside the five above on **Unsupported Barcode detected**. In each case **Scan again** resumes the camera. A QR code that was not made by Shelf is read as a barcode; one that holds a web link is saved as **External QR**. See [QR Code Swapping](/knowledge-base/understanding-qr-code-swapping-and-management-in-shelf) for relinking a label.
 

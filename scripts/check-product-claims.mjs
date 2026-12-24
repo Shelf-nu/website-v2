@@ -219,6 +219,11 @@ const CORRECTED_CLAIMS = [
     why: "The progress bar tooltip now ends '...units out, or some, but not all, units back.' (shelf.nu#3578)." },
   { re: /shows a dash in both columns|are added up and stop at the pool/i,
     why: "Every check-out path fills the Checked out on/by columns (shelf.nu#3564); shared hand-placed and kit units at a location are counted once, not added and capped (shelf.nu#3599)." },
+  // Added 2026-12-24 (pr-kb-analyzer run, shelf.nu main @fcc34fb).
+  { re: /out of service is (done|only possible) (only )?(in|on) the web|(app|companion) has no \*{0,2}(take out of service|put back in service)/i,
+    why: "Shelf Companion takes an asset out of service and puts it back since the OTA of 2026-12-23 (shelf.nu#3493)." },
+  { re: /can still check out without adjusting the date/i,
+    why: "A check-out before the start is judged from now with or without Adjust Date, so a reservation in between refuses both (shelf.nu#3562)." },
 ];
 
 const TARGETS = [

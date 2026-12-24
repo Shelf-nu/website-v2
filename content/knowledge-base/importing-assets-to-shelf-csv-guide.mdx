@@ -3,7 +3,7 @@ title: "Importing Assets to Shelf: CSV Guide"
 description: "A comprehensive guide on how to prepare and import asset data using CSV files into Shelf, covering the column mapping review, file requirements, standard columns, custom fields, barcodes, and troubleshooting."
 category: "Assets"
 date: "2024-06-01"
-updated: "2026-12-10"
+updated: "2026-12-24"
 layout: "knowledge-base"
 ---
 
@@ -185,6 +185,7 @@ Enable the add-on first if any of these columns contain data you need.
 - An asset can have up to 100 barcodes. A row with more is reported when you upload the file, before anything is imported.
 - A barcode value that itself contains a comma (Code128, DataMatrix and ExternalQR all allow one) must be quoted inside the cell, as described under [multi-value cells](#standard-columns). Otherwise it is read as two barcodes.
 - Values must be unique within the file and across your workspace; duplicates are surfaced before import.
+- A Shelf QR code (its ID or its link) is not accepted in `barcode_ExternalQR`. The upload reports the row as **Shelf QR code used as a barcode**. To link a Shelf QR to the asset, put its ID in the `qrId` column.
 - Code128, Code39, DataMatrix, and EAN13 are upper-cased on save; ExternalQR preserves the original case.
 
 **Example barcode CSV (comma-delimited, with a valid EAN13 and a multi-value Code128 cell):**
