@@ -222,6 +222,8 @@ const CORRECTED_CLAIMS = [
   // Added 2026-12-24 (pr-kb-analyzer run, shelf.nu main @fcc34fb).
   { re: /out of service is (done|only possible) (only )?(in|on) the web|(app|companion) has no \*{0,2}(take out of service|put back in service)/i,
     why: "Shelf Companion takes an asset out of service and puts it back since the OTA of 2026-12-23 (shelf.nu#3493)." },
+  { re: /barcode_(ExternalQR|EAN13)[^\n]{0,60}silently (ignored|dropped)/i,
+    why: "Without the Alternative Barcodes add-on, a value in any barcode column refuses the whole import (importDataHasBarcodes)." },
   { re: /can still check out without adjusting the date/i,
     why: "A check-out before the start is judged from now with or without Adjust Date, so a reservation in between refuses both (shelf.nu#3562)." },
 ];

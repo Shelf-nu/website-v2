@@ -97,7 +97,7 @@ Re-labelling a thousand items is the part of a migration nobody wants. You usual
 - A one-dimensional barcode (parallel lines) is almost always **Code 128** or **Code 39**. Put the printed value in `barcode_Code128` or `barcode_Code39`. If you are not sure which, scan it with any barcode app on your phone; the app names the format.
 - A small square code made of dots is a **DataMatrix**. Use `barcode_DataMatrix`.
 - A retail-style 13-digit barcode is an **EAN-13**. Use `barcode_EAN13`.
-- A QR code printed by your old tool is an **External QR**. Use `barcode_ExternalQR`. A Shelf QR code goes in the `qrId` column instead; the import refuses it as an External QR.
+- A QR code printed by your old tool is an **External QR**. Use `barcode_ExternalQR`. A Shelf QR code is refused there: put its ID in the [`qrId` column](/knowledge-base/importing-assets-to-shelf-csv-guide#qr-code-integration) instead.
 
 **External QR codes need extra care.** A QR sticker from another tool usually encodes a web link, something like `https://example.com/a/ABC123`, while the tool's export often lists only the short part, `ABC123` or `example.com/a/ABC123`. Shelf matches a scanned External QR code against the stored value exactly, character for character. If the stored value is the short form and the sticker encodes the full link, the scan will not find the asset.
 

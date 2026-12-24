@@ -155,21 +155,16 @@ iPhone 14;2024-01-10;Expired
 
 Link imported assets to existing Shelf QR codes:
 
-- QR code must already exist in your workspace
-- Each QR code must be unique
-- Cannot already be linked to assets or kits
-- Must belong to your organization
+- Use the code's ID, not its link
+- The code must already exist: one from your workspace, or one that no workspace has claimed yet
+- Each code can be used on one row only
+- It cannot already be linked to an asset or a kit
 
 If no QR ID is provided, Shelf automatically generates new codes.
 
 ### Barcode Support (Paid Add-on)
 
-The [Alternative Barcodes](/knowledge-base/alternative-barcodes) add-on must be enabled before importing any `barcode_*` data. The behavior when it is **not** enabled is asymmetric and worth knowing up front:
-
-- A populated `barcode_Code128`, `barcode_Code39`, or `barcode_DataMatrix` column **hard-fails the whole import with a 403 error** ("Your workspace doesn't have barcodes enabled").
-- A populated `barcode_ExternalQR` or `barcode_EAN13` column is **silently ignored** — the import succeeds, but no barcodes are created on those rows.
-
-Enable the add-on first if any of these columns contain data you need.
+The [Alternative Barcodes](/knowledge-base/alternative-barcodes) add-on must be enabled before importing any `barcode_*` data. Without it, a file with a value in any of the five barcode columns is refused as a whole and nothing is imported: *"Your workspace doesn't have barcodes enabled. Please contact sales to learn more about barcodes."* Enable the add-on first, or empty those columns.
 
 **Supported barcode types** (header names as in the template; the mapping step matches them regardless of capitals):
 
