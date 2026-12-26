@@ -223,7 +223,10 @@ const CORRECTED_CLAIMS = [
   { re: /out of service is (done|only possible) (only )?(in|on) the web|(app|companion) has no \*{0,2}(take out of service|put back in service)/i,
     why: "Shelf Companion takes an asset out of service and puts it back since the OTA of 2026-12-23 (shelf.nu#3493)." },
   { re: /barcode_(ExternalQR|EAN13)[^\n]{0,60}silently (ignored|dropped)/i,
-    why: "Without the Alternative Barcodes add-on, a value in any barcode column refuses the whole import (importDataHasBarcodes)." },
+    unless: /barcode_(ExternalQR|EAN13)[^\n]{0,60}\b(not|never) silently (ignored|dropped)/i,
+    why: "Without the Alternative Barcodes add-on, the import's mapping step sets all five barcode columns to Skip, in plain sight (fieldAllowed)." },
+  { re: /barcode_(Code128|Code39|DataMatrix)[^\n]{0,80}hard-fails|value in any (of the five )?barcode columns?[^\n.]{0,30}refuse/i,
+    why: "Without the Alternative Barcodes add-on, the barcode columns are set to Skip and the rest of the file imports (fieldAllowed, run in the app 2026-12-26)." },
   { re: /can still check out without adjusting the date/i,
     why: "A check-out before the start is judged from now with or without Adjust Date, so a reservation in between refuses both (shelf.nu#3562)." },
 ];

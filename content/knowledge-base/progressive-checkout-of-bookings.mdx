@@ -3,7 +3,7 @@ title: "Progressive Checkout: Hand Out Booking Items as They're Picked Up"
 description: "Progressive checkout lets you check out a booking's assets one at a time by scanning, or in bulk from the Actions menu, instead of only all at once — perfect when gear leaves the cage in stages."
 category: "Bookings & Custody"
 date: "2026-06-17"
-updated: "2026-12-24"
+updated: "2026-12-26"
 layout: "knowledge-base"
 ---
 
@@ -41,11 +41,13 @@ A [quantity-tracked](/knowledge-base/quantity-tracked-assets-and-consumables) as
 - **Check out selected items** and **Scan to check out** put the same select on the pool's row, next to the quantity.
 - **Fulfil reservations & check out** asks in its confirmation, for the pools that actually go out.
 
-![The check-out confirmation titled Where do the units come from?, explaining that the item is kept at more than one location, with one From location select for AA Batteries · 10 pcs pre-selected with Store Room · 60 pcs](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/checkout-source-dialog.webp)
+![The check-out confirmation titled Where do the units come from?, explaining that the item is kept at more than one location, with one From location select for AA Batteries · 10 pcs pre-selected with Store Room · 60 of 60 pcs available](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/checkout-source-dialog-available.webp)
 
-Once the units are out, the pool's row on the booking says where they left from in small grey text, *from Studio*, beside its status, while the **Location** column keeps showing where the pool is kept. For a pool placed by hand at two or more locations, the location's own **Assets** tab reads *· 30 here · 10 out on bookings* for as long as the booking is Ongoing or Overdue.
+Once the units are out, the pool's row on the booking says where they left from in small grey text, *from Studio*, beside its status, while the **Location** column keeps showing where the pool is kept. For a pool placed by hand at two or more locations, the location's own **Assets** tab reads *· 50 here · 10 out on bookings* for as long as the booking is Ongoing or Overdue.
 
 ![A booking asset row for AA Batteries reading Checked out, Consumable, from Studio, with Store Room in the Location column](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/checkout-source-booking-row.webp)
+
+![The Assets tab of the Store Room location, with AA Batteries reading 50 here · 10 out on bookings above a Checked out badge](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/location-pool-here-and-out-on-bookings.webp)
 
 Check-in has no new field. Units you mark as consumed, lost or damaged come off the recorded location; returned units change no placement. A pool that comes in through a kit records the kit's location instead and is never asked about. A booking checked out before this existed recorded nothing, and its used-up units are handled as before: the pool's unplaced units absorb them, and otherwise the asset's **Over-placed** row says so.
 

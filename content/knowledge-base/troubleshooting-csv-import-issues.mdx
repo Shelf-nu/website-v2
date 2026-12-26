@@ -3,7 +3,7 @@ title: "Troubleshooting: CSV Import Issues"
 description: "CSV import failing or producing unexpected results? Common causes and fixes for Shelf's asset import and bulk-update workflows."
 category: "Troubleshooting"
 date: "2026-04-17"
-updated: "2026-10-23"
+updated: "2026-12-26"
 layout: "knowledge-base"
 ---
 
@@ -13,7 +13,7 @@ If your CSV import fails, partially imports, or creates unexpected records, chec
 
 ## "Found N problems in your file. Nothing was imported."
 
-This is the **Import** flow checking your file before it writes anything. The table under the message lists the problems at once, by spreadsheet row number, so fix them all and upload the same file again. Nothing from the rejected attempt was saved, so there is nothing to clean up and no risk of duplicates. If the table says it is showing the first 100 problems, fix those and upload again to see the rest. QR code and barcode problems are listed in the same table. Kit custody and the barcode add-on are checked after it, each with a message of its own, so a file with a problem there can take another upload.
+This is the **Import** flow checking your file before it writes anything. The table under the message lists the problems at once, by spreadsheet row number, so fix them all and upload the same file again. Nothing from the rejected attempt was saved, so there is nothing to clean up and no risk of duplicates. If the table says it is showing the first 100 problems, fix those and upload again to see the rest. QR code and barcode problems are listed in the same table. Kit custody is checked after it, with a message of its own, so a file with a problem there can take another upload.
 
 The problems it most often reports:
 
