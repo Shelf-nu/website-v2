@@ -3,7 +3,7 @@ title: "Bulk Archive Audits"
 description: "Select multiple completed or cancelled audits from the audit list and archive them all at once — no need to open each audit individually."
 category: "Audits"
 date: "2026-04-20"
-updated: "2026-10-15"
+updated: "2026-12-28"
 layout: "knowledge-base"
 ---
 
@@ -17,17 +17,17 @@ Bulk archive is available to **Owner**, **Administrator** and **Manager** roles 
 
 Navigate to **Audits** in the left sidebar to open the audit index page.
 
-{/* TODO: Add screenshot showing audits index page with checkbox column and Actions button visible (PR #2481) */}
+![Audits list with three of four audits ticked, a Select all 4 entries link next to the count, and the Actions button at the top right](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/audits-list-three-selected.webp)
 
 ### Step 2: Select the Audits to Archive
 
 Use the **checkboxes** on the left side of each row to select individual audits. To select every audit shown on the current page, click the checkbox in the column header.
 
-To archive audits across multiple pages at once, select all items on the current page, then click **"Select all X audits"** when the banner appears — this extends your selection to every audit matching the current filters.
+To archive audits across multiple pages at once, tick any audit, then click the **Select all X entries** link next to the selected count. X is the number of audits matching your current filters, on this page and the others. If everything that matches is already ticked, the link does not appear, because there is nothing left to add.
 
 ### Step 3: Open the Actions Dropdown
 
-Once at least one audit is selected, the **Actions** button appears at the top right of the list. Click it.
+Click the **Actions** button at the top right of the list. It stays greyed out until at least one audit is selected.
 
 ### Step 4: Choose Archive
 
@@ -39,7 +39,7 @@ If any selected audits are **Pending** or **Active**, the Archive option will be
 
 A confirmation dialog shows the total number of audits being archived. Click **Confirm** to apply.
 
-{/* TODO: Add screenshot showing the bulk archive confirmation dialog (PR #2481) */}
+![Archive (3) audits confirmation, warning that the action cannot be undone, with Cancel and Confirm](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/archive-audits-confirmation.webp)
 
 Archived audits are removed from the default list immediately. They remain accessible at any time by filtering the audit list by the **Archived** status.
 

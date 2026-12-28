@@ -166,6 +166,8 @@ INFRA_RULES.push(...OVERDUE_REMINDER_RULES);
 // Corrected claims (website PR from the pr-kb-analyzer run of 2026-11-08,
 // verified against shelf.nu main @197f3b4). See PRODUCT-FACTS.md "Reports".
 const CORRECTED_CLAIMS = [
+  { re: /Select all (?:X|XX|N|\d+) (?:audits|assets|kits|bookings|items)\b/i,
+    why: "The bulk-selection link reads 'Select all N entries', whatever the list holds, and sits beside the selected count; there is no banner (components/list/list-title.tsx, corrected 2026-12-28)." },
   { re: /(\*\*)?Release custody(\*\*)? and (\*\*)?Update asset model(\*\*)? warn only/i,
     why: "Since shelf.nu#3571 the bulk Release custody dialog warns about skipped quantity-tracked assets under Select all, like Assign custody, Update location and Add to kit; only Update asset model still warns from the loaded page alone (corrected 2026-12-18)." },
   { re: /Relink new code/i,

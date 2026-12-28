@@ -3,7 +3,7 @@ title: "Inviting Users via CSV Upload"
 description: "Shelf allows you to invite multiple users simultaneously by uploading a CSV file containing their information, making it useful for onboarding teams or departments all at once."
 category: "Other"
 date: "2024-06-01"
-updated: "2026-10-20"
+updated: "2026-12-28"
 layout: "knowledge-base"
 ---
 
@@ -80,7 +80,7 @@ A row is refused when:
 
 Every row is checked on each upload, and the table lists up to 100 problems. A file with more than that says *"Showing the first 100 of N problems. Fix these and upload again to see the rest."*
 
-{/* TODO: Screenshot needed: the Row / Problem table after uploading a users CSV with a duplicate address and an invalid email (PR #3112). Not automated: producing it means submitting a file in the demo workspace, and the pipeline does not submit forms. */}
+![Row and Problem table after uploading a users CSV: row 4 repeats an address from row 2, and row 5 holds a name instead of an email address](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/import-users-row-problem-table.webp)
 
 ## After Import
 
