@@ -39,7 +39,7 @@ function renderPricing(): string {
     parts.push(
         "## Add-ons",
         "",
-        "Add-ons attach to a Team workspace and can be switched on or off at any time from workspace settings. Adding one mid-cycle on annual billing is prorated to the renewal date. Audits and Alternative Barcodes are free to enable during the 7-day Team trial; SSO is configured together with the Shelf team on a paid plan.",
+        "Audits can be added by the workspace owner on any plan, including the free one; Alternative Barcodes and SSO need the Team plan (or Enterprise). Add-ons can be switched on or off at any time from workspace settings. Adding one mid-cycle on annual billing is prorated to the renewal date. Audits and Alternative Barcodes are free to enable during the 7-day Team trial; SSO is configured together with the Shelf team on a paid plan.",
         ""
     );
 

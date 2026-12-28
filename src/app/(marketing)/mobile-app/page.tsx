@@ -50,7 +50,7 @@ const mobileAppSchema = {
     operatingSystem: "iOS 15.1+, Android",
     url: APP_STORE_URL,
     downloadUrl: APP_STORE_URL,
-    softwareVersion: "1.0",
+    softwareVersion: "1.8.0",
     publisher: { "@id": "https://www.shelf.nu/#organization" },
     isPartOf: { "@id": "https://www.shelf.nu/#shelf-software-application" },
     offers: {
