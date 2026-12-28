@@ -16,9 +16,19 @@
  */
 import sitemap from "@/app/sitemap";
 import { COMPANY_ADDRESS, COMPANY_LEGAL_NAME, FOUNDERS, SHELF_DEFINITION } from "@/data/company";
+import {
+    DATA_LOCATION,
+    FREE_PLAN_EXCLUDES,
+    FREE_PLAN_INCLUDES,
+    LICENCE,
+    PLATFORMS,
+    PLAN_HEADLINES,
+    SOURCE_CODE_URL,
+    planById,
+    plansWith,
+} from "@/data/key-facts";
 import { pricingPlans } from "@/data/pricing";
 import { addOns, services, addOnPriceSummary, formatUSD } from "@/data/pricing.addons";
-import { pricingFeatures } from "@/data/pricing.features";
 import { getAllContentMeta, type ContentType } from "@/lib/mdx";
 import { BASE_URL } from "@/lib/site-url";
 
@@ -26,6 +36,7 @@ export const dynamic = "force-static";
 
 /** Title and description for the sitemap pages that are not MDX content. */
 const STATIC_PAGES: Record<string, [string, string]> = {
+    "/facts": ["Shelf facts", "Definition, licence, pricing, free-plan limits, what Shelf does not do, and named customers on one dated page."],
     "": ["Homepage", "What Shelf is and who uses it."],
     "/features": ["Features", "All product capabilities in one place."],
     "/pricing": ["Pricing", "Plans, add-on pricing, billing, and feature comparison across tiers."],
@@ -134,6 +145,8 @@ function staticSection(heading: string, include: (path: string) => boolean): str
     const lines = sitemapPaths()
         .filter((path) => path.split("/").length <= 2 || path.startsWith("/tools/"))
         .filter(include)
+        // The fact page is the one to read first.
+        .sort((a, b) => Number(b === "/facts") - Number(a === "/facts"))
         .map((path) => {
             const page = STATIC_PAGES[path];
             if (!page) throw new Error(`llms.txt: add a title and description for "${path}" to STATIC_PAGES.`);
@@ -142,23 +155,8 @@ function staticSection(heading: string, include: (path: string) => boolean): str
     return [`## ${heading}`, "", ...lines].join("\n");
 }
 
-function planById(id: string) {
-    const plan = pricingPlans.find((p) => p.id === id);
-    // Fail the build rather than publish "undefined/month".
-    if (!plan) throw new Error(`llms.txt: no pricing plan with id "${id}".`);
-    return plan;
-}
-
-/** "Team, Enterprise": the plans that can have an add-on, per the pricing table. */
-function plansWith(featureId: string): string {
-    const feature = pricingFeatures.find((f) => f.id === featureId);
-    if (!feature) throw new Error(`llms.txt: no pricing feature with id "${featureId}".`);
-    const names = { free: "Personal (free)", plus: "Plus", team: "Team", enterprise: "Enterprise" } as const;
-    return (Object.keys(names) as (keyof typeof names)[])
-        .filter((tier) => feature.availability[tier] !== "not-included")
-        .map((tier) => (feature.availability[tier] === "included" ? `${names[tier]} (included)` : names[tier]))
-        .join(", ");
-}
+/** "a, b and c" */
+const listed = (items: string[], last: string) => `${items.slice(0, -1).join(", ")} ${last} ${items[items.length - 1]}`;
 
 function keyFacts(): string {
     const plus = planById("plus");
@@ -168,15 +166,15 @@ function keyFacts(): string {
         "## Key facts",
         "",
         `- What it is: ${SHELF_DEFINITION}`,
-        "- Licence: AGPL-3.0. One exception: the Shelf Companion mobile app (apps/companion/) is source-available under the PolyForm Internal Use License 1.0.0.",
-        "- Source code: https://github.com/Shelf-nu/shelf.nu",
-        "- Platforms: web (any modern browser, installable as a PWA), iPhone, iPad and Android (Shelf Companion, optional, free with any account).",
+        `- Licence: ${LICENCE}`,
+        `- Source code: ${SOURCE_CODE_URL}`,
+        `- Platforms: ${PLATFORMS}`,
         `- Company: ${COMPANY_LEGAL_NAME}, ${a.streetAddress}, ${a.addressLocality}, ${a.addressRegion} ${a.postalCode}, ${a.addressCountry}. Founded by ${FOUNDERS.map((f) => f.name).join(" and ")}.`,
-        "- Data location: stored in the EU (Frankfurt); application servers in Amsterdam.",
-        `- Personal plan: free forever, no credit card. Includes unlimited assets, locations, tags and categories, custody, kits, QR code generation, the mobile app and 3 custom fields. Does not include: more than one user, bookings, CSV import or reports.`,
-        `- Plus plan: ${plus.priceMonthly}/month or ${plus.priceYearly}/year. One user; unlimited custom fields, CSV import and export, reports, email support. No bookings.`,
-        `- Team plan: ${team.priceMonthly}/month or ${team.priceYearly}/year per workspace. Unlimited users, bookings and calendar, reports. 7-day free trial.`,
-        "- Enterprise plan: custom pricing, includes SSO.",
+        `- Data location: ${DATA_LOCATION}`,
+        `- Personal plan: free forever, no credit card. Includes ${listed(FREE_PLAN_INCLUDES, "and")}. Does not include: ${listed(FREE_PLAN_EXCLUDES, "or")}.`,
+        `- Plus plan: ${plus.priceMonthly}/month or ${plus.priceYearly}/year. ${PLAN_HEADLINES.plus}`,
+        `- Team plan: ${team.priceMonthly}/month or ${team.priceYearly}/year per workspace. ${PLAN_HEADLINES.team}`,
+        `- Enterprise plan: ${PLAN_HEADLINES.enterprise}`,
         "- Plans are priced per workspace in USD. Shelf does not charge per asset, and Team has no per-seat charge.",
         `- Audits add-on: ${addOnPriceSummary(addOns.find((x) => x.id === "audits")!)}. Plans: ${plansWith("audits")}. The workspace owner can add it on any plan.`,
         `- Alternative Barcodes add-on: ${addOnPriceSummary(addOns.find((x) => x.id === "alternative-barcodes")!)}. Plans: ${plansWith("import-external-barcodes")}.`,

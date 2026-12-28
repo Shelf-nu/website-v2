@@ -66,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { path: "/security", priority: 0.4 },
         // About
         { path: "/about", priority: 0.7 },
+        { path: "/facts", priority: 0.7 },
         // /product is a redirect to /features — not a real page, excluded from sitemap.
         // Tools
         { path: "/tools", priority: 0.6 },
