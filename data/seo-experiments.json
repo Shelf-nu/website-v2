@@ -4038,6 +4038,32 @@
         ],
         "capturedAt": "2026-12-22T00:00:00.000Z"
       }
+    },
+    {
+      "id": "exp-082",
+      "page": "/blog/key-sign-out-sheet",
+      "field": "new-page-with-template",
+      "before": "No shelf.nu page targeted key sign-out sheet, key log or key checkout form queries.",
+      "after": "New post with three free downloads: an Excel key log (overdue highlighting, key register with copies-out count, how-to), a printable one-page Letter PDF and a key register CSV with Shelf's import headers. Template download clicks on all template and CSV files now fire template_download.",
+      "hypothesis": "'key sign out sheet' (about 210 US searches a month) and 'key log template' (about 110), DataForSEO estimates, plus 'key checkout form', have a small asset-tracking vendor ranking first. An ungated template page should reach page 1 as a third template page.",
+      "status": "active",
+      "createdAt": "2026-12-28",
+      "deployedAt": null,
+      "relatedPatterns": [],
+      "evaluateAfterDays": 28,
+      "notes": "Measure at QUERY level: key sign out sheet, key log template, key checkout form, key sign out sheet template. PostHog: template_download (props file, page) and signup_click location=blog_key_sign_out_sheet. Set deployedAt on merge.",
+      "baseline": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null,
+        "dateRange": [
+          "2026-09-29",
+          "2026-12-27"
+        ],
+        "capturedAt": "2026-12-28T00:00:00.000Z",
+        "note": "new page, no GSC data before launch"
+      }
     }
   ]
 }

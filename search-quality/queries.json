@@ -4,6 +4,10 @@
 
   "queries": [
     { "q": "qr code generator", "expect": "/tools/qr-code-generator" },
+    { "q": "key sign out sheet", "expect": "/blog/key-sign-out-sheet" },
+    { "q": "key log template", "expect": "/blog/key-sign-out-sheet" },
+    { "q": "key checkout form", "expect": "/blog/key-sign-out-sheet" },
+    { "q": "key sign out sheet template", "expect": "/blog/key-sign-out-sheet" },
     { "q": "barcode scanner", "expect": "/tools/barcode-scanner" },
     { "q": "qr code scanner", "expect": "/tools/qr-code-scanner" },
     { "q": "blurry qr code", "expect": "/tools/blurry-qr-code-reader" },

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowRight } from "lucide-react";
 import { TrustedBy } from "@/components/sections/trusted-by";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { DownloadLink } from "@/components/analytics/download-link";
 
 interface HeroWithSocialProofProps {
     title: string;
@@ -79,9 +80,9 @@ export function HeroWithSocialProof({ title, description, tagline, ctas = DEFAUL
 
                 {image && imageLink && (
                     <p className="mb-16 text-sm">
-                        <a href={imageLink.href} className="font-medium text-orange-700 underline underline-offset-4 hover:text-orange-800">
+                        <DownloadLink href={imageLink.href} className="font-medium text-orange-700 underline underline-offset-4 hover:text-orange-800">
                             {imageLink.label}
-                        </a>
+                        </DownloadLink>
                     </p>
                 )}
 
