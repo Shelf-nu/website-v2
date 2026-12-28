@@ -104,15 +104,17 @@ export function BlogLayout({ frontmatter, children, relatedPosts }: BlogLayoutPr
                         </header>
 
                         {/* Featured Image */}
-                        <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border/50 shadow-sm mb-12">
-                            <Image
-                                src={frontmatter.image || "https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/blog/Printmaking_Studio.original.jpg"}
-                                alt={frontmatter.title}
-                                fill
-                                className="object-cover"
-                                priority
-                            />
-                        </div>
+                        {!frontmatter.hideCoverImage && (
+                            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border/50 shadow-sm mb-12">
+                                <Image
+                                    src={frontmatter.image || "https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/blog/Printmaking_Studio.original.jpg"}
+                                    alt={frontmatter.title}
+                                    fill
+                                    className="object-cover"
+                                    priority
+                                />
+                            </div>
+                        )}
 
                         {/* Content Body */}
                         <div className="prose prose-lg dark:prose-invert prose-headings:scroll-mt-24 prose-headings:font-bold prose-headings:tracking-tight prose-a:text-orange-600 prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl prose-img:shadow-md max-w-none">

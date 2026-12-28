@@ -43,6 +43,10 @@ export interface Frontmatter {
 
     schemaType?: string;
 
+    // Blog
+    /** Leave the cover image out of the article body (it stays the share and card image). */
+    hideCoverImage?: boolean;
+
     // Solutions
     heroTagline?: string;
     /** Per-page hero buttons. Omit to keep the default Get Started / Request a demo pair. */
