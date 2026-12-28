@@ -72,7 +72,11 @@ function namedCustomers(): { name: string; slug?: string }[] {
         if (!logo) throw new Error(`/facts: no customer logo with id "${id}".`);
         return { name: logo.name, slug: logo.caseStudySlug };
     });
-    return [...fromLogos, ...EXTRA_CASE_STUDIES].sort((a, b) => a.name.localeCompare(b.name, "en"));
+    // Only customers with a published case study are named in text: each has
+    // agreed to a public write-up. The full logo wall stays on /customers.
+    return [...fromLogos, ...EXTRA_CASE_STUDIES]
+        .filter((c) => c.slug)
+        .sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
 
 const LIMITS: { limit: string; source: string; href: string }[] = [
@@ -235,7 +239,7 @@ export default function FactsPage() {
                 </Section>
 
                 <Section id="customers" title="Who uses Shelf">
-                    <p className="mb-4">Some of the organizations that use Shelf. See <Link href="/customers" className={link}>customers</Link>.</p>
+                    <p className="mb-4">Organizations with a published case study. More are shown on the <Link href="/customers" className={link}>customers</Link> page.</p>
                     <ul className="list-disc pl-5 sm:columns-2 gap-10">
                         {namedCustomers().map((c) => (
                             <li key={c.name} className="break-inside-avoid">
