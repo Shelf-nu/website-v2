@@ -315,6 +315,27 @@ export function shelfSoftwareApplicationJsonLd(): Record<string, unknown> {
     };
 }
 
+/** /facts: a page about the product and company, both referenced by @id. */
+export function aboutPageJsonLd(opts: {
+    name: string;
+    description: string;
+    path: string;
+    dateModified: string;
+}): Record<string, unknown> {
+    return {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "@id": `${BASE_URL}${opts.path}`,
+        url: `${BASE_URL}${opts.path}`,
+        name: opts.name,
+        description: opts.description,
+        dateModified: opts.dateModified,
+        isPartOf: { "@id": `${BASE_URL}/#website` },
+        about: [{ "@id": SOFTWARE_APPLICATION_ID }, { "@id": ORGANIZATION_ID }],
+        publisher: { "@id": ORGANIZATION_ID },
+    };
+}
+
 /* ------------------------------------------------------------------ */
 /*  FAQ JSON-LD                                                        */
 /* ------------------------------------------------------------------ */

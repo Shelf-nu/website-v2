@@ -55,6 +55,8 @@
     { "q": "home inventory", "expect": "/solutions/home-inventory-management" },
     { "q": "camera equipment", "expect": "/solutions/camera-equipment-check-out" },
 
+    { "q": "shelf facts", "expect": "/facts" },
+
     { "q": "demo", "expect": "/demo" },
     { "q": "book a demo", "expect": "/demo" },
     { "q": "pricing", "expect": "/pricing" },

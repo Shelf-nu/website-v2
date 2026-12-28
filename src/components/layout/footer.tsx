@@ -79,6 +79,7 @@ export function Footer() {
                         <p className="text-sm font-semibold mb-6 text-foreground tracking-tight">Company</p>
                         <ul className="space-y-3.5 text-sm">
                             <li><Link href="/about" className="hover:text-orange-600 transition-colors">About</Link></li>
+                            <li><Link href="/facts" className="hover:text-orange-600 transition-colors">Shelf facts</Link></li>
                             <li><Link href="/contact" className="hover:text-orange-600 transition-colors">Contact</Link></li>
                             <li><Link href="/security" className="hover:text-orange-600 transition-colors">Security</Link></li>
                             <li><Link href="/terms" className="hover:text-orange-600 transition-colors">Terms</Link></li>
