@@ -17,6 +17,8 @@ import { TrackingMethodQuiz } from "@/components/mdx/tracking-method-quiz";
 import { TrackingDecisionChart } from "@/components/mdx/tracking-decision-chart";
 import { AiImportPrompt } from "@/components/mdx/ai-import-prompt";
 import { TryShelf } from "@/components/mdx/try-shelf";
+import { DownloadLink } from "@/components/analytics/download-link";
+import { isTemplateFile } from "@/lib/template-files";
 import type { ComponentPropsWithoutRef, JSX } from "react";
 
 type HtmlProps<T extends keyof JSX.IntrinsicElements> = ComponentPropsWithoutRef<T>;
@@ -107,9 +109,15 @@ const components = {
             {...props}
         />
     ),
-    a: (props: HtmlProps<"a">) => (
-        <Link className="break-words font-medium text-foreground underline decoration-orange-500/30 decoration-2 underline-offset-4 hover:decoration-orange-500 transition-all" {...(props as ComponentPropsWithoutRef<typeof Link>)} />
-    ),
+    a: (props: HtmlProps<"a">) => {
+        const className = "break-words font-medium text-foreground underline decoration-orange-500/30 decoration-2 underline-offset-4 hover:decoration-orange-500 transition-all";
+        // Template downloads are counted (`template_download`).
+        return isTemplateFile(props.href) ? (
+            <DownloadLink className={className} {...props} href={props.href} />
+        ) : (
+            <Link className={className} {...(props as ComponentPropsWithoutRef<typeof Link>)} />
+        );
+    },
     img: (props: HtmlProps<"img">) => (
         <ImageZoom
             src={typeof props.src === "string" ? props.src : undefined}
