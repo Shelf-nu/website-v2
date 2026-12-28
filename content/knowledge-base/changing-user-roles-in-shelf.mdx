@@ -3,13 +3,11 @@ title: "Changing User Roles in Shelf"
 description: "Change a team member's role directly from Workspace Settings. Covers the Change role dialog, what happens to their assets and bookings when you lower a role, and who is allowed to make the change."
 category: "Team"
 date: "2024-06-01"
-updated: "2026-12-02"
+updated: "2026-12-28"
 layout: "knowledge-base"
 ---
 
 You can change a team member's role in place from your workspace settings. The change takes effect immediately, and the user keeps their account, their history, and their place in the workspace.
-
-{/* TODO: Screenshot needed: Team → Users → Actions → "Change role" and the demotion transfer step. Not automated: the dialog renders real team member names and emails from the demo workspace, and driving it on production risks a real role change. */}
 
 ## Changing a Role
 
@@ -18,6 +16,8 @@ You can change a team member's role in place from your workspace settings. The c
 3. Choose **Change role**
 4. Pick the new role. The dialog lists only the roles you may grant: the workspace owner sees **Administrator**, **Manager**, **Self service** and **Base**; an Administrator sees **Manager**, **Self service** and **Base**. Since 21 October 2026 each role carries one sentence under its name saying what it can do, and **Learn more about roles** below the list opens [User Roles and Their Permissions](/knowledge-base/user-roles-and-their-permissions)
 5. Click **Change role**
+
+![Change user role dialog with the role list open: Administrator, Manager, Self service and Base, each with a one-sentence description](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/change-user-role-choices.webp)
 
 That's it. The user's permissions update straight away, and they don't need to accept anything or sign in again.
 
@@ -33,6 +33,8 @@ Shelf shows you exactly what will move:
 - **Bookings created for others**, meaning bookings this user set up with someone else as the custodian
 
 Pick a **Transfer entities to** recipient from the dropdown. The workspace owner is preselected, and any other Administrator can be chosen instead. Managers, Self-service and Base members are not offered, because those roles cannot own workspace-wide records, and a request naming one is refused. If the user owns nothing, the dialog says there is nothing to transfer and you can go ahead.
+
+![Changing an Administrator to Self service: the dialog lists the 6 entities that will move and preselects the workspace owner under Transfer entities to](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/change-user-role-transfer-step.webp)
 
 > **The user keeps their own bookings.** Only bookings they created for a different custodian move to the recipient. Their own reservations and their own drafts stay with them and remain visible to them after the change.
 
