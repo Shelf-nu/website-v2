@@ -3,7 +3,7 @@ title: "Troubleshooting: Booking Conflicts and Scheduling Issues"
 description: "Can't book an asset? Getting a conflict error? Here's how Shelf's booking conflict prevention works and what to do when you're blocked."
 category: "Troubleshooting"
 date: "2026-04-17"
-updated: "2026-11-02"
+updated: "2026-12-24"
 layout: "knowledge-base"
 ---
 
@@ -138,13 +138,24 @@ This closes a dead end rather than opening one. A booking that had already begun
 
 Nothing happens silently. **Both bookings get a note on their activity timeline** naming the other booking and the items involved. On the reservation, it reads along the lines of *"...were checked out by [booking], which overlaps this reservation and is already in progress. You may need to replace them before this booking starts."* If you're the one who lost an item, swap in a replacement before your booking starts, or shorten the booking that's holding it.
 
-Three things still block, exactly as before:
+Four things still block:
 
 - **Two reservations clashing.** Neither has started, so the usual rule applies and the second one can't be created.
 - **An item physically checked out** on another booking that's in progress.
 - **An item in someone's custody.**
+- **A reservation that starts before your booking's planned start.** If your booking went out early and kept its original dates, it does not outrank a reservation in the time before that start.
 
 This applies to individually tracked items only. Pooled stock is counted rather than claimed, so it never takes this path. A **kit** does take it, though, because a kit is claimed rather than counted: a booking that is already in progress can check out a kit a later reservation also holds. No timeline note is written when it happens to a kit — that note exists for individually tracked items only — so check the kit's **Bookings** tab if a reservation of yours comes up short.
+
+---
+
+## An early check-out is refused
+
+You are checking a booking out before its planned start, and the message ends with:
+
+> This check-out is before the booking's planned start: the assets would leave now, so bookings before that start count too. Wait until they are free, or remove the conflicted assets.
+
+The items leave now, so another reservation between now and your booking's end stops the check-out, even if it finishes before your planned start. Choosing **Don't Adjust Date** does not change that. Wait until the other booking is over, take the named items off yours, or check out only the items that are free. See [Early Check-out](/knowledge-base/early-check-in-and-check-out-of-bookings#early-check-out).
 
 ---
 

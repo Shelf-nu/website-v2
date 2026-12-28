@@ -3,6 +3,7 @@ title: "Take an Asset Out of Service"
 description: "Mark a broken, in-repair or inspection-bound asset as Out of service so nobody books it, checks it out or takes custody of it until it is put back. Covers who can do it, the reason and expected-back date, what happens to existing bookings and kits, and how to put it back in service."
 category: "Assets"
 date: "2026-12-14"
+updated: "2026-12-24"
 layout: "knowledge-base"
 keywords:
   - "out of service"
@@ -35,9 +36,17 @@ It is available on every plan.
 
 Before you confirm, the dialog tells you how many upcoming or ongoing bookings hold the asset. Those bookings are not changed, but they cannot be reserved or checked out until the asset is back in service (see below).
 
+### On the Phone
+
+In the [Shelf Companion app](/mobile-app) (version 1.8.0, since the update of 23 December 2026), open the asset, tap **More** and choose **Take out of service**. The sheet asks for the same reason and optional expected-back date, and says how many bookings hold the asset. To undo it, tap **Put back in service** on the red **Out of service** card, or choose it under **More**. The same roles have it as on the web.
+
+The app shows the state on assets, kits, bookings, audits and scans, and the asset list has an **Out of service** filter. An asset that is out of service cannot be handed out or booked from the phone either: the app says why and names it.
+
+The app does one asset at a time. For several, use the web.
+
 ### Several Assets at Once
 
-On the asset list, select the assets and choose **Take out of service** from the bulk actions menu. One reason and one expected-back date apply to all of them. Assets that cannot be changed are skipped, and the message tells you how many and why: quantity-tracked assets, archived assets, and assets that are already out of service. **Put back in service** works the same way from the same menu.
+On the asset list in the web app, select the assets and choose **Take out of service** from the bulk actions menu. One reason and one expected-back date apply to all of them. Assets that cannot be changed are skipped, and the message tells you how many and why: quantity-tracked assets, archived assets, and assets that are already out of service. **Put back in service** works the same way from the same menu.
 
 ## What Changes on the Asset
 
@@ -67,7 +76,7 @@ A kit has no out-of-service state of its own. When one of its assets is out of s
 
 ## Put an Asset Back in Service
 
-Choose **Put back in service** from the asset's **Actions** menu, or press **Put back in service** on the **Out of service** card on its Overview tab, then confirm. The reason and the expected-back date are cleared, and bookings, check-out and custody are open to it again.
+Choose **Put back in service** from the asset's **Actions** menu, or press **Put back in service** on the **Out of service** card on its Overview tab, then confirm. The reason and the expected-back date are cleared, and it can be given custody again. It can be booked again too, unless its **Available for bookings** switch is off.
 
 ## History, Lists and Reports
 
@@ -81,7 +90,6 @@ Choose **Put back in service** from the asset's **Actions** menu, or press **Put
 
 - Individually tracked assets only. A [quantity-tracked asset](/knowledge-base/quantity-tracked-assets-and-consumables) has no out-of-service state.
 - Not on an archived asset. Reinstate it first. An asset that is archived while out of service is still out of service when it is reinstated.
-- Taking an asset out of service is done in the web app today. The Shelf Companion app has no **Take out of service** or **Put back in service** yet. On a phone, open the asset in the browser.
 
 ## Out of Service and Report an Issue
 

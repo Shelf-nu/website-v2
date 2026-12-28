@@ -3,7 +3,7 @@ title: "Early Check-in and Check-out of Bookings"
 description: "Shelf lets you check assets in or out earlier than scheduled, and keeps the period that was originally agreed alongside the one the booking really ran, so reporting still measures against the plan."
 category: "Bookings & Custody"
 date: "2024-06-01"
-updated: "2026-12-23"
+updated: "2026-12-24"
 layout: "knowledge-base"
 ---
 
@@ -15,13 +15,15 @@ layout: "knowledge-base"
 
 When checking out assets before the scheduled start date:
 
-- A warning message appears notifying you that the booking start date will be adjusted to the current time
+- More than 15 minutes before the start, Shelf asks whether to move the booking's start date to now
 - You can choose to:
-  - Cancel the action
-  - Adjust the date (updating the booking start date to now)
-  - Proceed without adjusting dates
+  - **Cancel** the action
+  - **Adjust Date** (updating the booking start date to now)
+  - **Don't Adjust Date** (keep the original start date)
 
-If the booking still has [model reservations](/knowledge-base/adding-assets-and-kits-to-a-booking) with no unit assigned, adjusting the date also claims those units from now. When other bookings need them in that extra time, Shelf refuses and names the models. You can still check out without adjusting the date.
+**Another reservation in between refuses the check-out, whichever you choose.** The gear leaves the moment you check it out, so Shelf looks for clashes from now to the booking's end, not only inside its planned dates. If someone else has reserved one of the items or its kit in that time, or needs pooled units you would take, the check-out is refused and the message ends with: *"This check-out is before the booking's planned start: the assets would leave now, so bookings before that start count too. Wait until they are free, or remove the conflicted assets."* When you check out only some of the items, only those are checked. The rule is the same from the bookings list, the scanner and the [Shelf Companion app](/mobile-app). The badges on the booking page still compare the planned dates, so you may first see the clash when you check out.
+
+If the booking still has [model reservations](/knowledge-base/adding-assets-and-kits-to-a-booking) with no unit assigned, adjusting the date also claims those units from now. When other bookings need them in that extra time, Shelf refuses and names the models. **Don't Adjust Date** leaves those unassigned units out of the check. A specific unit that goes out early is still refused when taking it would leave too few units of its model for other bookings' reservations before your start.
 
 ### Quick Check-out Asks First
 

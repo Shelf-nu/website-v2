@@ -3,7 +3,7 @@ title: "Progressive Checkout: Hand Out Booking Items as They're Picked Up"
 description: "Progressive checkout lets you check out a booking's assets one at a time by scanning, or in bulk from the Actions menu, instead of only all at once — perfect when gear leaves the cage in stages."
 category: "Bookings & Custody"
 date: "2026-06-17"
-updated: "2026-12-22"
+updated: "2026-12-28"
 layout: "knowledge-base"
 ---
 
@@ -41,11 +41,13 @@ A [quantity-tracked](/knowledge-base/quantity-tracked-assets-and-consumables) as
 - **Check out selected items** and **Scan to check out** put the same select on the pool's row, next to the quantity.
 - **Fulfil reservations & check out** asks in its confirmation, for the pools that actually go out.
 
-![The check-out confirmation titled Where do the units come from?, explaining that the item is kept at more than one location, with one From location select for AA Batteries · 10 pcs pre-selected with Store Room · 60 pcs](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/checkout-source-dialog.webp)
+![The check-out confirmation titled Where do the units come from?, explaining that the item is kept at more than one location, with one From location select for AA Batteries · 10 pcs pre-selected with Store Room · 60 of 60 pcs available](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/checkout-source-dialog-available.webp)
 
-Once the units are out, the pool's row on the booking says where they left from in small grey text, *from Studio*, beside its status, while the **Location** column keeps showing where the pool is kept. For a pool placed by hand at two or more locations, the location's own **Assets** tab reads *· 30 here · 10 out on bookings* for as long as the booking is Ongoing or Overdue.
+Once the units are out, the pool's row on the booking says where they left from in small grey text, *from Studio*, beside its status, while the **Location** column keeps showing where the pool is kept. For a pool placed by hand at two or more locations, the location's own **Assets** tab reads *· 50 here · 10 out on bookings* for as long as the booking is Ongoing or Overdue.
 
 ![A booking asset row for AA Batteries reading Checked out, Consumable, from Studio, with Store Room in the Location column](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/checkout-source-booking-row.webp)
+
+![The Assets tab of the Store Room location, with AA Batteries reading 50 here · 10 out on bookings above a Checked out badge](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/location-pool-here-and-out-on-bookings.webp)
 
 Check-in has no new field. Units you mark as consumed, lost or damaged come off the recorded location; returned units change no placement. A pool that comes in through a kit records the kit's location instead and is never asked about. A booking checked out before this existed recorded nothing, and its used-up units are handled as before: the pool's unplaced units absorb them, and otherwise the asset's **Over-placed** row says so.
 
@@ -64,7 +66,7 @@ Only [quantity-tracked](/knowledge-base/quantity-tracked-assets-and-consumables)
 
 The headline above the bar adapts to the phase you're in. While any items are still **Booked**, it reads **"Check-out progress"** and counts how many items have left. Once everything has left, it switches to **"Check-in progress"** and counts how many have come back. A legend underneath shows the exact count in each bucket.
 
-{/* TODO: Screenshot needed: the segmented Booked / Partial / Fully out / Returned lifecycle bar on a booking (PR #2625) */}
+![Booking statistics card with Check-out progress at 4 / 6 and a four-colour bar: Booked 2, Partial 1, Fully out 2, Returned 1](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/booking-progress-bar-four-states.webp)
 
 #### What a Finished Booking Shows
 
@@ -81,7 +83,7 @@ If your workspace counts [each kit as a single unit](/knowledge-base/partial-che
 5. Scanned items collect in the list beside the scanner. When everything going out is on it, select **Check out assets**: Shelf checks those items out, moves the booking from **Reserved** to **Ongoing** and schedules the check-in reminder. If the reservation's end date has already passed, the scanner asks first and can only check the items out **as overdue**; to start the booking with a new end date, use **Check out** in the booking header instead ([why](/knowledge-base/early-check-in-and-check-out-of-bookings#checking-out-after-the-reserved-period-has-ended)).
 6. Keep scanning across as many sessions as you need, and select **Check out assets** at the end of each one: scans that are still on the list when you leave are not checked out. The *Assets scanned* counter on the list shows how many of the remaining items you have scanned, and the booking's lifecycle bar moves once the check-out goes through, so you always know what's still booked.
 
-If you scan before the booking's scheduled start time, Shelf shows the same early-checkout warning as a normal check-out — you can cancel, adjust the start date to now, or proceed without changing the dates. See [Early Check-in and Check-out of Bookings](/knowledge-base/early-check-in-and-check-out-of-bookings).
+If you scan before the booking's scheduled start time, Shelf shows the same early-checkout warning as a normal check-out — you can cancel, adjust the start date to now, or proceed without changing the dates. Either way, a scanned item that another booking has reserved between now and this booking's end is refused. See [Early Check-in and Check-out of Bookings](/knowledge-base/early-check-in-and-check-out-of-bookings).
 
 ### Checking Out in Bulk
 

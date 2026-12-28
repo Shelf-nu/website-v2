@@ -69,6 +69,7 @@ export const builtForApp = [
     "Check a booking's gear out and back in where the gear is",
     "Correct a stock count on the shelf, with a reason attached",
     "Report an issue with the item in your hand (Team workspaces)",
+    "Take a broken item out of service so nobody books it (owners, administrators and managers)",
     "Get a push when your booking is due, your audit is assigned, or a reminder names you (from 1.7.0, paid plans)",
     "Sign in against your organization's own Shelf server (from 1.5.0)",
 ];
