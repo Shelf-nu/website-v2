@@ -1,9 +1,40 @@
 import { Metadata } from "next";
 import { Frontmatter } from "./content/schema";
 import { ContentType } from "./mdx";
-import type { PricingPlan } from "../data/pricing";
+import { pricingPlans, type PricingPlan } from "../data/pricing";
 import { addOns } from "@/data/pricing.addons";
 import { BASE_URL } from "./site-url";
+import {
+    COMPANY_ADDRESS,
+    COMPANY_LEGAL_NAME,
+    COMPANY_NAME,
+    FOUNDERS,
+    PEOPLE,
+    SHELF_DEFINITION,
+    type Person,
+} from "@/data/company";
+
+const ORGANIZATION_ID = `${BASE_URL}/#organization`;
+const SOFTWARE_APPLICATION_ID = `${BASE_URL}/#shelf-software-application`;
+
+/** The one Organization, referenced from Article and BlogPosting. */
+function organizationReference() {
+    return {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: COMPANY_NAME,
+        url: BASE_URL,
+    };
+}
+
+function personJsonLd(person: Person) {
+    return {
+        "@type": "Person",
+        name: person.name,
+        ...(person.jobTitle ? { jobTitle: person.jobTitle } : {}),
+        ...(person.url ? { url: person.url } : {}),
+    };
+}
 
 /* ------------------------------------------------------------------ */
 /*  Shared generateMetadata builder for every MDX content type         */
@@ -202,14 +233,11 @@ export function blogPostingJsonLd(slug: string, fm: Frontmatter): Record<string,
         ...(fm.date ? { datePublished: fm.date } : {}),
         ...(modified ? { dateModified: modified } : {}),
         ...(image ? { image } : {}),
-        author: {
-            "@type": "Person",
-            name: fm.author || "Shelf Team",
-        },
+        author: fm.author
+            ? personJsonLd(PEOPLE[fm.author] ?? { name: fm.author })
+            : organizationReference(),
         publisher: {
-            "@type": "Organization",
-            name: "Shelf",
-            url: BASE_URL,
+            ...organizationReference(),
             logo: { "@type": "ImageObject", url: `${BASE_URL}/logo.png` },
         },
         mainEntityOfPage: {
@@ -237,15 +265,9 @@ export function articleJsonLd(
         ...(fm.date ? { datePublished: fm.date } : {}),
         ...(modified ? { dateModified: modified } : {}),
         ...(image ? { image } : {}),
-        author: {
-            "@type": "Organization",
-            name: "Shelf",
-            url: BASE_URL,
-        },
+        author: organizationReference(),
         publisher: {
-            "@type": "Organization",
-            name: "Shelf",
-            url: BASE_URL,
+            ...organizationReference(),
             logo: { "@type": "ImageObject", url: `${BASE_URL}/logo.png` },
         },
         mainEntityOfPage: {
@@ -260,37 +282,29 @@ export function articleJsonLd(
 /* ------------------------------------------------------------------ */
 
 /**
- * Renders a SoftwareApplication JSON-LD object for Shelf.
- * Use on alternatives pages, feature pages, or solution pages.
- * When `competitor` is provided, the page is positioned as a comparison
- * between Shelf and that competitor (without claiming Google attribution
- * for the competitor's name).
+ * The one Shelf product entity. The homepage, /pricing and every alternatives
+ * page emit it under the same @id, so they must not disagree with each other.
  */
-export function shelfSoftwareApplicationJsonLd(
-    competitor?: string,
-): Record<string, unknown> {
-    const baseDescription =
-        "Open source asset tracking and inventory management software for modern distributed teams.";
+function shelfProductEntity(plans: PricingPlan[]): Record<string, unknown> {
     return {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
+        "@id": SOFTWARE_APPLICATION_ID,
         name: "Shelf",
-        ...(competitor
-            ? { alternateName: `Shelf — alternative to ${competitor}` }
-            : {}),
+        description: SHELF_DEFINITION,
         applicationCategory: "BusinessApplication",
         applicationSubCategory: "Asset Tracking Software",
         operatingSystem: "Web, iOS, Android",
         url: BASE_URL,
-        description: competitor
-            ? `${baseDescription} A modern alternative to ${competitor}.`
-            : baseDescription,
-        offers: {
-            "@type": "Offer",
-            price: "0",
-            priceCurrency: "USD",
-            url: `${BASE_URL}/pricing`,
-        },
+        downloadUrl: "https://app.shelf.nu",
+        offers: shelfOffers(plans),
+    };
+}
+
+/** The product entity as the homepage and alternatives pages emit it. */
+export function shelfSoftwareApplicationJsonLd(): Record<string, unknown> {
+    return {
+        ...shelfProductEntity(pricingPlans),
         aggregateRating: {
             "@type": "AggregateRating",
             ratingValue: "5",
@@ -298,7 +312,6 @@ export function shelfSoftwareApplicationJsonLd(
         },
         featureList:
             "QR code asset tracking, Equipment check-in/check-out, Booking calendar, Custom fields, Multi-location support, Team collaboration, CSV import/export, Self-hosting option",
-        downloadUrl: "https://app.shelf.nu",
     };
 }
 
@@ -407,8 +420,13 @@ export function organizationJsonLd(): Record<string, unknown> {
     return {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        name: "Shelf Asset Management",
+        "@id": ORGANIZATION_ID,
+        name: COMPANY_NAME,
+        alternateName: "Shelf Asset Management",
+        legalName: COMPANY_LEGAL_NAME,
+        description: SHELF_DEFINITION,
+        address: { "@type": "PostalAddress", ...COMPANY_ADDRESS },
+        founder: FOUNDERS.map(personJsonLd),
         url: BASE_URL,
         logo: { "@type": "ImageObject", url: `${BASE_URL}/logo.png` },
         sameAs: [
@@ -447,7 +465,7 @@ export function websiteJsonLd(): Record<string, unknown> {
         "@id": `${BASE_URL}/#website`,
         url: BASE_URL,
         name: "Shelf",
-        publisher: { "@id": `${BASE_URL}/#organization` },
+        publisher: { "@id": ORGANIZATION_ID },
     };
 }
 
@@ -455,24 +473,37 @@ export function websiteJsonLd(): Record<string, unknown> {
 /*  Pricing JSON-LD                                                    */
 /* ------------------------------------------------------------------ */
 
+const toAmount = (price: string) => parseInt(price.replace(/[^0-9]/g, ""), 10);
+
+/** A flat per-workspace rate for one billing period. */
+function workspaceRate(price: number, billingDuration: "P1M" | "P1Y") {
+    return {
+        "@type": "UnitPriceSpecification",
+        price: String(price),
+        priceCurrency: "USD",
+        unitText: "WORKSPACE",
+        billingDuration,
+        referenceQuantity: {
+            "@type": "QuantitativeValue",
+            value: 1,
+            unitCode: billingDuration === "P1M" ? "MON" : "ANN",
+        },
+    };
+}
+
 /**
- * Renders a SoftwareApplication JSON-LD object with an Offer per priced
- * plan, sourced from the canonical pricing data in src/data/pricing.ts.
+ * An Offer per priced plan and add-on, sourced from src/data/pricing.ts and
+ * pricing.addons.ts.
  *
- * Plans whose billing is "custom" (i.e. Enterprise) are omitted from the
- * offers array because they have no fixed price; they are described in
- * the page content and reachable via the demo CTA.
- *
- * Shares its @id with the homepage SoftwareApplication entity so the
- * AggregateRating emitted from the homepage applies to the same product.
+ * Plans whose billing is "custom" (i.e. Enterprise) are omitted because they
+ * have no fixed price; they are described in the page content and reachable via
+ * the demo CTA.
  */
-export function pricingSoftwareApplicationJsonLd(
-    plans: PricingPlan[]
-): Record<string, unknown> {
+function shelfOffers(plans: PricingPlan[]) {
     const offers = plans
         .filter((plan) => plan.billing !== "custom")
         .map((plan) => {
-            const monthly = parseInt(plan.priceMonthly.replace(/[^0-9]/g, ""), 10);
+            const monthly = toAmount(plan.priceMonthly);
             const url = plan.href.startsWith("http") ? plan.href : `${BASE_URL}${plan.href}`;
             return {
                 "@type": "Offer",
@@ -483,6 +514,12 @@ export function pricingSoftwareApplicationJsonLd(
                 url,
                 category: monthly === 0 ? "Free" : "Subscription",
                 availability: "https://schema.org/InStock",
+                ...(monthly > 0 && {
+                    priceSpecification: [
+                        workspaceRate(monthly, "P1M"),
+                        workspaceRate(toAmount(plan.priceYearly), "P1Y"),
+                    ],
+                }),
             };
         });
 
@@ -539,20 +576,14 @@ export function pricingSoftwareApplicationJsonLd(
         }];
     });
 
-    return {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "@id": `${BASE_URL}/#shelf-software-application`,
-        name: "Shelf",
-        description:
-            "Open source asset tracking and inventory management software for modern distributed teams.",
-        applicationCategory: "BusinessApplication",
-        applicationSubCategory: "Asset Tracking Software",
-        operatingSystem: "Web, iOS, Android",
-        url: BASE_URL,
-        downloadUrl: "https://app.shelf.nu",
-        offers: [...offers, ...addOnOffers],
-    };
+    return [...offers, ...addOnOffers];
+}
+
+/** The product entity as /pricing emits it. */
+export function pricingSoftwareApplicationJsonLd(
+    plans: PricingPlan[]
+): Record<string, unknown> {
+    return shelfProductEntity(plans);
 }
 
 /* ------------------------------------------------------------------ */

@@ -48,7 +48,6 @@ export default async function AlternativePage({ params }: PageProps) {
 
     const Layout = resolveLayout(frontmatter.layout);
 
-    const competitor = frontmatter.competitor || frontmatter.title;
     const faqs = extractFaqsFromMdx(content);
     const schemas: Record<string, unknown>[] = [
         breadcrumbJsonLd([
@@ -56,7 +55,7 @@ export default async function AlternativePage({ params }: PageProps) {
             { name: "Alternatives", href: "/alternatives" },
             { name: frontmatter.title, href: `/alternatives/${vendor}` },
         ]),
-        shelfSoftwareApplicationJsonLd(competitor),
+        shelfSoftwareApplicationJsonLd(),
     ];
     if (faqs.length > 0) {
         schemas.push(faqJsonLd(faqs));

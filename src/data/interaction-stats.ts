@@ -12,7 +12,7 @@
  * When you update these numbers, also bump `lastVerified` below.
  */
 
-export const lastVerified = "2026-04-15";
+export const lastVerified = "2026-12-28";
 
 export type InteractionStat = {
     /** schema.org interactionType URL */
@@ -24,17 +24,17 @@ export type InteractionStat = {
 export const interactionStats: readonly InteractionStat[] = [
     {
         interactionType: "https://schema.org/LikeAction",
-        userInteractionCount: 2562,
+        userInteractionCount: 3080,
         name: "GitHub stars",
     },
     {
         interactionType: "https://schema.org/FollowAction",
-        userInteractionCount: 286,
+        userInteractionCount: 400,
         name: "GitHub forks",
     },
     {
         interactionType: "https://schema.org/RegisterAction",
-        userInteractionCount: 15910,
+        userInteractionCount: 23800,
         name: "Registered users",
     },
 ];
