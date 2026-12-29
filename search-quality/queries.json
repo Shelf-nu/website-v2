@@ -19,6 +19,7 @@
     { "q": "asset label designer", "expect": "/tools/asset-label-designer" },
     { "q": "custom asset tags", "expect": "/tools/asset-label-designer" },
     { "q": "salvage value calculator", "expect": "/tools/salvage-value-calculator" },
+    { "q": "equipment loan agreement", "expect": "/tools/equipment-loan-agreement" },
     { "q": "macrs", "expect": "/tools/macrs-depreciation-calculator" },
 
     { "q": "audits", "expect": "/features/audits" },
