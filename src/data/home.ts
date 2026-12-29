@@ -143,7 +143,7 @@ export const ALSO_IN_SHELF: { label: string; href: string }[] = [
     { label: "Workspaces", href: "/features/workspaces" },
     { label: "Location tracking", href: "/features/location-tracking" },
     { label: "Reports", href: "/features/reports" },
-    { label: "Issues & out of service", href: "/features/issues-and-out-of-service" },
+    { label: "Broken equipment", href: "/features/broken-equipment" },
     { label: "Which tracking method fits? Take the quiz", href: "/knowledge-base/how-to-choose-a-tracking-method" },
 ];
 
@@ -190,8 +190,8 @@ export const HOME_QUESTIONS: { id: string; question: string; answer: string; hre
         id: "broken-gear",
         question: "What happens when something breaks?",
         answer: "Anyone on your team can report it from the item's page, on the web or in the app, and the people who run the workspace get an email. They can take the item out of service, so nobody books it or checks it out until it is fixed. Reporting an issue is part of the Team plan; taking an item out of service works on every plan.",
-        href: "/features/issues-and-out-of-service",
-        linkLabel: "Issues and out of service",
+        href: "/features/broken-equipment",
+        linkLabel: "How Shelf handles broken equipment",
     },
     {
         id: "import",

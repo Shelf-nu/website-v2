@@ -20,7 +20,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
             </p>
             {children}
             {n < 3 && (
-                <ArrowRight className="absolute -right-[1.35rem] top-1/2 hidden h-5 w-5 text-orange-600 lg:block" aria-hidden="true" />
+                <ArrowRight className="absolute -right-[1.35rem] top-1/2 hidden h-5 w-5 text-orange-600 xl:block" aria-hidden="true" />
             )}
         </li>
     );
@@ -42,8 +42,8 @@ function Item() {
 
 export function IssueFlow() {
     return (
-        <figure className="not-prose my-12 lg:-mx-32">
-            <ol className="grid gap-8 lg:grid-cols-3">
+        <figure className="not-prose my-12 xl:-mx-32">
+            <ol className="grid gap-8 xl:grid-cols-3">
                 <Step n={1} title="A student reports it">
                     <div className={panel}>
                         <Item />
@@ -65,7 +65,7 @@ export function IssueFlow() {
                         <p className="mt-4 text-xs text-muted-foreground">Reply, and Maya gets the answer.</p>
                     </div>
                 </Step>
-                <Step n={3} title="It stays put until it's fixed">
+                <Step n={3} title="You take it out of service">
                     <div className={panel}>
                         <div className="flex items-start justify-between gap-2">
                             <Item />

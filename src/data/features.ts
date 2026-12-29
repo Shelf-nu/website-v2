@@ -15,5 +15,5 @@ export const featureIcons: Record<string, LucideIcon> = {
     "audits": ClipboardCheck,
     "reports": BarChart3,
     "sso": KeyRound,
-    "issues-and-out-of-service": Wrench,
+    "broken-equipment": Wrench,
 };

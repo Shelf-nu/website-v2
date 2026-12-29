@@ -31,7 +31,6 @@ const LABEL_MAP: Record<string, string> = {
     "share-my-toolbox": "ShareMyToolbox",
     // Acronyms
     "sso": "SSO",
-    "issues-and-out-of-service": "Issues & Out of Service",
 };
 
 // Function to prettify slugs (e.g., "asset-tracking" -> "Asset Tracking")
