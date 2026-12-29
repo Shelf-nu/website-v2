@@ -34,14 +34,14 @@ export function ApprovalQueue() {
                 className="rounded-2xl border border-border bg-orange-50 p-4 dark:bg-orange-950/30 sm:p-6"
             >
                 <div aria-hidden="true">
-                    <div className="rounded-xl border border-border bg-card pb-16 shadow-sm sm:mr-10">
+                    <div className="rounded-xl border border-border bg-card pb-12 shadow-sm sm:mr-10">
                         <div className="flex items-center gap-2 border-b border-border px-4 py-3">
                             <CalendarDays className="h-4 w-4 text-muted-foreground" />
                             <span className="text-sm font-semibold text-foreground">Bookings</span>
                             <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-700 px-1.5 text-xs font-semibold text-white">2</span>
                         </div>
                         {bookings.map(({ name, who, dates, icon: Icon, pending }, i) => (
-                            <div key={name} className={cn("flex items-center gap-3 border-b border-border px-4 py-3", i === 0 && "bg-orange-50/70 dark:bg-orange-950/40")}>
+                            <div key={name} className={cn("flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0", i === 0 && "bg-orange-50/70 dark:bg-orange-950/40")}>
                                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground/70">
                                     <Icon className="h-4 w-4" />
                                 </span>
