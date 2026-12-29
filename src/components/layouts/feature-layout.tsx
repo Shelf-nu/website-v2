@@ -4,6 +4,9 @@ import { RelatedContent } from "./shared/related-content";
 
 import { Container } from "@/components/ui/container";
 import { CTA } from "@/components/sections/cta";
+import { ApprovalQueue } from "@/components/mdx/approval-queue";
+
+const heroScenes = { "approval-queue": <ApprovalQueue /> };
 
 interface LayoutProps {
     frontmatter: Frontmatter;
@@ -18,6 +21,7 @@ export function FeatureLayout({ frontmatter, children }: LayoutProps) {
                     title={frontmatter.title}
                     description={frontmatter.description}
                     tagline="Feature"
+                    visual={frontmatter.heroScene && heroScenes[frontmatter.heroScene]}
                 />
 
                 <main className="flex-1">

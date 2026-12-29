@@ -58,6 +58,8 @@ export interface Frontmatter {
     heroNote?: string;
     /** A real product screenshot shown under the hero buttons, above the logo strip. */
     heroImage?: { src: string; alt: string; width: number; height: number };
+    /** A drawn app moment beside the headline on feature pages (see feature-layout.tsx). */
+    heroScene?: "approval-queue";
     /** A small text link under heroImage, e.g. a free download. */
     heroImageLink?: { label: string; href: string };
     problemStatements?: string[];
