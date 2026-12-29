@@ -12,6 +12,7 @@ import { SummaryBox } from "@/components/mdx/summary-box";
 import { HeadingAnchor } from "@/components/mdx/heading-anchor";
 import { ComparisonTable } from "@/components/mdx/comparison-table";
 import { RolePicker } from "@/components/mdx/role-picker";
+import { IssueFlow } from "@/components/mdx/issue-flow";
 import { CodeBlock } from "@/components/mdx/code-block";
 import { TrackingMethodQuiz } from "@/components/mdx/tracking-method-quiz";
 import { TrackingDecisionChart } from "@/components/mdx/tracking-decision-chart";
@@ -164,6 +165,7 @@ const components = {
     SummaryBox,
     ComparisonTable,
     RolePicker,
+    IssueFlow,
     InlineVideo,
     TrackingMethodQuiz,
     TrackingDecisionChart,
