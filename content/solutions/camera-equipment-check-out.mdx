@@ -1,6 +1,6 @@
 ---
 title: "Camera Equipment Check-Out"
-description: "Track cameras, lenses, and accessories as complete kits — from the cage to the set and back. Shelf gives media teams QR check-out, conflict-free booking, and full custody tracking."
+description: "Students or crew book it, staff scan it, and you always know who has it. Cameras, lenses, audio, lighting and theatre gear, for one flat price."
 layout: "solution"
 intent: "commercial"
 cluster: "camera-checkout"
@@ -28,144 +28,167 @@ related:
   - "/features/bookings"
   - "/features/kits"
 image: "https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/solutions/main-camera-equipment-tracking.webp"
+heroTagline: "Equipment rooms, film programs, media teams"
+heroCtas:
+  primary:
+    label: "Book a demo"
+    href: "/demo?utm_source=shelf_website&utm_medium=cta&utm_content=camera_checkout_hero_demo"
+  secondary:
+    label: "See pricing"
+    href: "/pricing?utm_source=shelf_website&utm_medium=cta&utm_content=camera_checkout_hero_pricing"
+heroNote: "Unlimited users on the Team plan, so every student and crew member can have an account."
+heroImage:
+  src: "/images/home/bookings-view.webp"
+  alt: "Shelf availability view: cameras, lights and microphones listed against a week of bookings, with one booking open to show who reserved it"
+  width: 1280
+  height: 853
 ---
 
 # Camera Equipment Check-Out
 
-Camera equipment check-out software helps film programs and media teams manage the lending, tracking, and return of cameras, lenses, audio gear, lighting, and accessories.
+Camera equipment check-out software helps film programs, media departments and production teams lend out cameras, lenses, audio gear, lighting and accessories, and get them back complete.
 
-![Camera equipment tracking and check-out management](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/solutions/main-camera-equipment-tracking.webp)
+In Shelf, every item and every kit has a QR label. Borrowers reserve what they need for the dates they need it, the desk scans it out and back in, and the record of who has what keeps itself.
 
 ---
 
 ## What Is Camera Equipment Check-Out?
 
-Camera equipment check-out is the workflow of issuing production gear to students, staff, or crew members—and ensuring it comes back complete. This includes cameras, lenses, microphones, lighting kits, tripods, batteries, cables, and all the accessories that make a shoot possible.
+Camera equipment check-out is the workflow of issuing production gear to students, staff or crew members, and making sure it comes back complete. It covers cameras, lenses, microphones, lighting kits, tripods, batteries, cables and the other accessories that make a shoot possible.
 
-A modern check-out system replaces paper forms and spreadsheets with digital workflows: scanning, booking, custody assignment, and automatic return tracking. It keeps everyone accountable and ensures gear is ready when productions need it.
-
----
-
-## Why Teams Need Modern Check-Out Systems
-
-Film programs and media teams face persistent challenges with equipment management:
-
-- **Missing gear**: Cameras and accessories disappear without clear responsibility trails.
-- **Missing accessories**: Batteries, cables, and lens caps get separated from their kits.
-- **Scheduling conflicts**: Multiple productions book the same equipment for the same time slot.
-- **Manual forms**: Paper sign-out sheets get lost, damaged, or ignored.
-- **Spreadsheets breaking**: Manual tracking drifts out of sync and fails under production pressure.
-
-Modern check-out systems solve these problems with real-time visibility, automatic conflict prevention, and kit-aware tracking.
+Teams usually move to a check-out system when paper sign-out sheets and spreadsheets stop working: gear goes missing with nobody's name on it, accessories get separated from their kits, and two productions book the same camera equipment for the same day.
 
 ---
 
-## How Shelf Supports Camera Check-Out
+## How Camera Equipment Check-Out Works in Shelf
 
-![Asset index view with camera equipment details](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/solutions/asset-index.webp)
+### 1. Students book it
 
-### Bookings for Shoots
+A student signs in on a laptop or phone, picks the gear and the dates, and clicks **Request reservation**. The items are held for those dates. An individually tracked camera that is already booked can't be booked again for the same time, so two classes can't be promised the same one. See [Bookings](/features/bookings).
 
-Reserve cameras and gear for upcoming productions. Shelf's booking system shows real-time availability, prevents double-bookings, and lets users plan ahead with confidence.
+<div className="md:flex md:items-start md:gap-10">
 
-A camera that comes back with a fault can be [taken out of service](/knowledge-base/take-an-asset-out-of-service) by an owner, administrator or manager, with a reason and an optional expected-back date. Until it is put back, nobody can book it or check it out, including on a reserved booking that already holds it. A booking that already has it out finishes as usual: the camera can still be checked in.
+<div>
 
-See: [Bookings](/features/bookings)
+### 2. Staff scan it
 
----
+At pickup, someone at the desk opens the booking and scans the labels, with a phone or on the web. At return they scan again. With the **Base** role, students can request gear but can't check it out themselves, so nothing leaves without a member of staff. Borrowers you trust to serve themselves can have the **Self-service** role instead.
 
-### QR Check-In/Out
+Student workers can run the desk too. The **Manager** role handles everyone's bookings, check-outs and returns, and doesn't change your inventory unless you allow it. See [user roles](/knowledge-base/user-roles-and-their-permissions).
 
-Users scan a QR code to check equipment in or out. It takes seconds, works on any phone, and requires no training. Fast adoption means immediate accountability.
+### 3. You always know who has it
 
----
+Open any item to see who has it now and every booking it has been part of. When a lens comes back scratched, you can see who had it last. Shelf calls this [custody](/features/custody), and the record builds itself from every check-out and return.
 
-### Custody Chain
+</div>
 
-Shelf logs who has each piece of equipment and when it changed hands. When gear transfers between crew members or returns to the cage, the system updates instantly—providing a complete responsibility trail.
+<div className="not-prose mx-auto mt-8 w-56 shrink-0 md:mt-2 md:w-64">
+  <img src="/images/home/companion-booking.webp" alt="The Shelf Companion phone app showing a student booking: 14 items, 12 checked out, with buttons to scan or select items to check in" width="280" height="588" loading="lazy" className="h-auto w-full rounded-3xl border border-border shadow-lg" />
+</div>
 
-When a lens or a body comes back with a fault, the crew member who had it can [report an issue](/knowledge-base/report-an-issue-with-an-asset) from the item's page, in the browser or in the Shelf Companion app. In a Team workspace the issue is saved in the asset's history and emailed to the owners, administrators and managers.
-
-See: [Custody](/features/custody)
-
----
-
-### Kits for Accessories
-
-Bundle cameras with their lenses, batteries, chargers, and cables. When a kit is checked out, everything goes together. On return, scan the items one by one and anything not scanned stays on the booking as still out.
-
-See: [Kits](/features/kits)
-
-![Professional video camera tracked in Shelf](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/solutions/video-camera.webp)
+</div>
 
 ---
 
-### Locations for Studios
+## Schools That Run on Shelf
 
-Track equipment across studios, storage rooms, production offices, and field locations. When gear moves, update the location with a quick scan.
+<PullQuote attribution="Dustin D. Miller" role="Technical Director and Production Manager, Eastern Michigan University">
+Shelf's platform checked all the boxes when it came to our needs.
+</PullQuote>
 
-See: [Location Tracking](/features/location-tracking)
-
-![Mobile QR scanning for camera equipment check-out](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/solutions/phone-qr-alt-2.png)
-
----
-
-## Key Benefits
-
-- **Complete accountability** with automatic custody logging
-- **Zero double-bookings** through conflict-free scheduling
-- **Faster check-in/check-out** via QR scanning
-- **No missing accessories** with kit-aware tracking
-- **Real-time visibility** into what's available and what's out
-- **Reduced admin overhead** for equipment managers
-- **Usage and idle reports** — Top Booked Assets, Asset Utilization, and Idle Assets as built-in [reports](/features/reports) help replace what is overused and retire what no one is booking
+- **Eastern Michigan University** catalogued its theatre props and scenery, so students can search and book them before they arrive on campus. [Read the story](/case-studies/eastern-michigan-university).
+- **Kansas City Art Institute** lends equipment to students from its Media Center. It moved from Cheqroom and kept its label printer and its way of working. [Read the story](/case-studies/kcai).
+- **Mountview**, a performing arts university in London, books pianos, drum kits and amplifiers at the start of each term and spots clashes with classes and rehearsals early. [Read the story](/case-studies/mountview).
 
 ---
 
-## Common Use Cases
+## Run the Room by Your Rules
 
-- **Film schools and media programs**: Manage camera cages, audio equipment, and lighting for student productions.
-- **Production companies**: Track gear across shoots, crews, and locations.
-- **Photography labs**: Handle check-out for cameras, lenses, and studio equipment.
-- **Corporate video teams**: Manage shared production gear for internal content creation.
+- **Approve requests first.** Switch on [booking approval](/knowledge-base/booking-approval) and a student's reservation shows **Pending approval** until an Owner, Administrator or Manager says yes, on the web or on the phone. The gear is held while they wait.
+- **Let Shelf chase late returns.** The borrower gets an email an hour before the gear is due, another when it is overdue, and one every day after that until it is returned or the booking is extended.
+- **Book and check out from a phone.** The free [Shelf Companion app](/mobile-app) for iPhone and Android handles requests, approvals, scanning, check-outs and returns.
+- **Keep to desk hours.** Set your [working hours](/knowledge-base/working-hours-set-operating-schedules-for-your-workspace) and holidays, and students can't plan a pickup or return while you're closed. You can also set a longest loan for student bookings.
+- **Take broken gear off the shelf.** Mark a camera [out of service](/knowledge-base/take-an-asset-out-of-service) with a reason, and nobody can book it or check it out until you put it back. Students can [report an issue](/knowledge-base/report-an-issue-with-an-asset) from the item's own page.
 
 ---
 
-## Case Studies
+## Kits: The Camera and Everything That Goes With It
 
-See how other teams use Shelf for camera equipment check-out:
+Group a camera body with its lenses, batteries, charger and cables as a [kit](/features/kits). It is booked as one, goes out as one, and can only be on one booking at a time.
 
-- [Fabel Film — Eliminating Double Bookings](/case-studies/fabel-film-double-bookings) — A production company that stopped scheduling conflicts and streamlined their equipment workflows.
+<div className="not-prose my-8 overflow-hidden rounded-xl border border-border shadow-lg">
+  <img src="/images/home/kits-2x.webp" alt="Kits in Shelf: a drone kit, an interview kit and a broadcast kit, each with its availability, QR code and location" width="680" height="425" loading="lazy" className="h-auto w-full" />
+</div>
+
+At return, staff can scan the items one by one instead of the whole case. Anything not scanned stays on the booking as still out, so a missing battery is noticed at the desk and not on the next shoot.
+
+Not sure how to split your gear? Start with these three and adjust them to your room:
+
+| Kit | Goes in the case | Check first at return |
+|---|---|---|
+| Interview camera | Camera body, zoom lens with caps, two batteries, charger, memory card, tripod and plate | Second battery, lens caps, tripod plate |
+| Location sound | Recorder, shotgun microphone, windscreen, boom pole, XLR cable, headphones | Windscreen, XLR cable |
+| Three-light set | Three lights, three stands, power cables, diffusion | Power cables, diffusion |
+
+Still on paper? The free [equipment sign-out sheet](/blog/equipment-sign-out-sheet) is a good place to start.
+
+---
+
+## Price and Paperwork
+
+Bookings are part of the Team plan: one flat price per workspace with unlimited users. Registered non-profit schools get 10% off when billed annually, and you can pay an annual plan by invoice with a purchase order. See [pricing](/pricing).
+
+Two things cost extra. Signing in with your school's own accounts (SSO) is a paid add-on, priced by the number of people who use it. So is keeping barcodes from another system on your gear.
+
+For IT and purchasing at US colleges, a HECVAT and a VPAT are available on request. The [education page](/industries/education) covers security, SSO and accessibility.
+
+---
+
+## For Production Companies, Photography Labs and Corporate Video Teams
+
+Film and camera equipment management outside a school works the same way. Crews reserve cameras and lighting for a shoot, kits stay together from the cage to the set and back, and [locations](/features/location-tracking) show which studio or storage room an item belongs in. Fabel Film, a production company in the Netherlands, uses bookings with kits to [stop double bookings](/case-studies/fabel-film-double-bookings).
+
+[Reports](/features/reports) such as Top Booked Assets, Asset Utilization and Idle Assets show what to buy more of and what nobody borrows.
 
 ---
 
 ## Getting Started
 
-1. **Add your equipment**: Import cameras, lenses, audio gear, and accessories.
-2. **Create kits**: Bundle related items together for complete handoffs.
-3. **Label with QR codes**: Print and attach codes for fast scanning.
-4. **Set up locations**: Define studios, storage, and production areas.
-5. **Start check-outs**: Users begin booking and checking out gear immediately.
+1. **Bring your list.** Import your cameras, lenses, audio gear and accessories from a [spreadsheet](/knowledge-base/importing-assets-to-shelf-csv-guide).
+2. **Build your kits.** Group the things that always travel together.
+3. **Label everything.** Print the QR codes and stick them on.
+4. **Set the rules.** Choose who can book, whether you approve first, and when the desk is open.
+5. **Invite your borrowers.** Students book from their own accounts.
+
+Want to see it with a room like yours? [Book a demo](/demo?utm_source=shelf_website&utm_medium=cta&utm_content=camera_checkout_body_demo).
 
 ---
 
 ## FAQs
 
 **How do students check out equipment?**  
-Students request the gear online for the dates they need, and staff scan it out and back in at the desk. Students with the Self-service role can check their own bookings out and back in.
-
-**Can I track missing accessories?**  
-Yes. Kits bundle accessories with their parent items. Scan the items one by one on return, and anything you don't scan stays listed as still out.
-
-**How do I prevent double-bookings?**  
-Shelf's booking system shows real-time availability. Users only see open time slots—conflicts are prevented automatically.
-
-**Does Shelf work for multiple studios or locations?**  
-Yes. Use locations to track equipment across studios, storage rooms, and production sites. Use workspaces to separate inventories by program or department.
-
-**Can staff override student bookings?**  
-Administrators and Managers can manage, modify, or cancel any booking as needed, except a draft someone else is still preparing: a draft is visible only to the person who created it until it is reserved. Permissions control who can book and who can override.
+They request it online for the dates they need, and staff scan it out at the desk. Students with the Self-service role can check their own bookings out and back in.
 
 **Can student bookings require approval?**  
-Yes. Switch on [booking approval](/knowledge-base/booking-approval) for Base users, Self-service users or both, and their reservation becomes a request: the gear is held, the booking shows **Pending approval**, and it can be checked out only after an Owner, Administrator or Manager approves it.
+Yes. Switch on [booking approval](/knowledge-base/booking-approval) for Base users, Self-service users or both. The gear is held, the booking shows **Pending approval**, and it can be checked out only after an Owner, Administrator or Manager approves it.
 
+**What happens when someone returns gear late?**  
+Shelf marks the booking overdue and emails the borrower, then sends a reminder every day until the gear is checked in or the booking is extended. Shelf does not charge late fees.
+
+**How do I prevent double-bookings?**  
+Put the equipment on bookings. An individually tracked item or kit that is already reserved can't be booked again for overlapping dates.
+
+**Can I track missing accessories?**  
+Yes. Put the accessories in a kit with the camera and scan the items one by one at return. Anything you don't scan stays listed as still out.
+
+**Can we keep the barcodes already on our gear?**  
+Yes, with the [Alternative Barcodes](/knowledge-base/alternative-barcodes) add-on. It reads Code 128, Code 39, EAN-13, Data Matrix and QR codes from other systems.
+
+**Can staff change or cancel a student's booking?**  
+Yes. Administrators and Managers can change or cancel any booking, except a draft someone else is still preparing.
+
+**Does Shelf work for several rooms or departments?**  
+Yes. Use locations for the rooms and shelves within one department. Departments that want separate inventories and people can each have their own workspace, and each Team workspace has its own subscription.
+
+**What doesn't Shelf do?**  
+Shelf shows who is late but doesn't charge late fees. Booking rights are set by role, not by course enrolment. Bookings don't repeat on a schedule, but you can duplicate one and change the dates. There are no electronic signatures: you can print a check-out receipt with lines to sign.
