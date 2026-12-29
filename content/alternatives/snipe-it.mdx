@@ -38,7 +38,7 @@ Snipe-IT is one of the most widely deployed open-source asset management platfor
 
 ## Overview: Snipe-IT vs Shelf
 
-Snipe-IT approaches asset management as an IT inventory registry. It provides granular data fields, detailed audit logs, software license management, and enterprise authentication integrations. Self-hosting is free, and cloud-hosted plans start at $39.99/month (Basic) up to $249.99/month (Dedicated), with enterprise options reaching $7,500/year. The trade-off is complexity: self-hosted deployments require PHP/MySQL server administration, the interface shows its age compared to modern SaaS tools, and workflows like equipment check-out require administrator-level familiarity.
+Snipe-IT approaches asset management as an IT inventory registry. It provides granular data fields, detailed audit logs, software license management, and enterprise authentication integrations. Self-hosting is free, and cloud-hosted plans start at $39.99/month (Basic) up to $249.99/month (Dedicated), with enterprise options reaching $7,500/year. The trade-off is complexity: self-hosted deployments require PHP/MySQL server administration, the interface shows its age compared to modern SaaS tools, and check-outs run through someone with checkout permission.
 
 Shelf approaches asset management as an operational workflow system. Instead of optimizing for the completeness of each asset record, Shelf optimizes for what happens when people interact with equipment: checking it out, booking it, transferring custody, and returning it. Shelf is also open source, so teams get the same self-hosting freedom with a modern, mobile-first interface that non-technical users can adopt without training.
 
@@ -53,9 +53,9 @@ Shelf approaches asset management as an operational workflow system. Instead of 
 | **Self-hosted pricing** | Free | Free |
 | **Cloud pricing** | From $39.99/month | Managed cloud available |
 | **Software license tracking** | Yes — seats, expiration, keys | No |
-| **Equipment booking** | No native booking system | Built-in with conflict prevention |
-| **Consumables / quantity tracking** | Separate Consumables/Accessories types, one-way only, passive min-amount flag | [Per-asset quantity tracking](/features/consumables-tracking): Used-up or Returnable, units of measure, active min-quantity email + in-app alerts |
-| **Kit management** | Individual asset tracking only | Book, check out and return a whole kit as one; scan items back in to see exactly what is still out |
+| **Equipment booking** | Dated requests that staff fulfil with a check-out; its documentation describes no double-booking check | Built-in: an item that is already booked can't be reserved for the same time |
+| **Consumables / quantity tracking** | Separate Consumables, Accessories and Components types; consumables are one-way; low-stock emails | [Per-asset quantity tracking](/features/consumables-tracking): Used-up or Returnable, units of measure, low-stock email + in-app alerts |
+| **Kit management** | Predefined kits: a template of models, licenses, accessories and consumables to check out together | A kit is the actual set of gear, with its own label. Book, check out and return a whole kit as one; scan items back in to see exactly what is still out |
 | **LDAP/SAML/SSO** | Yes — Active Directory, SAML 2.0 | SSO available |
 | **Mobile experience** | Responsive web UI, no native app | Native iOS & Android app (Shelf Companion) + mobile web |
 | **Audit trail** | Comprehensive activity logging | Full custody chain + activity log |
@@ -93,9 +93,9 @@ See: [QR Asset Labels](/features/asset-pages)
 
 ### 3. Purpose-Built Booking and Reservations
 
-Snipe-IT handles asset assignment: an administrator checks out a device to a user, and checks it back in when returned. There is no native booking or reservation system for scheduling shared equipment in advance.
+Snipe-IT handles asset assignment: someone with checkout permission hands a device to a user, and checks it back in when returned. Users can request items for specific dates, and dated requests show on its calendar until staff fulfil them with a check-out. Its documentation describes no check that stops two people asking for the same item on the same days.
 
-Shelf includes a full booking system with real-time availability calendars, automatic double-booking prevention, and multi-day reservation support. Users can self-serve their own reservations without needing administrator intervention. This matters for environments where dozens of people share the same equipment pool and need to plan ahead.
+With Shelf, a reservation is a promise you can keep. Once a camera is booked for Monday, nobody else can reserve it for Monday: Shelf refuses the clash and names the item. You also get availability calendars and multi-day reservations. Users can self-serve their own reservations without needing administrator intervention. This matters for environments where dozens of people share the same equipment pool and need to plan ahead.
 
 Fleets of identical gear can also be reserved by model on the Team plan: book four HDMI cables or six camera bodies as a count and hand out whichever units are on the shelf at pickup, while each unit keeps its own QR label and history. See [Book by Model](/features/bookings#book-by-model).
 
@@ -107,9 +107,9 @@ See: [Bookings](/features/bookings)
 
 ### 4. Kit Tracking and Component Verification
 
-Snipe-IT tracks every asset as an individual record. A camera body, three lenses, a battery grip, and a tripod are five separate line items with no inherent relationship. When someone checks out a kit, the administrator must manually process each component.
+Snipe-IT has predefined kits: a template that lists asset models, licenses, accessories, and consumables, so staff can hand out a standard set in one check-out. That suits a new starter who needs a laptop, a headset, and a license.
 
-Shelf groups related equipment into kits that are booked, checked out, and returned as a single unit. Find the missing piece at the counter, not on the next job: scan each item back in, and Shelf shows exactly what is still out and who has it. This prevents the slow bleed of accessories that plagues every shared equipment operation, from film schools to field service teams.
+Shelf kits are built for gear that goes out and has to come back. A kit is the actual set, this camera body with these three lenses and this tripod, with its own label, and it is booked, checked out, and returned as a single unit. Find the missing piece at the counter, not on the next job: scan each item back in, and Shelf shows exactly what is still out and who has it. This prevents the slow bleed of accessories that plagues every shared equipment operation, from film schools to field service teams.
 
 See: [Kits](/features/kits)
 
@@ -119,9 +119,9 @@ See: [Kits](/features/kits)
 
 ### 5. Unified Consumables Model vs Separate Entity Types
 
-Snipe-IT models consumables as their own thing. Consumables, Accessories, and Components are distinct entity types you pick up front, each with a minimum-amount field that surfaces as a passive low-stock flag in the interface, and consumables are strictly one-way — once issued, they cannot be checked back in.
+Snipe-IT models consumables as their own thing. Consumables, Accessories, and Components are distinct entity types you pick up front, and consumables are strictly one-way: once issued, they cannot be checked back in. It can email low-inventory alerts for all three.
 
-Shelf keeps everything in one unified asset record. When you create an asset you choose its tracking method — individually tracked, or [tracked by quantity](/features/consumables-tracking) for a pool of identical units. Quantity-tracked items get a unit of measure, a min-quantity threshold, and a per-item consumption type: "Used up" for items that are consumed, or "Returnable" for items returned with a consumption report at check-in. You decide that choice per item rather than committing the whole record to a one-way entity type. And the low-stock signal is active, not just visual: when available reaches or falls below the threshold, Shelf emails the workspace owner and every admin, and posts an in-app notification to whoever made the change. Quantity-tracked stock can also be reserved in bookings and included in kits — capabilities Snipe-IT's registry model does not offer.
+Shelf keeps everything in one unified asset record. When you create an asset you choose its tracking method — individually tracked, or [tracked by quantity](/features/consumables-tracking) for a pool of identical units. Quantity-tracked items get a unit of measure, a min-quantity threshold, and a per-item consumption type: "Used up" for items that are consumed, or "Returnable" for items returned with a consumption report at check-in. You decide that choice per item rather than committing the whole record to a one-way entity type. Low stock reaches the people who can act on it: when available reaches or falls below the threshold, Shelf emails the workspace owner and every admin, and posts an in-app notification to whoever made the change. Quantity-tracked stock can also be reserved in bookings and included in kits, so the batteries are planned along with the camera.
 
 See: [Consumables Tracking](/features/consumables-tracking)
 
@@ -165,7 +165,7 @@ Teams often choose Shelf over Snipe-IT when their daily operations center on equ
 
 - **Equipment is shared frequently**: Daily check-outs, returns, and reservations need a booking-first platform, not a registry-first one
 - **Non-technical users need to participate**: Students, freelancers, and field staff can scan a QR code without training; Snipe-IT's admin-oriented interface requires more onboarding
-- **Kits need to stay complete**: Production, education, and field teams managing grouped equipment need kit-level workflows that track components together
+- **Kits need to stay complete**: Production, education, and field teams managing grouped equipment need to book the exact set, send it out as one, and see what is still out when it comes back
 - **Multiple departments share one platform**: Workspaces let IT, facilities, and media teams operate independently without stepping on each other
 - **Setup speed matters**: Teams that need to be operational in hours rather than days of server configuration
 - **Modern UX is a requirement**: Staff adoption depends on an interface that feels intuitive on mobile devices, not just functional on desktop browsers

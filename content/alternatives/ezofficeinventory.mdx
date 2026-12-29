@@ -26,7 +26,7 @@ EZOfficeInventory (now rebranded as EZO) is an asset tracking and IT service man
 
 ## Overview: EZOfficeInventory vs Shelf
 
-EZOfficeInventory positions itself at the intersection of asset tracking and IT service management. Its Zendesk and Jira integrations let support agents see which assets are assigned to a user when resolving tickets, and its CMMS features help IT teams schedule preventive maintenance and track device lifecycles. Plans start at $35/month for 250 items, scaling by $15/month for each additional 250 items, with advanced features like service desk integrations and SSO locked to the Premium tier at $55/month.
+EZOfficeInventory positions itself at the intersection of asset tracking and IT service management. Its Zendesk and Jira integrations let support agents see which assets are assigned to a user when resolving tickets, and its CMMS features help IT teams schedule preventive maintenance and track device lifecycles. For 500 items, its published prices start at $81.41/month billed yearly (Essential), with service desk integrations and SAML single sign-on from the Premium plan at $142.10/month.
 
 Shelf focuses on the operational side of equipment management. Rather than building around ticketing systems, Shelf optimizes the physical workflows—scanning, checking out, booking, returning, and transferring custody. Shelf’s Team plan starts at $67/month with unlimited items and users included, so teams can grow without hitting item caps or calculating per-tier add-ons.
 
@@ -46,7 +46,7 @@ See: [Custody](/features/custody)
 
 ### 2. Booking System Built for Shared Equipment
 
-EZOfficeInventory includes reservations, but its primary model is assignment—one laptop assigned to one employee. Its reservation system is built around that paradigm. Shelf’s booking system is designed from the ground up for shared pools: multiple users reserving the same projector, camera, or test instrument across different days and shifts, with conflict-free scheduling that prevents double bookings automatically.
+EZOfficeInventory includes reservations and an availability calendar on every plan. Blocking clashes is a setting an administrator turns on, and administrators can choose to ignore a conflict at check-out. In Shelf there is nothing to switch on: once a projector, camera, or test instrument is booked, nobody can reserve it for the same time, administrators included. Shared gear is there when the next person comes to collect it.
 
 Fleets of identical gear can also be reserved by model on the Team plan: book four HDMI cables or six camera bodies as a count and hand out whichever units are on the shelf at pickup, while each unit keeps its own QR label and history. See [Book by Model](/features/bookings#book-by-model).
 
@@ -60,9 +60,9 @@ See: [Bookings](/features/bookings)
 
 ### 3. Simpler, More Predictable Pricing
 
-EZOfficeInventory’s pricing scales based on item count—250 items at $35/month, 500 items at $50/month, and so on. Features like help desk integrations, SSO, and custom roles are locked behind higher tiers (Premium at $55/month or Enterprise with custom pricing). This means costs can escalate quickly as your inventory grows and your needs mature.
+EZOfficeInventory’s pricing scales with item count. For 500 items, its published prices are $81.41/month for Essential, $117.11/month for Advanced, and $142.10/month for Premium, billed yearly. Bundles and packages start on Advanced; help desk integrations and SAML single sign-on start on Premium. This means costs can escalate quickly as your inventory grows and your needs mature.
 
-Shelf’s Team plan is $67/month with unlimited items, unlimited users, and the full feature set—custody, bookings, kits, workspaces, and QR operations. No item caps, no per-user fees, no feature gating between tiers for core operational workflows.
+Shelf’s Team plan is $370 a year, or $67 month to month, with unlimited items, unlimited users, and custody, bookings, kits, workspaces, and QR operations included. That is less than half of EZOfficeInventory’s Essential price for 500 items, $976.92 a year, and it stays the same when you reach 5,000.
 
 See: [Pricing](/pricing)
 
@@ -82,7 +82,9 @@ See: [Workspaces](/features/workspaces)
 
 ### 5. Kit Management for Multi-Part Equipment
 
-EZOfficeInventory tracks individual assets well—laptops, monitors, keyboards. But production teams, labs, and field operations work with kits: a camera body, three lenses, two batteries, a tripod, and a carrying case that all need to move together. Shelf groups related items into a single bookable unit, tracking every component through the full custody cycle. Scan each item back in, and Shelf shows exactly what is still out and who has it, before the next crew takes the kit.
+EZOfficeInventory groups items from its Advanced plan up: bundles are flexible lists you fill at check-out, and packages are fixed sets. The items in a package can’t be checked in individually, so the whole package comes back at once, even if a lens didn’t.
+
+Production teams, labs, and field operations need to know about that lens. Shelf books and checks out the camera body, three lenses, two batteries, and tripod as one kit, and still lets you check them in one by one. Scan each item back in, and Shelf shows exactly what is still out and who has it, before the next crew takes the kit. Kits are on every Shelf plan, including free; booking them is on Team.
 
 See: [Kits](/features/kits)
 
@@ -125,10 +127,10 @@ EZOfficeInventory provides a wide library of asset and asset-tracking reports; c
 Teams often switch to Shelf when EZOfficeInventory’s IT-centric model creates friction outside the help desk:
 
 - **Multi-department organizations**: IT, media, facilities, and operations all need equipment tracking—not just the help desk team. Shelf’s workspaces keep each department independent under one account.
-- **Teams with shared equipment pools**: Projectors, cameras, test instruments, and AV gear need booking workflows with conflict prevention, not just assignment records.
+- **Teams with shared equipment pools**: Projectors, cameras, test instruments, and AV gear need bookings that can’t clash, with no setting to remember and no override at the counter.
 - **Growing inventories hitting item caps**: EZOfficeInventory charges more as item counts increase. Shelf’s flat pricing with unlimited items means no cost surprises as the inventory scales.
-- **Operations managing kits**: Multi-part equipment sets need to be tracked as units through check-out and return, not as individual line items scattered across a registry.
-- **Field teams needing QR-based workflows**: Staff on job sites, warehouse floors, or production sets need to scan and act without logging into a web dashboard.
+- **Operations managing kits**: Multi-part sets go out as one and come back item by item, so a missing lens is spotted at the counter instead of on the next job.
+- **Field teams needing QR-based workflows**: Staff on job sites, warehouse floors, or production sets can scan the label on the gear and check it out or return it on the spot.
 - **Organizations valuing open-source transparency**: Code visibility, community-driven development, and data auditability matter for compliance and trust.
 
 ---
