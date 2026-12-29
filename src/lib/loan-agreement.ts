@@ -111,7 +111,7 @@ export function buildAgreement(a: Answers): Block[] {
 
     const damage = {
         case: `${cap(room)} decides case by case whether I pay for the repair or replacement, and explains why.`,
-        careless: `If it happened because I was careless or broke these rules, ${payer} will pay for the repair or replacement. Normal wear, and accidents I could not have prevented, are not charged. If I don't bring it back, ${payer} will pay for the replacement.`,
+        careless: `If it happened because I was careless or broke these rules, ${payer} will pay for the repair or replacement. Normal wear, and accidents I could not have prevented, are not charged. If I keep it and don't return it, ${payer} will pay for the replacement.`,
         all: `Whatever the cause, ${payer} will pay for the repair, or for the replacement if it is lost or can't be repaired. Normal wear is not charged.`,
     }[a.damage];
 
