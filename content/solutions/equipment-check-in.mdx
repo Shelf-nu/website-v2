@@ -11,7 +11,7 @@ personas:
   - "it"
 canonicalUrl: "/solutions/equipment-check-in"
 date: "2025-01-01"
-updated: "2026-12-23"
+updated: "2026-12-29"
 seo:
   title: "Free Equipment Check-In and Check-Out Software — Scan, Return"
   description: "Scan a QR code to check gear out and back in. See who has what and where it is — free for individuals, no credit card. Used by 3,000+ teams."
@@ -30,6 +30,13 @@ related:
   - "/solutions/camera-equipment-check-out"
   - "/solutions/asset-tracking"
   - "/solutions/equipment-reservations"
+heroTagline: "Check out, check in"
+heroNote: "Free for one person. The Team plan adds bookings and unlimited users."
+heroImage:
+  src: "/images/solutions/equipment-list.webp"
+  alt: "An equipment list in Shelf: laptops, a camera, batteries and audio gear, each marked Available or In custody, with its location"
+  width: 1261
+  height: 793
 ---
 
 # Equipment Checkout Software
@@ -44,11 +51,35 @@ Shelf is a free, [open-source](/solutions/open-source-asset-management) equipmen
 
 ## How It Works — 3 Steps
 
+<StepRow>
+
+<Step>
+
+<LabelScene src="/images/solutions/qr-label-step.webp" alt="A Shelf QR label with a company logo and the name of the laptop it belongs to" />
+
 **1. Label your equipment.** Print QR code labels and attach them to every item you want to track. Labels are [customizable with your logo](/knowledge-base/how-to-print-custom-branded-qr-code-labels-with-shelf) and print on DYMO, Brother, and Zebra printers.
+
+</Step>
+
+<Step>
+
+<ScanScene item="Macbook Pro 14" detail="Maya Chen, due 12 March" />
 
 **2. Scan to check out.** When someone needs equipment, they scan the QR code — either in their phone browser or via the free [Shelf Companion app](/mobile-app) on iPhone, iPad and Android. Shelf records who took it, when, and when it is due back. The process takes seconds.
 
-**3. Scan to return.** A second scan completes the cycle. Shelf updates custody, verifies kit completeness, and makes the item available for the next user.
+</Step>
+
+<Step>
+
+<ReturnScene item="Macbook Pro 14" detail="Loan laptop, with charger" when="12 March, 16:40" />
+
+**3. Scan to return.** A second scan completes the cycle. Shelf updates custody and makes the item available for the next user.
+
+</Step>
+
+</StepRow>
+
+<SceneNote />
 
 ---
 
@@ -110,7 +141,7 @@ See: [Bookings](/features/bookings)
 
 ### Kit-Aware Check-Out
 
-Bundle a camera with its lenses, batteries, memory cards, and charger into a single kit. When the kit is checked out, all components move together. When it comes back, Shelf flags any missing items during check-in.
+Bundle a camera with its lenses, batteries, memory cards, and charger into a single kit. When the kit is checked out, all components move together. When it comes back, scan the items one by one, and anything you don't scan stays on the booking as still out.
 
 No more hunting for the charger that someone left in a different bag.
 
@@ -149,12 +180,57 @@ See: [Location Tracking](/features/location-tracking)
 
 ## Common Use Cases
 
-- **AV and media equipment**: Production teams and education programs check out cameras, microphones, lighting, and audio gear for shoots and classes. [Fabel Film](/case-studies/fabel-film-double-bookings) eliminated gear chaos by replacing memory-based coordination with Shelf.
-- **IT device lending**: Helpdesks manage loaner laptops, monitors, chargers, and peripherals with custody trails. [ResQ](/case-studies/resq-contact-center) tracks 4,000+ contact center devices across multiple sites using Shelf.
-- **Construction and field tools**: Site managers issue power tools, safety equipment, and [testing instruments](/solutions/tool-tracking) to crews at the start of each shift, with QR scans documenting every handoff.
-- **Lab and research equipment**: Researchers check out instruments and testing equipment with documented custody chains. [HAARP](/case-studies/haarp) manages research assets across seven universities using Shelf.
-- **University and school equipment rooms**: Students check out cameras, tablets, and maker space tools through self-service workflows. [Eastern Michigan University](/case-studies/eastern-michigan-university) streamlined their theatre equipment checkout process with Shelf.
-- **Event and conference equipment**: [Arellano Associates](/case-studies/arellano-associates) manages high-demand event equipment across simultaneous community events — replacing Outlook-based coordination with real-time availability.
+<CardGrid>
+
+<StoryCard logo="fabel-film" name="Fabel Film">
+
+**AV and media equipment**
+
+Production teams and education programs check out cameras, microphones, lighting, and audio gear for shoots and classes. [Fabel Film](/case-studies/fabel-film-double-bookings) eliminated gear chaos by replacing memory-based coordination with Shelf.
+
+</StoryCard>
+
+<StoryCard logo="resq" name="ResQ">
+
+**IT device lending**
+
+Helpdesks manage loaner laptops, monitors, chargers, and peripherals with custody trails. [ResQ](/case-studies/resq-contact-center) tracks 4,000+ contact center devices across multiple sites using Shelf.
+
+</StoryCard>
+
+<StoryCard>
+
+**Construction and field tools**
+
+Site managers issue power tools, safety equipment, and [testing instruments](/solutions/tool-tracking) to crews at the start of each shift, with QR scans documenting every handoff.
+
+</StoryCard>
+
+<StoryCard logo="haarp" name="HAARP">
+
+**Lab and research equipment**
+
+Researchers check out instruments and testing equipment with documented custody chains. [HAARP](/case-studies/haarp), run by the University of Alaska Fairbanks, manages research assets across seven universities using Shelf.
+
+</StoryCard>
+
+<StoryCard logo="eastern-michigan-university" name="Eastern Michigan University">
+
+**University and school equipment rooms**
+
+Students check out cameras, tablets, and maker space tools through self-service workflows. [Eastern Michigan University](/case-studies/eastern-michigan-university) streamlined their theatre equipment checkout process with Shelf.
+
+</StoryCard>
+
+<StoryCard logo="arrelano-associates" name="Arellano Associates">
+
+**Event and conference equipment**
+
+[Arellano Associates](/case-studies/arellano-associates) manages high-demand event equipment across simultaneous community events — replacing Outlook-based coordination with real-time availability.
+
+</StoryCard>
+
+</CardGrid>
 
 ---
 
