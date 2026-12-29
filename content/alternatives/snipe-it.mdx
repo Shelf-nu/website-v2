@@ -40,7 +40,7 @@ Snipe-IT is one of the most widely deployed open-source asset management platfor
 
 Snipe-IT approaches asset management as an IT inventory registry. It provides granular data fields, detailed audit logs, software license management, and enterprise authentication integrations. Self-hosting is free, and cloud-hosted plans start at $39.99/month (Basic) up to $249.99/month (Dedicated), with enterprise options reaching $7,500/year. The trade-off is complexity: self-hosted deployments require PHP/MySQL server administration, the interface shows its age compared to modern SaaS tools, and workflows like equipment check-out require administrator-level familiarity.
 
-Shelf approaches asset management as an operational workflow system. Instead of optimizing for the completeness of each asset record, Shelf optimizes for what happens when people interact with equipment: checking it out, booking it, transferring custody, verifying kit completeness, and returning it. Shelf is also open source, so teams get the same self-hosting freedom with a modern, mobile-first interface that non-technical users can adopt without training.
+Shelf approaches asset management as an operational workflow system. Instead of optimizing for the completeness of each asset record, Shelf optimizes for what happens when people interact with equipment: checking it out, booking it, transferring custody, and returning it. Shelf is also open source, so teams get the same self-hosting freedom with a modern, mobile-first interface that non-technical users can adopt without training.
 
 ---
 
@@ -55,7 +55,7 @@ Shelf approaches asset management as an operational workflow system. Instead of 
 | **Software license tracking** | Yes — seats, expiration, keys | No |
 | **Equipment booking** | No native booking system | Built-in with conflict prevention |
 | **Consumables / quantity tracking** | Separate Consumables/Accessories types, one-way only, passive min-amount flag | [Per-asset quantity tracking](/features/consumables-tracking): Used-up or Returnable, units of measure, active min-quantity email + in-app alerts |
-| **Kit management** | Individual asset tracking only | Kit-aware booking and verification |
+| **Kit management** | Individual asset tracking only | Book, check out and return a whole kit as one; scan items back in to see exactly what is still out |
 | **LDAP/SAML/SSO** | Yes — Active Directory, SAML 2.0 | SSO available |
 | **Mobile experience** | Responsive web UI, no native app | Native iOS & Android app (Shelf Companion) + mobile web |
 | **Audit trail** | Comprehensive activity logging | Full custody chain + activity log |
@@ -109,7 +109,7 @@ See: [Bookings](/features/bookings)
 
 Snipe-IT tracks every asset as an individual record. A camera body, three lenses, a battery grip, and a tripod are five separate line items with no inherent relationship. When someone checks out a kit, the administrator must manually process each component.
 
-Shelf groups related equipment into kits that are booked, checked out, and verified as a single unit. When a kit comes back, Shelf flags missing components before the next user picks it up. This prevents the slow bleed of accessories that plagues every shared equipment operation, from film schools to field service teams.
+Shelf groups related equipment into kits that are booked, checked out, and returned as a single unit. Find the missing piece at the counter, not on the next job: scan each item back in, and Shelf shows exactly what is still out and who has it. This prevents the slow bleed of accessories that plagues every shared equipment operation, from film schools to field service teams.
 
 See: [Kits](/features/kits)
 
