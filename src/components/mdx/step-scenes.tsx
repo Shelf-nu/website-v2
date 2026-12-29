@@ -1,4 +1,4 @@
-import { Camera, Check, QrCode, UserRound } from "lucide-react";
+import { Camera, Check, Laptop, QrCode, UserRound } from "lucide-react";
 
 /**
  * Small drawn app moments for the steps on solution pages. They use the app's
@@ -16,10 +16,11 @@ function Frame({ children }: { children: React.ReactNode }) {
 }
 
 function Item({ name, detail }: { name: string; detail: string }) {
+    const Icon = /laptop|macbook/i.test(name) ? Laptop : Camera;
     return (
         <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground/70">
-                <Camera className="h-5 w-5" aria-hidden="true" />
+                <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
                 <p className="text-sm font-semibold text-foreground">{name}</p>
@@ -84,6 +85,38 @@ export function ScanScene({ item, detail }: SceneProps) {
                 </span>
             </div>
             <span className={button}>Check out</span>
+        </Frame>
+    );
+}
+
+/** A printed label, shown whole. */
+export function LabelScene({ src, alt }: { src: string; alt: string }) {
+    return (
+        <div className="not-prose flex min-h-[22rem] items-center justify-center rounded-2xl border border-border bg-orange-50 p-8 dark:bg-orange-950/30">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt} width={640} height={640} loading="lazy" className="h-60 w-60 object-contain" />
+        </div>
+    );
+}
+
+/** The same item after its return scan: free for the next person. */
+export function ReturnScene({ item, detail, when }: SceneProps & { when: string }) {
+    return (
+        <Frame>
+            <Item name={item} detail={detail} />
+            <span className="mt-3 inline-block rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700 dark:bg-green-950 dark:text-green-300">
+                Available
+            </span>
+            <div className="mt-4 flex gap-3 rounded-lg border border-border p-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300">
+                    <Check className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                    <p className="text-sm font-semibold text-foreground">Checked in</p>
+                    <p className="text-xs text-muted-foreground">{when}</p>
+                </div>
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">Free to book or check out again.</p>
         </Frame>
     );
 }

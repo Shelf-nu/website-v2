@@ -1,3 +1,4 @@
+import { Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,7 +31,8 @@ export function CardGrid({ columns = 3, children }: { columns?: 2 | 3; children:
 interface StoryCardProps {
     /** File name in /logos without the extension. Without a logo the name is the headline. */
     logo?: string;
-    name: string;
+    /** Leave out for a use case without a customer: the card shows a tool icon. */
+    name?: string;
     children: React.ReactNode;
 }
 
@@ -42,12 +44,14 @@ export function StoryCard({ logo, name, children }: StoryCardProps) {
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
                         src={`/logos/${logo}.webp`}
-                        alt={name}
+                        alt={name ?? ""}
                         loading="lazy"
                         className="m-0 max-h-14 w-auto max-w-[160px] object-contain dark:rounded dark:bg-white dark:p-1"
                     />
-                ) : (
+                ) : name ? (
                     <span className="text-2xl font-semibold tracking-tight text-foreground">{name}</span>
+                ) : (
+                    <Wrench className="h-8 w-8 text-orange-600" aria-hidden="true" />
                 )}
             </div>
             {children}
