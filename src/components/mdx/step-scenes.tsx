@@ -63,6 +63,31 @@ export function RequestScene({ item, detail, booking, from, to }: BookingProps) 
     );
 }
 
+/** Staff open the request and approve it. The items are held meanwhile. */
+export function ApproveScene({ item, detail, booking, from, to, borrower }: BookingProps & { borrower: string }) {
+    return (
+        <Frame>
+            <p className="text-sm font-semibold text-foreground">{booking}</p>
+            <div className="mt-2 flex flex-wrap gap-2 text-xs font-medium">
+                <span className="rounded-full bg-blue-50 px-2.5 py-1 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Reserved</span>
+                <span className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Pending approval</span>
+            </div>
+            <dl className="my-4 grid gap-2 text-sm">
+                <div>
+                    <dt className="text-xs text-muted-foreground">Custodian</dt>
+                    <dd className="text-foreground">{borrower}</dd>
+                </div>
+                <div>
+                    <dt className="text-xs text-muted-foreground">Dates</dt>
+                    <dd className="text-foreground">{from} to {to}</dd>
+                </div>
+            </dl>
+            <Item name={item} detail={detail} />
+            <span className={button}>Approve</span>
+        </Frame>
+    );
+}
+
 /** The desk scans a label and the item comes up. */
 export function ScanScene({ item, detail }: SceneProps) {
     return (
