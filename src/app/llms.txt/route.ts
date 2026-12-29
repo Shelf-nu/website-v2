@@ -68,6 +68,7 @@ const STATIC_PAGES: Record<string, [string, string]> = {
     "/tools/bulk-barcode-generator": ["Bulk Barcode Generator", "Up to 1,000 barcodes from a list or CSV file, as a ZIP of PNG or SVG files or a PDF label sheet."],
     "/tools/code-128-barcode-generator": ["Code 128 Barcode Generator", "Free Code 128 generator with size and text options, PNG and SVG download."],
     "/tools/asset-label-designer": ["Asset Label Designer", "Design printable asset labels."],
+    "/tools/equipment-loan-agreement": ["Equipment Loan Agreement Maker", "Free equipment loan agreement and rules sheet for schools, universities and teams that lend equipment. Word or print, no sign-up."],
     "/tools/macrs-depreciation-calculator": ["MACRS Depreciation Calculator", "MACRS tax depreciation with IRS Pub 946 tables."],
     "/tools/equipment-depreciation-calculator": ["Equipment Depreciation Calculator", "Compare four depreciation methods with full schedules."],
     "/tools/salvage-value-calculator": ["Salvage Value Calculator", "Estimate residual value of equipment at end of useful life."],

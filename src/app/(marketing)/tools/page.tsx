@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ScanBarcode, ScanQrCode, ScanEye, PenTool, Tag, Calculator, DollarSign, TrendingDown, Barcode, Layers } from 'lucide-react';
+import { ArrowRight, ScanBarcode, ScanQrCode, ScanEye, PenTool, Tag, Calculator, DollarSign, TrendingDown, Barcode, Layers, FileSignature, ClipboardList } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { Pill } from "@/components/ui/pill";
 import { PagefindWrapper } from "@/components/search/pagefind-wrapper";
@@ -82,9 +82,25 @@ const allTools = [
     },
 ];
 
-/** Eight scan-and-label tools in rows of three (3, 3, 2), three calculators in a row of three, so no card sits alone. */
+const lendingTools = [
+    {
+        title: "Loan Agreement Maker",
+        description: "Pick your rules and get an equipment loan agreement to sign, plus a rules sheet for the wall. Word or print.",
+        icon: FileSignature,
+        href: "/tools/equipment-loan-agreement",
+    },
+    {
+        title: "Sign-Out Sheet",
+        description: "A sign-out log in Excel that turns overdue rows red, and a PDF to print for the counter.",
+        icon: ClipboardList,
+        href: "/blog/equipment-sign-out-sheet",
+    },
+];
+
+/** Eight scan-and-label tools in rows of three (3, 3, 2), two for lending, three calculators, so no card sits alone. */
 const toolGroups = [
     { title: "Scan and label", tools: allTools.slice(0, 8), columns: "md:grid-cols-2 lg:grid-cols-3" },
+    { title: "Lend equipment", tools: lendingTools, columns: "md:grid-cols-2" },
     { title: "Calculators", tools: allTools.slice(8), columns: "md:grid-cols-3" },
 ];
 

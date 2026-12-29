@@ -78,6 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { path: "/tools/bulk-barcode-generator", priority: 0.6 },
         { path: "/tools/code-128-barcode-generator", priority: 0.6 },
         { path: "/tools/asset-label-designer", priority: 0.5 },
+        { path: "/tools/equipment-loan-agreement", priority: 0.6 },
         { path: "/tools/macrs-depreciation-calculator", priority: 0.7 },
         { path: "/tools/equipment-depreciation-calculator", priority: 0.7 },
         { path: "/tools/salvage-value-calculator", priority: 0.7 },

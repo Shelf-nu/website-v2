@@ -4064,6 +4064,32 @@
         "capturedAt": "2026-12-28T00:00:00.000Z",
         "note": "new page, no GSC data before launch"
       }
+    },
+    {
+      "id": "exp-083",
+      "page": "/tools/equipment-loan-agreement",
+      "field": "new-page",
+      "before": "No page for people who need a borrower to sign for equipment. /blog/the-importance-of-equipment-usage-agreements-for-asset-protection has two short sample texts, 3 clicks and 974 impressions in 12 months, none from loan agreement queries.",
+      "after": "New tool: answers about borrowers, loan length, late returns and damage become a loan agreement and a one-page rules sheet, as Word or print, made in the browser. Includes six published university rules with sources.",
+      "hypothesis": "Google suggests 'equipment loan agreement' with template, Word, PDF, form and free, while 'equipment loan policy' has few suggestions. A tool that does the job should earn template queries and visits from schools. Few sign-ups expected; demos are the test.",
+      "status": "active",
+      "createdAt": "2026-12-29",
+      "deployedAt": null,
+      "relatedPatterns": [],
+      "evaluateAfterDays": 60,
+      "notes": "Set deployedAt on merge. Measure: GSC queries with 'loan agreement', 'lending agreement', 'borrowing agreement'. PostHog: tool_interact tool=loan_agreement (start, download_word, print), demo_cta location=tool_loan_agreement, demo_form_submit where pages_viewed includes the page. No search volume was available, only autocomplete. After about 2027-01-15, link from the equipment usage agreements, film school policies and sign-out sheet posts.",
+      "baseline": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null,
+        "dateRange": [
+          "2025-12-28",
+          "2026-12-27"
+        ],
+        "capturedAt": "2026-12-29T00:00:00.000Z",
+        "note": "new page, no GSC data before launch"
+      }
     }
   ]
 }
