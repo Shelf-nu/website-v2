@@ -18,6 +18,8 @@ import { TrackingMethodQuiz } from "@/components/mdx/tracking-method-quiz";
 import { TrackingDecisionChart } from "@/components/mdx/tracking-decision-chart";
 import { AiImportPrompt } from "@/components/mdx/ai-import-prompt";
 import { TryShelf } from "@/components/mdx/try-shelf";
+import { StepRow, Step, CardGrid, StoryCard, RuleCard } from "@/components/mdx/solution-blocks";
+import { HolderScene, LabelScene, RequestScene, ReturnScene, SceneNote, ScanScene } from "@/components/mdx/step-scenes";
 import { DownloadLink } from "@/components/analytics/download-link";
 import { isTemplateFile } from "@/lib/template-files";
 import type { ComponentPropsWithoutRef, JSX } from "react";
@@ -171,6 +173,17 @@ const components = {
     TrackingDecisionChart,
     AiImportPrompt,
     TryShelf,
+    StepRow,
+    RequestScene,
+    ScanScene,
+    LabelScene,
+    ReturnScene,
+    HolderScene,
+    SceneNote,
+    Step,
+    CardGrid,
+    StoryCard,
+    RuleCard,
 };
 
 /**
