@@ -81,7 +81,7 @@ A scan can be taken back off. Every scanned row carries a bin icon, and removing
 As scanning progresses, Shelf tracks each expected asset in real time:
 
 - **Found**: The asset was scanned and matches the expected list. A pool of units is Found when at least the expected number was counted.
-- **Counted short**: A pool of units was located, but fewer were counted than expected. It is never folded into Found.
+- **Counted short**: A pool of units was located, but fewer were counted than expected. On the web, the audit's overview, the completion dialog and the receipt list it apart from Found.
 - **Not scanned**: The asset is on the expected list and nobody has reached it yet. This is what an audit shows while it is still running, including a brand new one where nothing has been scanned at all.
 - **Unexpected**: An asset was scanned that was not part of the expected list — flagging items that have moved or were never recorded.
 - **Missing**: Reserved for the end. When you complete the audit, everything still unscanned becomes Missing, and that is the number the PDF receipt and the summary email carry.
@@ -223,7 +223,7 @@ Yes. An audit can have several assignees: pick them in the **Select assignees** 
 
 ### How do I export audit results?
 
-Open the audit, click the actions menu, and choose **Download Receipt**. Shelf builds a PDF containing the audit details, the Expected / Found / Missing / Unexpected statistics (plus Counted short for pools of units), any photos taken during the count, a numbered table of every asset with its category, location, status and QR code, and the activity log. It is available to anyone who can view the audit, whether or not the audit has been completed.
+Open the audit, click the actions menu, and choose **Download Receipt**. Shelf builds a PDF containing the audit details, the Expected / Found / Missing / Unexpected statistics (plus Counted short for pools of units; a short pool whose asset is deleted after the audit was completed [reads Found again](/knowledge-base/run-your-first-audit#if-an-asset-is-deleted-after-it-was-scanned)), any photos taken during the count, a numbered table of every asset with its category, location, status and QR code, and the activity log. It is available to anyone who can view the audit, whether or not the audit has been completed.
 
 There is no CSV of the asset results. The one CSV an audit produces is **Export activity CSV** on the **Activity** tab, which downloads the note log with a date, author, type and content column. If you need audit results in a spreadsheet, export the assets themselves from the [asset index](/knowledge-base/export-exporting-workspace-data-from-shelf) and reconcile against the receipt.
 
