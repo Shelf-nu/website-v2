@@ -143,6 +143,7 @@ export const ALSO_IN_SHELF: { label: string; href: string }[] = [
     { label: "Workspaces", href: "/features/workspaces" },
     { label: "Location tracking", href: "/features/location-tracking" },
     { label: "Reports", href: "/features/reports" },
+    { label: "Broken equipment", href: "/features/broken-equipment" },
     { label: "Which tracking method fits? Take the quiz", href: "/knowledge-base/how-to-choose-a-tracking-method" },
 ];
 
@@ -184,6 +185,13 @@ export const HOME_QUESTIONS: { id: string; question: string; answer: string; hre
         answer: "It is marked overdue and turns red on the calendar, and the people on the booking get an overdue notice by email, repeated daily while it stays overdue. Overdue items also show on the dashboard and in the Overdue Items report, so a late return is caught before it hits the next reservation. If the gear is simply needed longer, extend the booking's end date.",
         href: "/knowledge-base/extending-booking-end-dates-in-shelf",
         linkLabel: "Extending a booking",
+    },
+    {
+        id: "broken-gear",
+        question: "What happens when something breaks?",
+        answer: "Anyone on your team can report it from the item's page, on the web or in the app, and the people who run the workspace get an email. They can take the item out of service, so nobody books it or checks it out until it is fixed. Reporting an issue is part of the Team plan; taking an item out of service works on every plan.",
+        href: "/features/broken-equipment",
+        linkLabel: "How Shelf handles broken equipment",
     },
     {
         id: "import",
