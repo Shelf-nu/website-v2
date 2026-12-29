@@ -62,39 +62,41 @@ Teams usually move to a check-out system when paper sign-out sheets and spreadsh
 
 ## How Camera Equipment Check-Out Works in Shelf
 
-<div className="my-8 grid gap-10 md:grid-cols-3 md:gap-6 lg:-mx-28 lg:gap-8">
+<StepRow>
 
-<div>
+<Step>
 
-<img src="/images/home/companion-booking.webp" alt="A student booking in the Shelf Companion app: dates, 14 items and who has them" width="1000" height="2100" loading="lazy" className="not-prose mb-2 mt-0 aspect-[4/3] w-full md:aspect-[4/5] rounded-2xl border border-border object-cover object-top shadow-md" />
+<RequestScene item="Camera kit 4" detail="Body, 2 lenses, charger" booking="Documentary project" from="Mon 9 March" to="Thu 12 March" />
 
 ### 1. Students book it
 
 They pick the gear and the dates on a laptop or phone and click **Request reservation**. The items are held, and an individually tracked camera can't be promised to two classes at once. See [Bookings](/features/bookings).
 
-</div>
+</Step>
 
-<div>
+<Step>
 
-<img src="/images/home/companion-scan.webp" alt="The Shelf Companion scanner reading the QR label on an item" width="1000" height="2100" loading="lazy" className="not-prose mb-2 mt-0 aspect-[4/3] w-full md:aspect-[4/5] rounded-2xl border border-border object-cover object-[50%_40%] shadow-md" />
+<ScanScene item="Camera kit 4" detail="Body, 2 lenses, charger" />
 
 ### 2. Staff scan it
 
 The desk scans the labels at pickup and again at return, with a phone or on the web. With the **Base** role, students can't check gear out themselves. People you trust to do so get the **Self-service** role.
 
-</div>
+</Step>
 
-<div>
+<Step>
 
-<img src="/images/home/companion-inventory.webp" alt="The asset list in the Shelf Companion app: cameras, audio recorders and laptops, each marked available, in custody or checked out" width="1000" height="2100" loading="lazy" className="not-prose mb-2 mt-0 aspect-[4/3] w-full md:aspect-[4/5] rounded-2xl border border-border object-cover object-[50%_55%] shadow-md" />
+<HolderScene item="Camera kit 4" detail="Body, 2 lenses, charger" holder="Maya Chen" booking="Documentary project" from="Mon 9 March" to="Thu 12 March" />
 
 ### 3. You know who has it
 
 Open any item to see who has it now and every booking it has been part of. When a lens comes back scratched, you can see who had it last. Shelf calls this [custody](/features/custody).
 
-</div>
+</Step>
 
-</div>
+</StepRow>
+
+<SceneNote />
 
 Student workers can run the desk too. The **Manager** role handles everyone's bookings, check-outs and returns, and doesn't change your inventory unless you allow it. See [user roles](/knowledge-base/user-roles-and-their-permissions).
 
@@ -106,10 +108,9 @@ Student workers can run the desk too. The **Manager** role handles everyone's bo
 Shelf's platform checked all the boxes when it came to our needs.
 </PullQuote>
 
-<div className="my-8 grid gap-5 text-base md:grid-cols-3 lg:-mx-28">
+<CardGrid>
 
-<div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
-<div className="mb-4 flex h-14 items-center"><img src="/logos/eastern-michigan-university.webp" alt="" className="m-0 max-h-14 w-auto max-w-[160px] object-contain dark:rounded dark:bg-white dark:p-1" loading="lazy" /></div>
+<StoryCard logo="eastern-michigan-university" name="Eastern Michigan University">
 
 **Eastern Michigan University**
 
@@ -117,10 +118,9 @@ Students search and book theatre props and scenery before they arrive on campus.
 
 [Read the story](/case-studies/eastern-michigan-university)
 
-</div>
+</StoryCard>
 
-<div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
-<div className="mb-4 flex h-14 items-center"><img src="/logos/kansas-city-art-institute.webp" alt="" className="m-0 max-h-14 w-auto max-w-[160px] object-contain dark:rounded dark:bg-white dark:p-1" loading="lazy" /></div>
+<StoryCard logo="kansas-city-art-institute" name="Kansas City Art Institute">
 
 **Kansas City Art Institute**
 
@@ -128,58 +128,57 @@ The Media Center moved from Cheqroom and kept its label printer and its way of w
 
 [Read the story](/case-studies/kcai)
 
-</div>
+</StoryCard>
 
-<div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
-<div className="mb-4 flex h-14 items-center text-2xl font-semibold tracking-tight text-foreground">Mountview</div>
+<StoryCard name="Mountview">
 
 This performing arts university in London spots clashes with classes and rehearsals early.
 
 [Read the story](/case-studies/mountview)
 
-</div>
+</StoryCard>
 
-</div>
+</CardGrid>
 
 ---
 
 ## Run the Room by Your Rules
 
-<div className="my-8 grid gap-5 md:grid-cols-2 lg:-mx-28">
+<CardGrid columns={2}>
 
-<div className="rounded-2xl bg-muted/50 p-6 text-base [&_h3]:mt-0 [&_h3]:text-xl [&_p]:mb-0">
+<RuleCard>
 
 ### Approve requests first
 
 Switch on [booking approval](/knowledge-base/booking-approval) and a student's reservation waits as **Pending approval** until an Owner, Administrator or Manager says yes. The gear is held meanwhile.
 
-</div>
+</RuleCard>
 
-<div className="rounded-2xl bg-muted/50 p-6 text-base [&_h3]:mt-0 [&_h3]:text-xl [&_p]:mb-0">
+<RuleCard>
 
 ### Let Shelf chase late returns
 
 The borrower gets an email an hour before the gear is due, another when it is overdue, and one every day after that until it is returned or the booking is extended.
 
-</div>
+</RuleCard>
 
-<div className="rounded-2xl bg-muted/50 p-6 text-base [&_h3]:mt-0 [&_h3]:text-xl [&_p]:mb-0">
+<RuleCard>
 
 ### Keep to desk hours
 
 Set your [working hours](/knowledge-base/working-hours-set-operating-schedules-for-your-workspace) and holidays, and students can't plan a pickup or return while you're closed. You can also set a longest loan.
 
-</div>
+</RuleCard>
 
-<div className="rounded-2xl bg-muted/50 p-6 text-base [&_h3]:mt-0 [&_h3]:text-xl [&_p]:mb-0">
+<RuleCard>
 
 ### Take broken gear off the shelf
 
 Mark a camera [out of service](/knowledge-base/take-an-asset-out-of-service) and nobody can book it or check it out until you put it back. Students can [report an issue](/knowledge-base/report-an-issue-with-an-asset) from the item's page.
 
-</div>
+</RuleCard>
 
-</div>
+</CardGrid>
 
 At the desk, a phone is enough: the free [Shelf Companion app](/mobile-app) for iPhone and Android handles requests, approvals, scanning, check-outs and returns.
 
@@ -209,7 +208,7 @@ Still on paper? The free [equipment sign-out sheet](/blog/equipment-sign-out-she
 
 ## Price and Paperwork
 
-Bookings are part of the Team plan: one flat price per workspace with unlimited users. Registered non-profit schools get 10% off when billed annually, and you can pay an annual plan by invoice with a purchase order. See [pricing](/pricing).
+Bookings are part of the Team plan: one flat price per workspace with unlimited users. Try it free for 7 days, no credit card. The free plan is for one person, without bookings. Registered non-profit schools get 10% off when billed annually, and you can pay an annual plan by invoice with a purchase order. See [pricing](/pricing).
 
 Two things cost extra. Signing in with your school's own accounts (SSO) is a paid add-on, priced by the number of people who use it. So is keeping barcodes from another system on your gear.
 
