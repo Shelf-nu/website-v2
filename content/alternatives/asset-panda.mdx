@@ -42,7 +42,7 @@ Shelf takes a different approach. Instead of charging per user, Shelf's Team pla
 | **Mobile app** | Native iOS/Android with offline mode | Native iOS & Android app (Shelf Companion) + mobile web |
 | **Equipment booking** | Not a core feature | Built-in with conflict prevention |
 | **Consumables / low-stock alerts** | DIY — build a threshold field plus a scheduled automation | Native — quantity, unit of measure, min-quantity email alerts |
-| **Kit management** | Individual asset records only | Kit-aware booking and verification |
+| **Kit management** | Individual asset records only | Kits booked, checked out and returned as one unit |
 | **Integrations** | Zendesk, Jira, SCCM, Intune, Zapier | Open source codebase; CSV import/export |
 | **Open source** | No -- proprietary SaaS | Yes -- full codebase available |
 | **Compliance/audit trail** | Strong -- built for regulatory audits | Activity history per asset |
@@ -103,7 +103,7 @@ See: [Location Tracking](/features/location-tracking)
 
 ### 5. Kit Tracking and Component Verification
 
-Asset Panda tracks assets as individual database records. If you manage an AV kit with a projector, cables, remote, and carrying case, those are four separate records with no inherent relationship. Checking them all out requires four separate transactions, and verifying a complete return means manually confirming each item.
+Asset Panda tracks assets as individual database records. If you manage an AV kit with a projector, cables, remote, and carrying case, those are four separate records with no inherent relationship. Checking them all out requires four separate transactions.
 
 Shelf groups related equipment into kits that are booked, checked out, and returned as a single unit. Scan the items one by one when a kit comes back, and a missing cable or adapter shows as still out before the next user picks it up. This prevents the gradual disappearance of accessories that plagues shared equipment operations across education, media, and events.
 
