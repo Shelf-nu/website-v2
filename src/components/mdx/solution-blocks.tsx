@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 /** Three steps side by side, each a `<Step>`. */
 export function StepRow({ children }: { children: React.ReactNode }) {
-    return <div className="my-8 grid gap-10 md:grid-cols-3 md:gap-6 lg:-mx-28 lg:gap-8">{children}</div>;
+    return <div className="my-8 grid gap-10 lg:-mx-28 lg:grid-cols-3 lg:gap-8">{children}</div>;
 }
 
 /** One step: a picture (a scene from `step-scenes.tsx`), then its text. */
