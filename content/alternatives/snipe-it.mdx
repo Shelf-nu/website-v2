@@ -53,7 +53,7 @@ Shelf approaches asset management as an operational workflow system. Instead of 
 | **Self-hosted pricing** | Free | Free |
 | **Cloud pricing** | From $39.99/month | Managed cloud available |
 | **Software license tracking** | Yes — seats, expiration, keys | No |
-| **Equipment booking** | Requests that staff fulfil by hand; no double-booking check in its documentation | Built-in: once gear is booked, nobody else can reserve it for that time |
+| **Equipment booking** | Requests that staff fulfil by hand; no double-booking check in its documentation | Built in: Shelf refuses a second reservation for the same gear at the same time |
 | **Consumables / quantity tracking** | Separate Consumables, Accessories and Components types; consumables are one-way | [Per-asset quantity tracking](/features/consumables-tracking): Used-up or Returnable, units of measure, low-stock email + in-app alerts |
 | **Kit management** | A template for handing out standard items | The actual set of gear, with its own label. Book, check out and return a whole kit as one; scan items back in to see exactly what is still out |
 | **LDAP/SAML/SSO** | Yes — Active Directory, SAML 2.0 | SSO available |
@@ -93,7 +93,7 @@ See: [QR Asset Labels](/features/asset-pages)
 
 ### 3. Purpose-Built Booking and Reservations
 
-With Shelf, a reservation is a promise you can keep. Once a camera is booked for Monday, nobody else can reserve it for Monday: Shelf refuses the clash and names the item. Availability calendars and multi-day reservations are built in. Users can self-serve their own reservations without needing administrator intervention. When dozens of people share the same gear, everyone can plan ahead and see what is free.
+With Shelf, a reservation means something. Reserve a camera for Monday, and Shelf refuses the next person who tries to reserve it for Monday, and names the item. Availability calendars and multi-day reservations are built in. Users can self-serve their own reservations without needing administrator intervention. When dozens of people share the same gear, everyone can plan ahead and see what is free.
 
 In Snipe-IT, a date is a request: it waits until staff fulfil it with a check-out, and its documentation describes no check that stops two people asking for the same item on the same days.
 
