@@ -3,7 +3,7 @@ title: "Take an Asset Out of Service"
 description: "Mark a broken, in-repair or inspection-bound asset as Out of service so nobody books it, checks it out or takes custody of it until it is put back. Covers who can do it, the reason and expected-back date, what happens to existing bookings and kits, and how to put it back in service."
 category: "Assets"
 date: "2026-12-14"
-updated: "2026-12-24"
+updated: "2026-12-29"
 layout: "knowledge-base"
 keywords:
   - "out of service"
@@ -52,7 +52,7 @@ On the asset list in the web app, select the assets and choose **Take out of ser
 
 - **The status badge.** An asset that was **Available** now reads **Out of service**. An asset that is in custody or checked out keeps that status, with an **Out of service** chip beside it, so you can still see who has it.
 - **The page header** shows *Since* the date it was taken out, and the expected-back date if you set one, on every tab of the asset page.
-- **The Overview tab** shows an **Out of service** card with the reason, who took the asset out and when, and a **Put back in service** button. It takes the place of the **Available for bookings** card. That switch keeps its setting and comes back when the asset is put back.
+- **The Overview tab** shows an **Out of service** card with the reason, who took the asset out and when, and a **Put back in service** button. It takes the place of the **Available for bookings** card. That switch keeps its setting and comes back when the asset is put back. A line on the card says which it will be: *Comes back available for bookings.*, *Comes back available for bookings as part of its kit.* or *Comes back not bookable: "Available for bookings" is off.*
 
 ### The Expected-Back Date
 
@@ -64,7 +64,8 @@ While an asset is out of service, nothing new can start on it:
 
 - It cannot be put into custody.
 - It cannot be added to a booking, and a booking that holds it cannot be reserved or checked out.
-- Shelf names the out-of-service asset in the message, so you know which item to remove from the booking or the list.
+- Shelf names the out-of-service asset in the message, so you know which item to remove from the booking or the list. On the asset list, **Assign custody** in the **Actions** menu is greyed out when the ticked assets include one, and its tooltip names it.
+- In a booking's **Manage assets** picker, **Hide unavailable** still lists an out-of-service asset that is otherwise free. It is marked and cannot be ticked, so you can see why it is not on offer. The kit picker does the same with a kit that holds one.
 
 Whatever is already running can still finish. An asset that is checked out on a booking can still be checked in, and an asset in custody can still be released. Taking an asset out of service never changes its custody or its bookings, and it does not cancel anything.
 
@@ -72,7 +73,16 @@ Whatever is already running can still finish. An asset that is checked out on a 
 
 ### Kits
 
-A kit has no out-of-service state of its own. When one of its assets is out of service, the kit shows a **Has out-of-service asset** chip, and the whole kit cannot be booked, checked out or put in custody until that asset is back in service or removed from the kit. Shelf names the asset in its message.
+A kit has no out-of-service state of its own. When one of its assets is out of service, the whole kit cannot be booked, checked out or put in custody until that asset is back in service or removed from the kit. Shelf names the asset in its message.
+
+On the web, what the kit shows depends on where it is:
+
+- A kit that would otherwise be **Available** reads **Out of service**.
+- A kit that is in custody or checked out keeps that status, with a **Has out-of-service asset** chip beside it.
+
+![The Kits list with one kit reading Out of service, its tooltip naming the Field Recorder, above two kits reading Available](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/kit-out-of-service-badge.webp)
+
+Point at either badge to see which assets it is about. The **Kits** list's status filter has an **Out of service** option that lists every kit with an out-of-service asset, held ones included, and **Available** leaves those kits out. An archived asset in a kit does not count here, even when it is out of service. In the Shelf Companion app an available kit still reads **Available**, with the **Has out-of-service asset** chip next to it.
 
 ## Put an Asset Back in Service
 

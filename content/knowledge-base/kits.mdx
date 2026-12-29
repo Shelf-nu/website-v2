@@ -3,7 +3,7 @@ title: "Kits"
 description: "Kits are a powerful feature in Shelf that allows you to group assets together, making it easier to manage and track your inventory."
 category: "Kits"
 date: "2024-06-01"
-updated: "2026-10-30"
+updated: "2026-12-29"
 layout: "knowledge-base"
 ---
 
@@ -44,11 +44,14 @@ Navigate to the Kits page and select **New Kit**. Complete the setup by entering
 
 ## Kit Statuses
 
-Kits can exist in three states:
+A kit has one of three statuses, and reads **Out of service** when an asset in it cannot be used:
 
 - **Available**: Ready for assignment to a person or booking
 - **In Custody**: Currently held by a person; unavailable for reassignment until released, and it cannot be checked out on a booking until then (see [A kit in custody stays home](#a-kit-in-custody-stays-home))
 - **Checked Out**: Assigned to a booking and unavailable for reassignment, including custody. It clears when the bookings holding it end and nothing of the kit's own is still out
+- **Out of service**: shown instead of Available when an asset in the kit is [out of service](/knowledge-base/take-an-asset-out-of-service#kits). The kit cannot be booked, checked out or put in custody until that asset is back in service or removed from the kit. A kit someone already holds keeps its status, with a **Has out-of-service asset** chip beside it
+
+The status filter on the **Kits** list has all four. **Out of service** lists every kit with an out-of-service asset, held ones included, and **Available** leaves those kits out.
 
 ## Kit Assets
 

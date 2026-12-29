@@ -3,7 +3,7 @@ title: "Using Batch Actions in Shelf"
 description: "Shelf's batch actions let you act on many assets at once from the asset index Actions menu: custody, tags, location, category, custom fields, asset model, kits, availability, audits, archiving, and deletion."
 category: "Assets"
 date: "2024-06-01"
-updated: "2026-12-10"
+updated: "2026-12-29"
 layout: "knowledge-base"
 ---
 
@@ -67,7 +67,7 @@ Available operations, in the order they appear in the menu:
 - **Reinstate**: Make archived assets active again. Available when the list is switched to the **Archived** view
 - **Delete**: Remove selected assets from inventory. The dialog lists what goes with them, and **Delete** stays greyed out until you type the number of assets selected
 
-Some entries grey out when the selection does not suit them, with a short explanation on hover. **Release custody** needs every selected asset to be in custody, **Assign custody** needs them all to be available and none of them to be an individually tracked asset inside a kit (*"Some of the selected assets are part of a kit. Assign custody to the kit, or remove them from the kit first."*), and **Add to kit** and **Delete** are blocked while anything in the selection is checked out. The audit entries only appear for roles that can create or update audits.
+Some entries grey out when the selection does not suit them, with a short explanation on hover. **Release custody** needs every selected asset to be in custody, **Assign custody** looks at the individually tracked assets in the selection: they must be available, in service, and not inside a kit (*"Some of the selected assets are part of a kit. Assign custody to the kit, or remove them from the kit first."*). When several of these apply, the tooltip names each one, and it names the assets that are [out of service](/knowledge-base/take-an-asset-out-of-service). **Add to kit** and **Delete** are blocked while anything in the selection is checked out. The audit entries only appear for roles that can create or update audits.
 
 One refusal arrives after you confirm rather than as a greyed-out entry. **Release custody** is turned down if any asset in the selection is in custody *because its kit is*, with *"This asset is in custody because its kit is. Release the kit's custody instead."* Nothing in the batch is released when that happens, so a mixed selection is refused whole rather than half applied. Release the kit's custody, or take the asset out of the kit, and run the batch again. See [Custody a kit put there belongs to the kit](/knowledge-base/custody-feature-for-long-term-equipment-lend-outs#custody-a-kit-put-there-belongs-to-the-kit).
 
@@ -93,7 +93,7 @@ With hand-picked rows, each of these dialogs warns you **before** you confirm an
 
 **After Select all,** quantity-tracked assets are skipped in the same way, and the dialog may warn about them even when there are none. The result message gives the exact number skipped, for example *"2 quantity-tracked asset(s) were skipped."*, so check it after a Select all.
 
-If *every* asset you selected is quantity-tracked there is nothing left to act on, and the action is refused outright with the same reason.
+If *every* asset you selected is quantity-tracked there is nothing left to act on, and the action is refused outright with the same reason. **Assign custody** is greyed out in the menu already in that case.
 
 The [scanner's Update location action](/knowledge-base/batch-scanning-actions#update-location) is stricter than the menu: it has no warning step, so it does not skip a scanned pool. It blocks the save until the pool is removed from the list.
 

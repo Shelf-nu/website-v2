@@ -3,7 +3,7 @@ title: "Getting Started with Reports"
 description: "Run your first report in Shelf — pick a report, set the timeframe, apply filters, and export the result to CSV or PDF."
 category: "Getting Started"
 date: "2026-04-30"
-updated: "2026-12-24"
+updated: "2026-12-29"
 layout: "knowledge-base"
 ---
 
@@ -192,7 +192,8 @@ The numbers follow a few rules worth knowing:
 - **Cancelled audits are left out** of the total and the rate, and an archived cancelled audit stays left out.
 - **Overdue** means past its due date and neither completed nor cancelled.
 - **Assets Missing** adds up the missing counts of completed audits only, because a running audit's missing counter is still moving as people scan. In the table, an audit still running shows **Not scanned** in its Missing cell and a cancelled one shows **Cancelled**.
-- **Accuracy** is found divided by expected, for completed audits with at least one expected asset. An audit with nothing expected has no accuracy figure.
+- **Found counts every expected asset that was scanned**, a quantity-tracked pool that was counted short included. Open the audit to see which pools were short and by how many units; see [Counted short is not found](/knowledge-base/run-your-first-audit#counted-short-is-not-found).
+- **Accuracy** is that found figure divided by expected, for completed audits with at least one expected asset. An audit with nothing expected has no accuracy figure.
 
 A workspace without the Audits add-on has no audit sessions, so the report shows its empty state.
 

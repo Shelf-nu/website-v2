@@ -810,7 +810,7 @@ export const pricingFeatures: PricingFeature[] = [
         category: "Add-ons",
         name: "Audits",
         description:
-            "Physical inventory verification with structured scan workflows, found/missing/unexpected detection, PDF/CSV reports, and an Audit Completion report in the Reports area",
+            "Physical inventory verification with structured scan workflows, found/missing/unexpected detection, unit counts for quantity-tracked stock, a PDF receipt with an activity CSV, and an Audit Completion report in the Reports area",
         availability: {
             free: "limited",
             plus: "limited",

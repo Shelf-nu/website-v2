@@ -3,7 +3,7 @@ title: "Run Your First Audit"
 description: "Step-by-step guide to running your first physical inventory audit in Shelf — from creating the session to exporting the PDF report, including how pooled stock is counted by units and what each photo says about when it was taken. Covers the 7-day free trial."
 category: "Assets"
 date: "2026-04-17"
-updated: "2026-12-23"
+updated: "2026-12-29"
 layout: "knowledge-base"
 ---
 
@@ -74,7 +74,7 @@ Two ways to register assets:
 - **Scanner mode** — focus the text field and use a handheld barcode scanner to scan QR labels rapid-fire, on a computer or in a phone's browser. After you enter a count, the field is ready for the next scan
 - **Camera mode** — toggle to **Camera** in the top-right and use your phone or laptop camera to scan the QR
 
-Each scan registers the asset as **Found**. The progress bar updates live: "Audit: Studio B (Equipment Check) • 3/19 found".
+Each scan of an individually tracked asset on the list registers it as **Found**. The progress bar updates live: "Audit: Studio B (Equipment Check) • 3/19 found". A pool of units reads by its count instead, as the next section explains.
 
 ### Counting Quantity-Tracked Stock
 
@@ -95,13 +95,29 @@ What you read afterwards, on the scanned rows, the overview, the row details, th
 | **0 of 14 pcs** | the pool was expected and nothing was counted, once the audit is completed |
 | **14 pcs expected** | the pool has not been scanned yet |
 | **3 pcs counted** | a pool that was not on the list |
-| **Not counted** | the pool was scanned from a Shelf Companion version older than 1.8.0, which does not ask for a count; the scan still registers the asset as Found |
+| **Not counted** | the pool was scanned without a count, by a Shelf Companion version older than 1.8.0, which does not ask for one. That is not the same as a count of 0 |
 
-The statistics gain a **Units counted** line (for example *Units counted: 8 of 14 across 1 quantity-tracked asset*), and the receipt adds a **Quantity** column and the same line, both only when the audit holds a pool. The Expected / Found / Not scanned / Unexpected tiles still count assets, not units.
+#### Counted Short Is Not Found
+
+Since 28 December 2026 a pool that came up short is reported apart from what was found. Each expected asset that was scanned is one of three:
+
+- **Found**: an individually tracked asset, or a pool counted at the expected number or above it.
+- **Counted short**: a pool counted below the expected number, a count of 0 included.
+- **Not counted**: a pool that was scanned without a count.
+
+**Counted short** and **Not counted** appear next to Found only when there is something in them. An audit that expects one pool of 14 sandbags and counts 8 therefore reads Found 0, Counted short 1. The figures count assets, and a units line under them counts units: *Units: 8 of 14 found, 6 short.* The shortfall is added up pool by pool, so a surplus in one pool does not hide a gap in another.
+
+You see the same result on the audit's overview, in the **Complete Audit** dialog, on the receipt (which also gets a **Quantity** column), in the completion email and in the completion note on the **Activity** tab. The scan page keeps its own running version: *0/1 found • 1 counted short*, with *Units counted: 8/14 • 6 short* below it.
+
+![An audit overview with the tiles Expected 4, Found 2, Counted short 1, Not scanned 1 and Unexpected 0, and the line Units: 28 of 34 found, 6 short](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/audit-counted-short-overview.webp)
+
+Audits completed before that date show the split too when you open them. The completion note and email they produced at the time keep their old wording.
+
+Three places still count every scanned asset as found, whatever its count: the **Audits** list, the [Audit Completion report](/knowledge-base/getting-started-with-reports#how-audit-completion-counts) and the figures in the Shelf Companion app. Open the audit on the web to see what was short.
 
 The [Shelf Companion](/mobile-app) app counts pools from version 1.8.0. Scanning one opens **Count units** with the expected units prefilled; change the number and tap **Record**. A count above what was expected reads, for example, *16 of 14 (+2)*. Scanning the same pool again opens **Update count** with the recorded count, to correct it. An older app version records the scan without a count, and the web shows that row as **Not counted**.
 
-![Web scan drawer with a quantity-tracked row reading 8 of 14 pcs, the Units counted line, and the Update count dialog](https://gist.githubusercontent.com/carlosvirreira/eb049ad280149de8e740762fdfd801b6/raw/23e1586368a465124e8b54ec57e084f7d246f6c8/web-scan.png)
+![Web scan drawer reading 2/4 found and 1 counted short, with Units counted 28/34 and 6 short, and a Sandbag row at 8 of 14 pcs with Edit count](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/audit-counted-short-scan.webp)
 
 You can also **Add comment** or **Add image** per asset during the scan — useful for documenting condition, damage, or wrong labels.
 
@@ -166,11 +182,13 @@ The count of unexpected assets at the top of the screen is **tappable**: it filt
 
 An audit is a historical record, so a scan keeps its meaning even after the asset behind it is gone. Every scan stores the asset's name and whether the audit expected it, at the moment it is scanned.
 
-Delete that asset later and the scan page still shows the row, named **"Camera body A (deleted)"**, still counted as found, and still badged **Expected** if the audit had expected it. The row becomes read-only, since there is no asset left to open, comment on or photograph. A scan recorded before Shelf began storing names, whose asset has since gone, reads **"Deleted asset"** with the code that was scanned.
+Delete that asset later and the scan page still shows the row, named **"Camera body A (deleted)"**, and still badged **Expected** if the audit had expected it. The row becomes read-only, since there is no asset left to open, comment on or photograph. A scan recorded before Shelf began storing names, whose asset has since gone, reads **"Deleted asset"** with the code that was scanned.
 
 A live asset always shows its **current** name, not the stored one, so renaming an asset mid-audit is reflected straight away. The stored name is there to survive deletion, not to freeze naming.
 
-One thing to know: the asset table on the audit's **overview** lists the assets the audit is scoped to, and a deleted asset is no longer one of them, so it has no row there while the audit's counts still include it. The scan page is where the full scan history lives.
+What the deletion does to the figures depends on when it happens. While the audit is open, a deleted asset leaves the count: the overview, the scan page and the **Complete Audit** dialog no longer expect it or count its scan. A completed audit keeps the Expected, Found, Missing and Unexpected figures it was completed with.
+
+One thing to know: the asset table on the audit's **overview** has no row for a deleted asset, so on a completed audit a figure can be higher than the list it opens. The scan page is where the full scan history lives. If the deleted asset was a pool that had been counted short, the overview and the receipt then show it as Found, because the count went with it; the completion note still says it was short.
 
 
 ---
@@ -181,14 +199,16 @@ Go back to the **Overview** tab at any point to check progress. Every asset carr
 
 | Status | Meaning |
 |---|---|
-| **Found** | Scanned and matches the expected list |
+| **Found** | Scanned and on the expected list. For a pool of units: counted at the expected number or above it |
+| **Counted short** | A pool on the expected list, counted below the expected number |
+| **Not counted** | A pool on the expected list, scanned without a count |
 | **Not scanned** | On the expected list, nobody has reached it yet. This is what you see for the whole of a running audit |
 | **Unexpected** | Scanned but NOT on the expected list — the item has moved from another location, or was never recorded |
 | **Missing** | What **Not scanned** turns into the moment you complete the audit: expected, never scanned, and now on the record as such |
 
 **Missing only appears after you complete the audit.** Until then an unscanned asset is simply one you have not got to, so the statistics tile, the asset rows, the audits list, and the PDF receipt all read **Not scanned** instead. That means a count you started this morning never tells you half your inventory is missing, and when the word does appear it is a finding rather than a state of play.
 
-Use the **Filter by audit status** dropdown to isolate items for follow-up. The filter follows the same rule: it offers **Not scanned** while the audit is open and **Missing** once it is completed, and the list heading then reads **Not scanned Assets** or **Missing Assets**.
+Use the **Filter by audit status** dropdown to isolate items for follow-up. The filter follows the same rule: it offers **Not scanned** while the audit is open and **Missing** once it is completed, and the list heading then reads **Not scanned Assets** or **Missing Assets**. When the audit holds pools of units, the dropdown also offers **Counted short** and **Not counted**, and **Found (any count)**, which lists every expected asset that was scanned. Each statistics tile is a shortcut to its own filter.
 
 ### Act on an audit's assets from the asset list
 
@@ -198,7 +218,7 @@ One link carries up to 100 assets. With more, the icon is disabled and asks you 
 
 The search box above the audit's asset list matches the same fields as the asset list's own search. Separate up to ten terms with commas to find assets that match any of them.
 
-The **Audits** list carries the same counts per audit, and since 26 October 2026 each one is a link. Click an audit's **Expected**, **Found**, **Not scanned** (called **Missing** on the overview once the audit is completed) or **Unexpected** count and its overview opens with that filter already applied. A count the audit has not recorded yet shows a dash, and a zero stays plain text.
+The **Audits** list carries the same counts per audit, and since 26 October 2026 each one is a link. Click an audit's **Expected**, **Found**, **Not scanned** (called **Missing** on the overview once the audit is completed) or **Unexpected** count and its overview opens with that filter already applied. A count the audit has not recorded yet shows a dash, and a zero stays plain text. The list's **Found** includes pools counted short, so its link opens the overview on **Found (any count)** when the audit holds pools.
 
 ---
 
@@ -207,12 +227,14 @@ The **Audits** list carries the same counts per audit, and since 26 October 2026
 When scanning is done:
 
 1. Click **Complete Audit** (bottom-right of the scan page, or from the Actions dropdown on the overview)
-2. Check the **Audit Summary** in the confirmation dialog. It states the Expected, Found, Missing and Unexpected counts one last time, and completing cannot be undone. Here **Missing** is a preview: it counts the expected assets that are still **Not scanned** and will become Missing when you confirm
-3. Add a **Completion Note** and up to five photos if you have closing observations. Both are optional, and both print in the receipt's Findings section. When the audit holds quantity-tracked stock the dialog also shows the **Units counted** line
-4. Confirm with **Complete Audit**. Shelf sends a **summary email** to the audit creator with final counts
-5. From the completed audit's overview, click **Actions → Download Receipt** to export a **PDF report** with found/missing/unexpected breakdowns
+2. Check the **Audit Summary** in the confirmation dialog. It states the Expected, Found, Missing and Unexpected counts one last time, with **Counted short** and **Not counted** when there are any, and completing cannot be undone. Here **Missing** is a preview: it counts the expected assets that are still **Not scanned** and will become Missing when you confirm
+3. Add a **Completion Note** and up to five photos if you have closing observations. Both are optional, and both print in the receipt's Findings section. When the audit holds quantity-tracked stock the dialog also shows the units line, in which a pool nobody scanned counts as short
+4. Confirm with **Complete Audit**. Shelf sends a **summary email** with the result to the people assigned and the audit's creator
+5. From the completed audit's overview, click **Actions → Download Receipt** to export a **PDF report** with the found, counted short, missing and unexpected breakdown
 
-The PDF is your compliance artifact — hand it to insurance, your manager, or file it for regulatory review. It carries a **Findings** section as well as the counts: your completion note and its photos first, then one block per asset holding what was written about that item next to the pictures taken of it. Under each photo it prints where the photo came from and when it was taken, with any **Old photo** or **No date** flag, and a key line above the photos explains them. An audit with quantity-tracked stock prints a **Quantity** column in the asset table and the **Units counted** line under the statistics.
+The PDF is your compliance artifact — hand it to insurance, your manager, or file it for regulatory review. It carries a **Findings** section as well as the counts: your completion note and its photos first, then one block per asset holding what was written about that item next to the pictures taken of it. Under each photo it prints where the photo came from and when it was taken, with any **Old photo** or **No date** flag, and a key line above the photos explains them. An audit with quantity-tracked stock prints a **Quantity** column in the asset table and the units line under the statistics.
+
+The figures in the dialog are read again when it opens, so scans by a colleague are included. The button waits while something you did is still being saved, and says so, for example *"Saving 1 scan. You can complete the audit once it is saved."* A scan the server turns down for good stays on the scan page as a row that starts with *Not saved* and counts nowhere: remove the row, then scan the code again.
 
 To see how audits are going across the workspace rather than one at a time, open **Reports → Audit Completion**. It lists every audit created in the timeframe with its expected, found, missing and unexpected counts and an accuracy figure, and puts the completion rate, the overdue audits and the assets found missing at the top. See [How Audit Completion counts](/knowledge-base/getting-started-with-reports#how-audit-completion-counts).
 
@@ -244,7 +266,7 @@ Confirm and every expected asset is recorded as **Missing**, exactly as an asset
 
 Since 20 October 2026 the answer to "when was this last counted?" is on the asset itself, in two places:
 
-- **The asset page** has a **Last audit** card in its right column. It leads with the most recent completed or archived audit the asset was in, with its completion date and the asset's result in it (**Found**, **Missing** or **Unexpected**), then up to three **Earlier** audits and up to three **Upcoming** ones (pending audits with their due date, or *In progress*). Each is a link to the audit. An asset that was never counted says *This asset has never been audited*.
+- **The asset page** has a **Last audit** card in its right column. It leads with the most recent completed or archived audit the asset was in, with its completion date and the asset's result in it (**Found**, **Missing** or **Unexpected**, or for a pool of units **Counted short** or **Not counted**), then up to three **Earlier** audits and up to three **Upcoming** ones (pending audits with their due date, or *In progress*). Each is a link to the audit. An asset that was never counted says *This asset has never been audited*.
 - **The advanced asset index** has a **Last audit date** column, with the same history in a hover card. It filters (including **Never audited**), sorts and exports. See [Last audit date](/knowledge-base/advanced-asset-index-complete-guide#last-audit-date).
 
 ![An asset page with the Last audit card in the right column: the last audit with its completion date and a Found badge, an earlier audit, and a View all audits button](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/last-audit-card.webp)
