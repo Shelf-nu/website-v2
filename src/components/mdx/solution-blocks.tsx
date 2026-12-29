@@ -65,3 +65,46 @@ export function RuleCard({ children }: { children: React.ReactNode }) {
         <div className="rounded-2xl bg-muted/50 p-6 text-base [&_h3]:mt-0 [&_h3]:text-xl [&_p]:mb-0">{children}</div>
     );
 }
+
+interface PickShelfProps {
+    /** A real screen from Shelf, stored in /public. */
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    /** What the screen shows, in one line. */
+    caption: string;
+    /** A phone screenshot: shown narrow, cut off below the first items. */
+    phone?: boolean;
+    children: React.ReactNode;
+}
+
+/**
+ * The reasons to pick Shelf beside one real screen, for the top of a
+ * comparison page. The children are ordinary MDX headings with one or two lines each.
+ */
+export function PickShelf({ src, alt, width, height, caption, phone = false, children }: PickShelfProps) {
+    return (
+        <div className="my-8 grid gap-8 rounded-2xl border border-border bg-orange-50 p-6 text-base dark:bg-orange-950/30 sm:p-8 md:grid-cols-2 md:items-center">
+            <div className="[&_h3]:!mb-1 [&_h3]:mt-6 [&_h3]:text-xl [&_h3:first-child]:mt-0 [&_p]:!my-0">{children}</div>
+            <figure className="not-prose order-first m-0 md:order-none">
+                <div
+                    className={cn(
+                        "overflow-hidden border border-border bg-card shadow-md",
+                        phone ? "mx-auto h-[25rem] w-full max-w-[17rem] rounded-t-[2rem] border-b-0" : "rounded-xl"
+                    )}
+                >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src={src}
+                        alt={alt}
+                        width={width}
+                        height={height}
+                        className={phone ? "h-auto w-full" : "h-72 w-full object-cover object-left-top"}
+                    />
+                </div>
+                <figcaption className="mt-3 text-center text-sm text-muted-foreground">{caption}</figcaption>
+            </figure>
+        </div>
+    );
+}

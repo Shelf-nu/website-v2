@@ -144,6 +144,23 @@ function CompetitorVsShelf({ competitor, slug }: { competitor: string; slug: str
     );
 }
 
+/** A real Shelf screen beside the title. A tall (phone) picture is cut off below its first items. */
+function ProductShot({ shot }: { shot: { src: string; alt: string; width: number; height: number } }) {
+    const isPhone = shot.height > shot.width;
+    return (
+        <div
+            className={
+                isPhone
+                    ? "h-[27rem] w-[19rem] overflow-hidden rounded-t-[2.25rem] border border-b-0 border-border bg-card shadow-lg"
+                    : "w-full overflow-hidden rounded-2xl border border-border bg-card shadow-lg"
+            }
+        >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} className="h-auto w-full" />
+        </div>
+    );
+}
+
 interface LayoutProps {
     frontmatter: Frontmatter;
     children: React.ReactNode;
@@ -177,7 +194,13 @@ export function AlternativeLayout({ frontmatter, children }: LayoutProps) {
                     title={frontmatter.title}
                     description={frontmatter.description}
                     heroTagline={`Shelf vs ${competitor}`}
-                    heroContent={<CompetitorVsShelf competitor={competitor} slug={competitorSlug} />}
+                    heroContent={
+                        frontmatter.heroImage ? (
+                            <ProductShot shot={frontmatter.heroImage} />
+                        ) : (
+                            <CompetitorVsShelf competitor={competitor} slug={competitorSlug} />
+                        )
+                    }
                 >
                     {/* CTA chrome (hero buttons, sidebar, mobile CTA) repeats on every comparison, so it stays out of the search index */}
                     <div data-pagefind-ignore className="flex flex-col sm:flex-row gap-4 mt-4">

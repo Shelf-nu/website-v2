@@ -1,6 +1,6 @@
 ---
 title: "Snipe-IT Alternative"
-description: "Compare Snipe-IT and Shelf to understand how each platform approaches asset management, equipment workflows, and organizational visibility."
+description: "Shelf is the open source Snipe-IT alternative for teams that share gear. See who has each item, what is booked next, and what has not come back."
 layout: "alternative"
 intent: "comparison"
 cluster: "alternatives"
@@ -24,6 +24,11 @@ personas:
 canonicalUrl: "/alternatives/snipe-it"
 date: "2026-01-01"
 updated: "2026-11-20"
+heroImage:
+  src: "/images/home/companion-booking.webp"
+  alt: "A booking in the Shelf Companion phone app: 14 items, 12 still checked out, with the dates and the person who has them"
+  width: 1000
+  height: 2100
 seo:
   title: "Open Source Snipe-IT Alternative — Bookings & Mobile App"
   description: "Shelf is an open source Snipe-IT alternative with equipment bookings, a native mobile app, and a modern UI. Cloud or self-hosted. Try free, no credit card."
@@ -32,36 +37,67 @@ seo:
 
 # Snipe-IT Alternative
 
-Snipe-IT is one of the most widely deployed open-source asset management platforms in the world, with over 13,000 GitHub stars and nearly 16 million assets tracked across thousands of organizations. Built in PHP and licensed under AGPL-3.0, it has been the default choice for IT departments that need a free, self-hostable asset registry with deep customization options. Snipe-IT excels at IT-centric record-keeping: serial numbers, purchase orders, depreciation schedules, software license tracking, and LDAP/SAML authentication. Teams exploring alternatives typically need faster day-to-day equipment workflows, simpler onboarding for non-technical users, and modern interfaces that work across all staff levels without administrator involvement.
+Shelf is open source asset management for equipment that moves: cameras, laptops, tools, and test gear that go out and have to come back. Reserve it, hand it out, and get it back complete, from a phone or a computer.
+
+Use Shelf in the cloud with no server to look after, or self-host it. The Team plan is $370 a year with unlimited users and unlimited assets, and you can bring your Snipe-IT data over with a CSV import.
+
+## Why Teams That Share Gear Pick Shelf
+
+<PickShelf
+  src="/images/home/companion-inventory.webp"
+  alt="The asset list in the Shelf Companion phone app: laptops, cameras and audio gear, each marked available, in custody or checked out"
+  width={1000}
+  height={2100}
+  caption="Shelf Companion: every item, and whether it is available or out."
+  phone
+>
+
+### Stop double bookings
+
+Reserve a camera for Monday, and Shelf refuses the next reservation for it on Monday.
+
+### Get the whole kit back
+
+Scan each item in as it returns. Shelf shows exactly what is still out and who has it.
+
+### Run the counter from a phone
+
+Shelf Companion is free on the [App Store and Google Play](/mobile-app). Snipe-IT's own app is still in beta.
+
+</PickShelf>
+
+<TryShelf location="alt_snipe_it_reasons">
+Bookings and the team features above are on the Team plan. Try it with your own gear for 7 days, no credit card.
+</TryShelf>
 
 ---
 
 ## Overview: Snipe-IT vs Shelf
 
-Snipe-IT approaches asset management as an IT inventory registry. It provides granular data fields, detailed audit logs, software license management, and enterprise authentication integrations. Self-hosting is free, and cloud-hosted plans start at $39.99/month (Basic) up to $249.99/month (Dedicated), with enterprise options reaching $7,500/year. The trade-off is complexity: self-hosted deployments require PHP/MySQL server administration, the interface shows its age compared to modern SaaS tools, and check-outs run through someone with checkout permission.
-
 Shelf approaches asset management as an operational workflow system. Instead of optimizing for the completeness of each asset record, Shelf optimizes for what happens when people interact with equipment: checking it out, booking it, transferring custody, and returning it. Shelf is also open source, so teams get the same self-hosting freedom with a modern, mobile-first interface that non-technical users can adopt without training.
+
+Snipe-IT approaches asset management as an IT inventory registry. It provides granular data fields, detailed audit logs, software license management, and enterprise authentication integrations. Self-hosting is free, and cloud-hosted plans start at $39.99/month (Basic) up to $249.99/month (Dedicated), with enterprise options reaching $7,500/year. The trade-off is complexity: self-hosted deployments require PHP/MySQL server administration, the interface shows its age compared to modern SaaS tools, and check-outs run through someone with checkout permission.
 
 ---
 
 ## Quick Comparison
 
-| Capability | Snipe-IT | Shelf |
+| Capability | Shelf | Snipe-IT |
 |---|---|---|
-| **Primary focus** | IT asset registry + license management | Equipment check-out, booking, custody |
-| **Open source** | Yes (AGPL-3.0, PHP/Laravel) | Yes (full codebase available) |
+| **Primary focus** | Equipment check-out, booking, custody | IT asset registry + license management |
+| **Open source** | Yes (full codebase available) | Yes (AGPL-3.0, PHP/Laravel) |
 | **Self-hosted pricing** | Free | Free |
-| **Cloud pricing** | From $39.99/month | Managed cloud available |
-| **Software license tracking** | Yes — seats, expiration, keys | No |
-| **Equipment booking** | Requests that staff fulfil by hand; no double-booking check in its documentation | Built in: Shelf refuses a second reservation for the same gear at the same time |
-| **Consumables / quantity tracking** | Separate Consumables, Accessories and Components types; consumables are one-way | [Per-asset quantity tracking](/features/consumables-tracking): Used-up or Returnable, units of measure, low-stock email + in-app alerts |
-| **Kit management** | A template for handing out standard items | The actual set of gear, with its own label. Book, check out and return a whole kit as one; scan items back in to see exactly what is still out |
-| **LDAP/SAML/SSO** | Yes — Active Directory, SAML 2.0 | SSO available |
-| **Mobile experience** | Web UI; mobile app still in beta | Native iOS & Android app (Shelf Companion) + mobile web |
-| **Audit trail** | Comprehensive activity logging | Full custody chain + activity log |
-| **Network asset discovery** | No — manual entry or CSV import | No — QR-first approach |
-| **Multi-team workspaces** | Single instance with role-based access | Separated workspaces per department |
-| **Unlimited users** | Yes | Yes, on Team |
+| **Cloud pricing** | Free for one person; Team $370 a year with unlimited users | From $39.99/month |
+| **Software license tracking** | No | Yes — seats, expiration, keys |
+| **Equipment booking** | Built in: Shelf refuses a second reservation for the same gear at the same time | Requests that staff fulfil by hand; no double-booking check in its documentation |
+| **Consumables / quantity tracking** | [Per-asset quantity tracking](/features/consumables-tracking): Used-up or Returnable, units of measure, low-stock email + in-app alerts | Separate Consumables, Accessories and Components types; consumables are one-way |
+| **Kit management** | The actual set of gear, with its own label. Book, check out and return a whole kit as one; scan items back in to see exactly what is still out | A template for handing out standard items |
+| **LDAP/SAML/SSO** | SSO available | Yes — Active Directory, SAML 2.0 |
+| **Mobile experience** | Native iOS & Android app (Shelf Companion) + mobile web | Web UI; mobile app still in beta |
+| **Audit trail** | Full custody chain + activity log | Comprehensive activity logging |
+| **Network asset discovery** | No — QR-first approach | No — manual entry or CSV import |
+| **Multi-team workspaces** | Separated workspaces per department | Single instance with role-based access |
+| **Unlimited users** | Yes, on Team | Yes |
 
 ---
 
@@ -173,18 +209,9 @@ Teams often choose Shelf over Snipe-IT when their daily operations center on equ
 
 ## When Snipe-IT May Be a Better Fit
 
-Snipe-IT is a respected, mature tool with genuine strengths that matter for certain use cases:
+Shelf leaves software license seats and depreciation to Snipe-IT.
 
-- **Deep IT asset registries**: Organizations that need granular hardware records with 50+ custom fields, depreciation schedules, purchase order tracking, and warranty management will find Snipe-IT's data model more comprehensive
-- **Software license management**: If tracking license seats, expiration dates, product keys, and software assignments is a primary concern, Snipe-IT handles this natively where Shelf does not
-- **LDAP/Active Directory integration**: Enterprises deeply embedded in Active Directory environments benefit from Snipe-IT's mature LDAP sync and SAML 2.0 integration for automated user provisioning
-- **Established PHP/Laravel expertise**: Organizations with existing PHP infrastructure and sysadmin resources can customize and extend Snipe-IT's codebase to fit highly specific IT workflows
-- **Static asset inventories**: When equipment is primarily cataloged and assigned to individuals long-term rather than frequently shared, checked out, and returned, a registry model is the right fit
-- **Budget constraints with in-house IT**: The free self-hosted version with an in-house team that can manage PHP/MySQL infrastructure remains one of the most cost-effective options available
-
-Both platforms are open source and both serve asset management, but they solve different problems within it. Snipe-IT is strongest as an IT asset registry with deep data fields and enterprise authentication. Shelf is strongest when equipment circulates between people and the daily reality is check-outs, bookings, and custody transfers.
-
-If your team spends more time tracking who has the gear than cataloging what the gear is, Shelf is likely the better fit.
+If your team spends more time tracking who has the gear than cataloging what the gear is, pick Shelf. It is open source too, it takes your Snipe-IT export, and everyone on the team can use it from day one.
 
 ---
 
