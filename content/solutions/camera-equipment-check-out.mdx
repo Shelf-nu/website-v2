@@ -62,31 +62,41 @@ Teams usually move to a check-out system when paper sign-out sheets and spreadsh
 
 ## How Camera Equipment Check-Out Works in Shelf
 
-### 1. Students book it
-
-A student signs in on a laptop or phone, picks the gear and the dates, and clicks **Request reservation**. The items are held for those dates. An individually tracked camera that is already booked can't be booked again for the same time, so two classes can't be promised the same one. See [Bookings](/features/bookings).
-
-<div className="md:flex md:items-start md:gap-10">
+<div className="my-8 grid gap-10 md:grid-cols-3 md:gap-6 lg:-mx-28 lg:gap-8">
 
 <div>
 
+<img src="/images/home/companion-booking.webp" alt="A student booking in the Shelf Companion app: dates, 14 items and who has them" width="1000" height="2100" loading="lazy" className="not-prose mb-2 mt-0 aspect-[4/3] w-full md:aspect-[4/5] rounded-2xl border border-border object-cover object-top shadow-md" />
+
+### 1. Students book it
+
+They pick the gear and the dates on a laptop or phone and click **Request reservation**. The items are held, and an individually tracked camera can't be promised to two classes at once. See [Bookings](/features/bookings).
+
+</div>
+
+<div>
+
+<img src="/images/home/companion-scan.webp" alt="The Shelf Companion scanner reading the QR label on an item" width="1000" height="2100" loading="lazy" className="not-prose mb-2 mt-0 aspect-[4/3] w-full md:aspect-[4/5] rounded-2xl border border-border object-cover object-[50%_40%] shadow-md" />
+
 ### 2. Staff scan it
 
-At pickup, someone at the desk opens the booking and scans the labels, with a phone or on the web. At return they scan again. With the **Base** role, students can request gear but can't check it out themselves, so nothing leaves without a member of staff. Borrowers you trust to serve themselves can have the **Self-service** role instead.
+The desk scans the labels at pickup and again at return, with a phone or on the web. With the **Base** role, students can't check gear out themselves. People you trust to do so get the **Self-service** role.
+
+</div>
+
+<div>
+
+<img src="/images/home/companion-inventory.webp" alt="The asset list in the Shelf Companion app: cameras, audio recorders and laptops, each marked available, in custody or checked out" width="1000" height="2100" loading="lazy" className="not-prose mb-2 mt-0 aspect-[4/3] w-full md:aspect-[4/5] rounded-2xl border border-border object-cover object-[50%_55%] shadow-md" />
+
+### 3. You know who has it
+
+Open any item to see who has it now and every booking it has been part of. When a lens comes back scratched, you can see who had it last. Shelf calls this [custody](/features/custody).
+
+</div>
+
+</div>
 
 Student workers can run the desk too. The **Manager** role handles everyone's bookings, check-outs and returns, and doesn't change your inventory unless you allow it. See [user roles](/knowledge-base/user-roles-and-their-permissions).
-
-### 3. You always know who has it
-
-Open any item to see who has it now and every booking it has been part of. When a lens comes back scratched, you can see who had it last. Shelf calls this [custody](/features/custody), and the record builds itself from every check-out and return.
-
-</div>
-
-<div className="not-prose mx-auto mt-8 w-56 shrink-0 md:mt-2 md:w-64">
-  <img src="/images/home/companion-booking.webp" alt="The Shelf Companion phone app showing a student booking: 14 items, 12 checked out, with buttons to scan or select items to check in" width="280" height="588" loading="lazy" className="h-auto w-full rounded-3xl border border-border shadow-lg" />
-</div>
-
-</div>
 
 ---
 
@@ -96,19 +106,82 @@ Open any item to see who has it now and every booking it has been part of. When 
 Shelf's platform checked all the boxes when it came to our needs.
 </PullQuote>
 
-- **Eastern Michigan University** catalogued its theatre props and scenery, so students can search and book them before they arrive on campus. [Read the story](/case-studies/eastern-michigan-university).
-- **Kansas City Art Institute** lends equipment to students from its Media Center. It moved from Cheqroom and kept its label printer and its way of working. [Read the story](/case-studies/kcai).
-- **Mountview**, a performing arts university in London, books pianos, drum kits and amplifiers at the start of each term and spots clashes with classes and rehearsals early. [Read the story](/case-studies/mountview).
+<div className="my-8 grid gap-5 text-base md:grid-cols-3 lg:-mx-28">
+
+<div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
+<div className="mb-4 flex h-14 items-center"><img src="/logos/eastern-michigan-university.webp" alt="" className="m-0 max-h-14 w-auto max-w-[160px] object-contain dark:rounded dark:bg-white dark:p-1" loading="lazy" /></div>
+
+**Eastern Michigan University**
+
+Students search and book theatre props and scenery before they arrive on campus.
+
+[Read the story](/case-studies/eastern-michigan-university)
+
+</div>
+
+<div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
+<div className="mb-4 flex h-14 items-center"><img src="/logos/kansas-city-art-institute.webp" alt="" className="m-0 max-h-14 w-auto max-w-[160px] object-contain dark:rounded dark:bg-white dark:p-1" loading="lazy" /></div>
+
+**Kansas City Art Institute**
+
+The Media Center moved from Cheqroom and kept its label printer and its way of working.
+
+[Read the story](/case-studies/kcai)
+
+</div>
+
+<div className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm">
+<div className="mb-4 flex h-14 items-center text-2xl font-semibold tracking-tight text-foreground">Mountview</div>
+
+This performing arts university in London spots clashes with classes and rehearsals early.
+
+[Read the story](/case-studies/mountview)
+
+</div>
+
+</div>
 
 ---
 
 ## Run the Room by Your Rules
 
-- **Approve requests first.** Switch on [booking approval](/knowledge-base/booking-approval) and a student's reservation shows **Pending approval** until an Owner, Administrator or Manager says yes, on the web or on the phone. The gear is held while they wait.
-- **Let Shelf chase late returns.** The borrower gets an email an hour before the gear is due, another when it is overdue, and one every day after that until it is returned or the booking is extended.
-- **Book and check out from a phone.** The free [Shelf Companion app](/mobile-app) for iPhone and Android handles requests, approvals, scanning, check-outs and returns.
-- **Keep to desk hours.** Set your [working hours](/knowledge-base/working-hours-set-operating-schedules-for-your-workspace) and holidays, and students can't plan a pickup or return while you're closed. You can also set a longest loan for student bookings.
-- **Take broken gear off the shelf.** Mark a camera [out of service](/knowledge-base/take-an-asset-out-of-service) with a reason, and nobody can book it or check it out until you put it back. Students can [report an issue](/knowledge-base/report-an-issue-with-an-asset) from the item's own page.
+<div className="my-8 grid gap-5 md:grid-cols-2 lg:-mx-28">
+
+<div className="rounded-2xl bg-muted/50 p-6 text-base [&_h3]:mt-0 [&_h3]:text-xl [&_p]:mb-0">
+
+### Approve requests first
+
+Switch on [booking approval](/knowledge-base/booking-approval) and a student's reservation waits as **Pending approval** until an Owner, Administrator or Manager says yes. The gear is held meanwhile.
+
+</div>
+
+<div className="rounded-2xl bg-muted/50 p-6 text-base [&_h3]:mt-0 [&_h3]:text-xl [&_p]:mb-0">
+
+### Let Shelf chase late returns
+
+The borrower gets an email an hour before the gear is due, another when it is overdue, and one every day after that until it is returned or the booking is extended.
+
+</div>
+
+<div className="rounded-2xl bg-muted/50 p-6 text-base [&_h3]:mt-0 [&_h3]:text-xl [&_p]:mb-0">
+
+### Keep to desk hours
+
+Set your [working hours](/knowledge-base/working-hours-set-operating-schedules-for-your-workspace) and holidays, and students can't plan a pickup or return while you're closed. You can also set a longest loan.
+
+</div>
+
+<div className="rounded-2xl bg-muted/50 p-6 text-base [&_h3]:mt-0 [&_h3]:text-xl [&_p]:mb-0">
+
+### Take broken gear off the shelf
+
+Mark a camera [out of service](/knowledge-base/take-an-asset-out-of-service) and nobody can book it or check it out until you put it back. Students can [report an issue](/knowledge-base/report-an-issue-with-an-asset) from the item's page.
+
+</div>
+
+</div>
+
+At the desk, a phone is enough: the free [Shelf Companion app](/mobile-app) for iPhone and Android handles requests, approvals, scanning, check-outs and returns.
 
 ---
 
