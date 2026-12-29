@@ -54,7 +54,7 @@ A team of **10 people tracking 500 items**, priced per year at each vendor's pub
 | Tool | Plan that fits | Cost per year | How we got the number |
 |---|---|---|---|
 | **Shelf** | Team | **$370** | Yearly plan, unlimited users and assets ($67 × 12 = $804 if you pay monthly). Bookings, kits and reports included. |
-| Snipe-IT | Basic Hosting | $399.99 | Published yearly price, unlimited users and assets. Dated requests, no booking system listed. Free if you run your own server. |
+| Snipe-IT | Basic Hosting | $399.99 | Published yearly price, unlimited users and assets. Requests only, no booking system listed. Free if you run your own server. |
 | EZO | Essential, 500 items | $976.92 | $81.41 a month billed yearly × 12. Unlimited users (fair use). Kits start on Advanced: $117.11 × 12 = $1,405.32. |
 | Reftab | Hardware Asset Management | $1,500 | $125 a month × 12. Unlimited users. The pricing page doesn't say how many assets $125 covers, so confirm 500 fits. |
 | Cheqroom | Core, 3 admins | $6,624 | $184 per admin a month × 3 admins × 12, billed annually. Every plan starts at 3 admins; other users are free. Core has 1 location and no reports. |
@@ -273,7 +273,7 @@ Prices and features were checked on each vendor's own website and pricing page o
 **What it is:** An open-source IT asset management platform built for sysadmins. Snipe-IT tracks the full lifecycle of IT hardware — procurement, assignment, depreciation, and disposal — and has a large community (15,000+ GitHub stars).
 
 **Where Shelf is better than Snipe-IT:**
-- **Bookings** — Snipe-IT users can request an item for specific dates, and staff fulfil the request with a check-out. Its documentation describes no double-booking check, and its own README points to a third-party add-on for reservations. In Shelf, an item that is already booked can't be reserved for the same time.
+- **Bookings** — In Shelf, once gear is booked, nobody else can reserve it for that time. Snipe-IT takes dated requests that staff fulfil by hand, its documentation describes no double-booking check, and its own README points to a third-party add-on for reservations.
 - **A finished mobile app** — Snipe-IT's official app is in beta (TestFlight on iOS, Google Play on Android). Shelf Companion is live on the App Store and Google Play.
 - **Hosted price** — Snipe-IT's Basic Hosting is $399.99 a year; Shelf's Team plan is $370 a year and includes bookings.
 - **No server needed** — Snipe-IT's free version runs on your own web server. Shelf's free plan runs in the cloud, and you can still self-host if you want to.
@@ -365,7 +365,7 @@ Your priorities: tight budget, many users (students + staff), equipment booking 
 <SummaryBox title="Best Fit for Education">
 
 - **Best overall:** Shelf — unlimited users on one flat price, QR-first workflows students adopt immediately, booking with conflict prevention, VPAT/508 compliance docs, [education-specific content](/industries/education)
-- **If you need IT device lifecycle and depreciation (Chromebooks, laptops):** Snipe-IT — free self-hosted, LDAP integration, depreciation tracking. Requests can carry dates, but its documentation describes no double-booking check, so pair it with Shelf if students also borrow gear.
+- **If you need IT device lifecycle and depreciation (Chromebooks, laptops):** Snipe-IT — free self-hosted, LDAP integration, depreciation tracking. No booking system listed, only requests, so pair it with Shelf if students also borrow gear.
 - **If you want a per-admin AV tool and have the budget:** Cheqroom — from $6,624 a year for the 3-admin minimum.
 
 </SummaryBox>
@@ -378,7 +378,7 @@ Your priorities: booking shared gear (cameras, audio, lighting), kit management 
 
 - **Best overall:** Shelf — booking with conflict checks, kits on every plan, custody tracking, and a free iOS + Android app, for $370 a year with unlimited users.
 - **If you need RFID or room booking add-ons:** Cheqroom — per-admin pricing, 3-admin minimum.
-- **Avoid:** Sortly (no booking listed), Snipe-IT (dated requests, but no double-booking check in its documentation)
+- **Avoid:** Sortly (no booking listed), Snipe-IT (requests only, no booking system listed)
 - **If you also need work orders:** EZO — reservations plus a CMMS add-on
 
 </SummaryBox>
@@ -443,7 +443,7 @@ For checkout, booking, kits and custody across a team of any size, we think Shel
 
 Before you trial anything, answer four questions:
 
-1. **Do you need booking/reservations?** If yes, your options are Shelf, Cheqroom, EZO, Asset Panda, or Reftab. Sortly doesn't list it, and Snipe-IT takes dated requests but points to a third-party add-on for reservations. Of those five, Shelf is the only one with a published price under $400 a year for a team of 10.
+1. **Do you need booking/reservations?** If yes, your options are Shelf, Cheqroom, EZO, Asset Panda, or Reftab. Sortly doesn't list it, and Snipe-IT's own README points to a third-party add-on for it. Of those five, Shelf is the only one with a published price under $400 a year for a team of 10.
 2. **How many people need access?** If it's more than 10, user caps (Sortly tops out at 8 users before Enterprise) and per-admin pricing (Cheqroom at $184+ per admin, 3-admin minimum) add up fast. Flat pricing (Shelf), unlimited users (Reftab, EZO), and free self-hosting (Shelf, Snipe-IT) don't penalize team size.
 3. **How much time do you have to set this up?** Shelf, Sortly, Reftab, EZO and Cheqroom let you start a free plan or trial on your own today. Asset Panda's team sets up your trial with you after a call, and Snipe-IT's free version needs your own server. If you need to be tracking equipment by Friday, start with the tools you can sign up for today.
 4. **What's your technical capacity?** If you have someone who can manage a server, Shelf and Snipe-IT can both be self-hosted. If you want zero setup, use a cloud-hosted plan (Shelf, Cheqroom, Sortly, EZO, Reftab).
@@ -460,7 +460,7 @@ For teams that share and check out gear — schools and universities, media and 
 
 ### Which equipment management software is cheapest for a team of 10?
 
-At published prices for 10 people and 500 items, Shelf is cheapest at $370 a year on the Team plan. Snipe-IT's hosted Basic plan is $399.99 a year and takes dated requests, but lists no booking system. EZO Essential is $976.92, Reftab's Hardware plan is $1,500, and Cheqroom Core is $6,624 because of its 3-admin minimum. Sortly (10 users is over its 8-user cap) and Asset Panda are quote only. Self-hosting Shelf or Snipe-IT costs nothing in licence fees.
+At published prices for 10 people and 500 items, Shelf is cheapest at $370 a year on the Team plan. Snipe-IT's hosted Basic plan is $399.99 a year and lists no booking system. EZO Essential is $976.92, Reftab's Hardware plan is $1,500, and Cheqroom Core is $6,624 because of its 3-admin minimum. Sortly (10 users is over its 8-user cap) and Asset Panda are quote only. Self-hosting Shelf or Snipe-IT costs nothing in licence fees.
 
 ### What is equipment management software?
 
