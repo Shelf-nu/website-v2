@@ -153,7 +153,7 @@ export default function ToolsIndexPage() {
                                                 href={tool.href}
                                                 className="inline-flex items-center text-sm font-semibold text-orange-600 hover:text-orange-700 gap-2 mt-auto before:absolute before:inset-0"
                                             >
-                                                Open Tool <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                                {tool.href.startsWith("/tools/") ? "Open Tool" : "Get the sheet"} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                                             </Link>
                                         </div>
                                     ))}

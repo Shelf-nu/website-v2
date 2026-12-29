@@ -106,13 +106,13 @@ export function buildAgreement(a: Answers): Block[] {
     const late = {
         warn: "The first time I am late I get a written warning. The second time I can't borrow for one week. After that, I can't borrow for one month.",
         pause: "For every day I am late, I can't borrow for one week.",
-        fee: `A late return costs ${fee} for each day. I can't borrow again until it is paid.`,
+        fee: `A late return costs ${fee} for each day, until I return it or it is treated as lost. I can't borrow again until it is paid.`,
     }[a.late];
 
     const damage = {
         case: `${cap(room)} decides case by case whether I pay for the repair or replacement, and explains why.`,
-        careless: `If it happened because I was careless or broke these rules, ${payer} will pay for the repair or replacement. Normal wear, and accidents I could not have prevented, are not charged.`,
-        all: `Whatever the cause, ${payer} will pay for the repair or, if it can't be repaired, the replacement. Normal wear is not charged.`,
+        careless: `If it happened because I was careless or broke these rules, ${payer} will pay for the repair or replacement. Normal wear, and accidents I could not have prevented, are not charged. If I don't bring it back, ${payer} will pay for the replacement.`,
+        all: `Whatever the cause, ${payer} will pay for the repair, or for the replacement if it is lost or can't be repaired. Normal wear is not charged.`,
     }[a.damage];
 
     const place = {
@@ -145,13 +145,13 @@ export function buildAgreement(a: Answers): Block[] {
             head: "Taking care of it",
             body: [
                 place,
-                "I will not leave it unattended or overnight in a vehicle.",
+                a.place === "site" ? "I will not leave it unattended." : "I will not leave it unattended or overnight in a vehicle.",
                 ...a.gear.map((g) => CARE[g]),
             ].join(" "),
         },
         {
             head: "Damage, loss and theft",
-            body: `I will report it as soon as I notice, and never later than the next day. I will not try to repair it myself. If it is stolen, I will report it to the police and pass on the report number. ${damage}`,
+            body: `I will report it as soon as I notice, and the same day at the latest. I will not try to repair it myself. If it is stolen, I will report it to the police and pass on the report number. ${damage}`,
         },
         {
             head: "If I disagree",
@@ -164,7 +164,7 @@ export function buildAgreement(a: Answers): Block[] {
             ? "Bring it back by the end of the term."
             : `Keep it for up to ${LENGTH_TEXT[a.length]}.`,
         {
-            no: "No extensions. Someone else is waiting.",
+            no: "No extensions. Bring it back on time.",
             once: "Need longer? Ask before it is due. One extension, if nobody is waiting.",
             ask: "Need longer? Ask before it is due.",
         }[a.renew],

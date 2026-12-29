@@ -73,7 +73,7 @@ const ROOMS = [
 const IN_SHELF: ReactNode[] = [
     <>Holds a request until you approve it. See <Link href="/knowledge-base/booking-approval" className={link}>booking approval</Link>.</>,
     <>Limits how long a booking may be, how far ahead it must be made, and <Link href="/knowledge-base/working-hours-set-operating-schedules-for-your-workspace" className={link}>the hours you&apos;re open</Link>.</>,
-    <>Emails the borrower before the return time, when it passes, and every day after that until it&apos;s back.</>,
+    <>Emails borrowers who have a Shelf login before the return time, when it passes, and every day after that until it&apos;s back.</>,
     <>Keeps the history of every loan, so you can see who had it last.</>,
 ];
 
@@ -115,6 +115,7 @@ export default function EquipmentLoanAgreementPage() {
                             <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
                                 Pick your rules and watch the agreement change. Then edit it in Word or print it, with a one-page rules sheet for the wall. Free, no sign-up.
                             </p>
+                            <a href="#agreement" className={`mt-4 inline-block text-sm font-medium lg:hidden ${link}`}>Skip to the agreement</a>
                         </div>
                     </Container>
                 </section>

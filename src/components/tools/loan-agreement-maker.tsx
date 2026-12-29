@@ -232,7 +232,7 @@ export function LoanAgreementMaker() {
                 </Group>
             </div>
 
-            <div className="lg:sticky lg:top-24 lg:col-span-7">
+            <div id="agreement" className="scroll-mt-28 lg:sticky lg:top-24 lg:col-span-7">
                 <div className="mb-4 flex flex-wrap items-center gap-3">
                     <Button type="button" onClick={downloadWord} className="gap-2 bg-orange-600 text-white hover:bg-orange-700">
                         <FileText className="h-4 w-4" /> Download for Word
