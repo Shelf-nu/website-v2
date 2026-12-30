@@ -65,11 +65,11 @@ export function PartialReturn() {
                                     className={cn(
                                         "shrink-0 rounded-full px-2.5 py-1 text-xs font-medium",
                                         back
-                                            ? "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300"
+                                            ? "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300"
                                             : "bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
                                     )}
                                 >
-                                    {back ? "Returned" : "Checked out"}
+                                    {back ? "Already checked in" : "Checked out"}
                                 </span>
                             </div>
                         ))}
@@ -96,16 +96,16 @@ export function ScanOutScene() {
             <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
                 <ScanLine className="h-4 w-4" /> Scan to check out
             </p>
-            <p className="mt-4 text-xs text-muted-foreground">Scanned this session</p>
+            <p className="mt-2 text-xs text-muted-foreground">Scanned this session</p>
             {["Camera 3", "Tripod 5"].map((name) => (
                 <p key={name} className="mt-2 flex items-center justify-between rounded-lg border border-border px-3 py-2 text-sm font-semibold text-foreground">
                     {name}
                     <Check className="h-4 w-4 text-green-700 dark:text-green-300" />
                 </p>
             ))}
-            <p className="mt-4 flex justify-between text-xs text-muted-foreground"><span>Pending</span><span>3</span></p>
+            <p className="mt-2 flex justify-between text-xs text-muted-foreground"><span>Pending</span><span>3</span></p>
             <p className="mt-2 rounded-lg border border-dashed border-border px-3 py-2 text-sm text-muted-foreground">Wireless mic 2, Lens 24-70 mm, Light panel 1</p>
-            <span className="mt-4 block rounded-md bg-orange-700 px-3 py-2 text-center text-sm font-semibold text-white">Check out assets</span>
+            <span className="mt-2 block rounded-md bg-orange-700 px-3 py-2 text-center text-sm font-semibold text-white">Check out assets</span>
         </Frame>
     );
 }
