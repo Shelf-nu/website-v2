@@ -6,8 +6,9 @@ import { Container } from "@/components/ui/container";
 import { CTA } from "@/components/sections/cta";
 import { ApprovalQueue } from "@/components/mdx/approval-queue";
 import { ReminderTrail } from "@/components/mdx/late-returns";
+import { PartialReturn } from "@/components/mdx/partial-returns";
 
-const heroScenes = { "approval-queue": <ApprovalQueue />, "reminder-trail": <ReminderTrail /> };
+const heroScenes = { "approval-queue": <ApprovalQueue />, "reminder-trail": <ReminderTrail />, "partial-return": <PartialReturn /> };
 
 interface LayoutProps {
     frontmatter: Frontmatter;
