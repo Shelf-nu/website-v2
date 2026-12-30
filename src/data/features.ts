@@ -1,4 +1,4 @@
-import { LucideIcon, Box, Boxes, Users, Layers, BarChart2, BarChart3, RefreshCw, CheckSquare, MapPin, CalendarDays, Search, FileText, ClipboardCheck, KeyRound, UserCheck, Wrench } from "lucide-react";
+import { LucideIcon, Box, Boxes, Users, Layers, BarChart2, BarChart3, RefreshCw, CheckSquare, MapPin, CalendarDays, Search, FileText, ClipboardCheck, KeyRound, AlarmClock, UserCheck, Wrench } from "lucide-react";
 
 export const featureIcons: Record<string, LucideIcon> = {
     "workspaces": Box,
@@ -15,6 +15,7 @@ export const featureIcons: Record<string, LucideIcon> = {
     "audits": ClipboardCheck,
     "reports": BarChart3,
     "sso": KeyRound,
+    "late-returns": AlarmClock,
     "roles-and-approvals": UserCheck,
     "broken-equipment": Wrench,
 };
