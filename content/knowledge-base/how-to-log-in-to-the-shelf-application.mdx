@@ -3,7 +3,7 @@ title: "How to Log in to the Shelf Application"
 description: "Instructions on how to log in to your Shelf account using your username and password, a One Time Password (OTP), or single sign-on (SSO)."
 category: "Getting Started"
 date: "2024-06-01"
-updated: "2026-11-10"
+updated: "2026-12-30"
 layout: "knowledge-base"
 ---
 
@@ -37,6 +37,10 @@ Sometimes mail clients open links in your inbox folder, effectively breaking som
 
 The code page reads *If (your address) can sign in with a code, we have sent one to it*, and **Send again** says *If this address can receive a code, a new one is on its way*. It does not promise a code because some addresses are sent none: an account on a domain that must sign in with SSO gets no code, and uses **Login with SSO** instead (see below). If no code arrives, check the spelling of the address first, then see [Troubleshooting: Invite Not Received](/knowledge-base/troubleshooting-invite-not-received) for the delivery checks.
 
+## If You Use Two-Factor Authentication
+
+After your password or one-time code, Shelf asks for the 6-digit code from your authenticator app. Enter it and click **Verify**. Lost your phone? Click **Use a backup code instead**. How to turn it on, and what a backup code does, is in [Two-Factor Authentication](/knowledge-base/two-factor-authentication).
+
 ## Log in via SSO (Single Sign-On)
 
 If your organization uses single sign-on, click **Login with SSO** at the bottom of the login page, enter your company domain and sign in with your identity provider. Opened it by mistake? **Back to login** under the form returns to the email and password page, which matters when Shelf is installed as an app and has no browser back button. Setting it up is described in the [SSO guide](/knowledge-base/sso-with-google-workspace).
@@ -52,6 +56,7 @@ These reminders depend only on the domain, never on whether a particular account
 ## Related Articles
 
 - [SSO with Google Workspace (and other SAML providers)](/knowledge-base/sso-with-google-workspace)
+- [Two-factor authentication](/knowledge-base/two-factor-authentication)
 - [How to reset your password](/knowledge-base/how-to-reset-your-password-in-shelf)
 - [Onboarding your team members](/knowledge-base/onboarding-your-team-members)
 - [Adding New Assets](/knowledge-base/adding-new-assets)

@@ -370,6 +370,27 @@ export const pricingFeatures: PricingFeature[] = [
             custom: "included",
         },
     },
+    {
+        // Per user and ungated: the Security tab checks userData permission
+        // only, no tier (account-details.security.tsx, shelf.nu #3608)
+        id: "two-factor-authentication",
+        category: "Team Collaboration",
+        name: "Two-Factor Authentication",
+        description:
+            "Optional second sign-in step with an authenticator app, for accounts that do not use SSO",
+        availability: {
+            free: "included",
+            plus: "included",
+            team: "included",
+            enterprise: "included",
+        },
+        internalAvailability: {
+            free: "included",
+            tier_1: "included",
+            tier_2: "included",
+            custom: "included",
+        },
+    },
 
     {
         // Gated by TierLimit.canUsePushNotifications, checked on the

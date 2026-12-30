@@ -64,6 +64,7 @@ const ARTICLES = {
   "homepage-refresh": "articles/homepage-refresh.mjs",
   "homepage-refresh-picks": "articles/homepage-refresh-picks.mjs",
   "scanner-mode-on-a-phone": "articles/scanner-mode-on-a-phone.mjs",
+  "two-factor-authentication": "articles/two-factor-authentication.mjs",
 };
 
 const slug = process.argv[2];
