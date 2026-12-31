@@ -3,7 +3,7 @@ title: "Duplicating Assets in Shelf"
 description: "Shelf's duplicate feature enables rapid creation of multiple copies from an existing asset. This guide explains proper usage and important considerations regarding custom fields and unique identifiers."
 category: "Assets"
 date: "2024-06-01"
-updated: "2026-10-05"
+updated: "2026-12-31"
 layout: "knowledge-base"
 ---
 
@@ -36,6 +36,8 @@ Every copy keeps the original's description, category, tags, value, custom field
 A copy of a [quantity-tracked asset](/knowledge-base/quantity-tracked-assets-and-consumables) is quantity-tracked too. It keeps the same quantity, unit of measure, behaviour (one-way or two-way) and low-stock threshold. It starts **unplaced**, because the original's units may be spread over several locations, so the copy's asset page shows how many units are unplaced and offers **Place them**.
 
 A quantity-tracked asset with no units in stock cannot be copied. The duplicate dialog says **No units to copy** and keeps **Duplicate** switched off. Add stock with **Adjust quantity** first, then duplicate it.
+
+Duplicating does not lower the original's stock. To give units you already count their own records and QR codes, use [Create assets from stock](/knowledge-base/quantity-tracked-assets-and-consumables#turning-stock-into-individual-assets) instead: it lowers the stock by the number of assets it makes.
 
 ### If a Copy Fails
 
