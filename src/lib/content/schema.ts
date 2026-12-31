@@ -61,7 +61,7 @@ export interface Frontmatter {
     /** A real product screenshot shown under the hero buttons, above the logo strip. */
     heroImage?: { src: string; alt: string; width: number; height: number };
     /** A drawn app moment beside the headline (see shared/hero-scenes.tsx). */
-    heroScene?: "approval-queue" | "reminder-trail" | "partial-return" | "school-loans";
+    heroScene?: "approval-queue" | "reminder-trail" | "partial-return" | "signed-handover" | "school-loans";
     /** A small text link under heroImage, e.g. a free download. */
     heroImageLink?: { label: string; href: string };
     problemStatements?: string[];
