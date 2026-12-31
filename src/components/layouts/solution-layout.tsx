@@ -1,5 +1,6 @@
 import { Frontmatter } from "@/lib/content/schema";
 import { HeroWithSocialProof } from "./shared/hero-with-social-proof";
+import { heroScenes } from "./shared/hero-scenes";
 
 import { Container } from "@/components/ui/container";
 import { CTA } from "@/components/sections/cta";
@@ -41,13 +42,14 @@ export function SolutionLayout({ frontmatter, children }: LayoutProps) {
         <>
             <div className="flex min-h-screen flex-col">
                 <HeroWithSocialProof
-                    title={frontmatter.title}
+                    title={frontmatter.heroTitle || frontmatter.title}
                     description={frontmatter.description}
                     tagline={frontmatter.heroTagline || "Solution"}
                     ctas={frontmatter.heroCtas}
                     note={frontmatter.heroNote}
                     image={frontmatter.heroImage}
                     imageLink={frontmatter.heroImageLink}
+                    visual={frontmatter.heroScene && heroScenes[frontmatter.heroScene]}
                 />
 
                 {frontmatter.problemStatements && (

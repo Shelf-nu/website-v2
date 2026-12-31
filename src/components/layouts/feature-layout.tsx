@@ -4,6 +4,7 @@ import { RelatedContent } from "./shared/related-content";
 
 import { Container } from "@/components/ui/container";
 import { CTA } from "@/components/sections/cta";
+import { heroScenes } from "./shared/hero-scenes";
 
 interface LayoutProps {
     frontmatter: Frontmatter;
@@ -18,6 +19,7 @@ export function FeatureLayout({ frontmatter, children }: LayoutProps) {
                     title={frontmatter.title}
                     description={frontmatter.description}
                     tagline="Feature"
+                    visual={frontmatter.heroScene && heroScenes[frontmatter.heroScene]}
                 />
 
                 <main className="flex-1">

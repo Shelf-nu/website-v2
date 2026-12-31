@@ -34,7 +34,7 @@ Sortly is a cloud-based inventory management app founded in San Francisco in 201
 
 Sortly offers five tiers: Free (100 items, 1 user), Advanced ($49/month, 2 users), Ultra ($149/month, 5 users), Premium ($299/month, 8 users), and Enterprise (custom pricing, 12+ users). Those are the monthly-billing prices; yearly billing shows $24, $74 and $149 a month, but that is a first-year introductory price for new customers, and from year two yearly plans renew at 20% off the monthly rate, per Sortly's pricing-page footnote and help center (checked on 5 October 2026; full breakdown in [Sortly pricing explained](/blog/sortly-pricing)). Each tier caps the number of items you can track, and key features like role permissions and QuickBooks integration are locked to the Premium tier and above.
 
-Shelf focuses on what happens when equipment moves between people. Instead of organizing items into photo folders, Shelf tracks custody chains, reservations, and kit completeness. Every interaction—check-out, return, location update—happens through a QR scan on any smartphone. Shelf is also open source, with no cap on the number of assets you can track on any plan, and unlimited users on the Team plan at a flat rate rather than per seat.
+Shelf focuses on what happens when equipment moves between people. Instead of organizing items into photo folders, Shelf tracks custody chains, reservations, and kit contents. Every interaction—check-out, return, location update—happens through a QR scan on any smartphone. Shelf is also open source, with no cap on the number of assets you can track on any plan, and unlimited users on the Team plan at a flat rate rather than per seat.
 
 ---
 
@@ -48,7 +48,7 @@ Shelf focuses on what happens when equipment moves between people. Instead of or
 | **Item/entry limits** | 100–10,000+ depending on tier | No item caps |
 | **Equipment booking** | Not available | Built-in with conflict prevention |
 | **Custody tracking** | Item check-in/check-out from the Advanced plan up | Full custody chain with history |
-| **Kit management** | No kit grouping | Kit-aware booking and return verification |
+| **Kit management** | No kit grouping | Book, check out and return a whole kit as one; scan items back in to see exactly what is still out |
 | **Consumables / quantity tracking** | Photo-and-count inventory with low-stock and expiration alerts | [Track consumables by quantity](/features/consumables-tracking) with units of measure, min-quantity alerts, and Used-up/Returnable types — on every plan |
 | **Integrations** | Slack, Microsoft Teams, Amazon Business (Ultra+); QuickBooks Online (Premium+); API, webhooks, SSO (Enterprise) | Open source codebase; CSV import/export |
 | **Open source** | No — proprietary SaaS | Yes — full codebase available |
@@ -100,9 +100,9 @@ See: [Bookings](/features/bookings)
 
 ### 4. Kit Tracking and Component Verification
 
-Sortly tracks items individually. If you manage a drone kit with a controller, three batteries, a carrying case, and spare propellers, those are separate entries in separate folders. There is no way to group them as a single bookable unit or verify that all components return together.
+Sortly tracks items individually. If you manage a drone kit with a controller, three batteries, a carrying case, and spare propellers, those are separate entries in separate folders. There is no way to group them as a single bookable unit.
 
-Shelf groups related equipment into kits. Book the drone kit, and every component is reserved together. Return it, and Shelf flags any missing pieces before the next person picks it up. This prevents the gradual loss of accessories that plagues shared equipment pools—the missing battery charger, the absent lens cap, the cable that never came back.
+Shelf groups related equipment into kits. Book the drone kit, and every component is reserved together. Spot the missing battery on return, not on the next flight: scan each item back in, and Shelf shows exactly what is still out and who has it. This prevents the gradual loss of accessories that plagues shared equipment pools—the missing battery charger, the absent lens cap, the cable that never came back.
 
 See: [Kits](/features/kits)
 

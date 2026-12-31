@@ -1,0 +1,123 @@
+---
+title: "Roles and Approvals"
+description: "Decide who may book your equipment, who says yes, and who hands it out. Give every borrower an account without letting them change your inventory."
+layout: "feature"
+heroScene: "approval-queue"
+intent: "commercial"
+cluster: "product-feature"
+personas:
+  - "operations"
+  - "education"
+  - "it"
+canonicalUrl: "/features/roles-and-approvals"
+date: "2026-12-29"
+updated: "2026-12-29"
+seo:
+  title: "Equipment Booking Approval and User Roles"
+  description: "Let people request equipment, approve it before it goes out, and give counter staff the access they need. Four ways to set it up, with the role for each."
+---
+
+Lending equipment comes down to three questions: who may book it, who says yes, and who hands it over. In Shelf you answer them with two settings: the role you give each person, and whether that role's bookings need approval.
+
+## Pick the Setup That Fits Your Room
+
+<RoomSetups />
+
+"Your staff" means anyone with the Manager or Administrator role. A manager runs the counter, but can't add or edit items unless the owner allows it.
+
+You can mix them. Give students the Base role with approval on, and give teaching assistants the Self-service role with approval off. Both borrow from the same shelves.
+
+## From Request to Hand-Over
+
+This is "Ask, then collect", with approval on.
+
+<StepRow>
+
+<Step>
+
+<RequestScene item="Laptop 12" detail="With charger and sleeve" booking="Field trip" from="9 March" to="12 March" />
+
+### 1. They ask
+
+The borrower picks the items and the dates, and clicks **Request reservation**. The items are held for those dates while the request waits.
+
+</Step>
+
+<Step>
+
+<ApproveScene item="Laptop 12" detail="With charger and sleeve" booking="Field trip" from="9 March" to="12 March" borrower="Maya Chen" />
+
+### 2. You approve
+
+Open the request and click **Approve**, on the web or in the [Shelf Companion app](/mobile-app). Not right yet? Send it back from the web app with a reason, and the borrower gets it by email.
+
+</Step>
+
+<Step>
+
+<ScanScene item="Laptop 12" detail="With charger and sleeve" />
+
+### 3. You hand it out
+
+Nothing leaves before the yes: until a request is approved, nobody can check it out, staff included. After that, scan the label, click **Check out**, and it's on their name.
+
+</Step>
+
+</StepRow>
+
+<SceneNote />
+
+The sidebar shows how many requests are waiting, and Shelf emails the borrower when you approve. Bookings made by the owner, an administrator or a manager never wait.
+
+## Who Can Do What
+
+<CardGrid columns={2}>
+
+<RuleCard>
+
+### Base: people who borrow
+
+They see the gear that can be booked and reserve it for themselves. They can't check anything out, so your staff hand it over and take it back.
+
+</RuleCard>
+
+<RuleCard>
+
+### Self-service: people you trust
+
+They book for themselves, check their own gear out, and check it back in. They can't touch other people's bookings or change your inventory.
+
+</RuleCard>
+
+<RuleCard>
+
+### Manager: the person at the counter
+
+They approve requests, and check gear out and in for everyone. Inventory stays read-only unless the owner lets managers add and edit items. Settings and billing stay out of reach, and they can't invite users or change roles.
+
+</RuleCard>
+
+<RuleCard>
+
+### Administrator: the person in charge
+
+They run the inventory, the people, the settings and the reports. Above them is one owner, who also holds the subscription.
+
+</RuleCard>
+
+</CardGrid>
+
+The Manager role suits student workers, lab technicians and warehouse leads: they can run the counter, and by default they can't add, edit or delete items. For every permission, see the [full table of roles](/knowledge-base/user-roles-and-their-permissions).
+
+## Good to Know
+
+- **Price.** Bookings, approval and all roles are part of the Team plan, one flat price per workspace with unlimited users. Try it free for 7 days, no credit card. See [pricing](/pricing).
+- **Approval is set per role, not per item.** You can't ask for approval on cameras only, or send one teacher's students to that teacher. A department that wants its own approvers can have its own [workspace](/features/workspaces), with its own subscription.
+- **Roles are fixed.** You choose from the roles above and can't build your own.
+- **What borrowers see is up to you.** Base and Self-service users see only their own bookings until you choose to show them everyone's.
+
+## Related
+
+- [Bookings](/features/bookings): reserve gear without double bookings.
+- [How booking approval works](/knowledge-base/booking-approval): switch it on, approve, or send a request back.
+- [Camera equipment check-out](/solutions/camera-equipment-check-out): the same idea in a camera room.

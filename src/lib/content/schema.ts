@@ -49,6 +49,8 @@ export interface Frontmatter {
 
     // Solutions
     heroTagline?: string;
+    /** Headline on the page itself, when `title` must stay short for cards and breadcrumbs. */
+    heroTitle?: string;
     /** Per-page hero buttons. Omit to keep the default Get Started / Request a demo pair. */
     heroCtas?: {
         primary: { label: string; href: string };
@@ -58,6 +60,8 @@ export interface Frontmatter {
     heroNote?: string;
     /** A real product screenshot shown under the hero buttons, above the logo strip. */
     heroImage?: { src: string; alt: string; width: number; height: number };
+    /** A drawn app moment beside the headline (see shared/hero-scenes.tsx). */
+    heroScene?: "approval-queue" | "reminder-trail" | "partial-return" | "school-loans";
     /** A small text link under heroImage, e.g. a free download. */
     heroImageLink?: { label: string; href: string };
     problemStatements?: string[];

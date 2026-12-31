@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 // Map common paths to nicer labels
 const LABEL_MAP: Record<string, string> = {
+    "roles-and-approvals": "Roles and Approvals",
     "features": "Features",
     "solutions": "Solutions",
     "case-studies": "Case Studies",

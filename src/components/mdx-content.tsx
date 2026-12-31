@@ -12,11 +12,17 @@ import { SummaryBox } from "@/components/mdx/summary-box";
 import { HeadingAnchor } from "@/components/mdx/heading-anchor";
 import { ComparisonTable } from "@/components/mdx/comparison-table";
 import { RolePicker } from "@/components/mdx/role-picker";
+import { IssueFlow } from "@/components/mdx/issue-flow";
 import { CodeBlock } from "@/components/mdx/code-block";
 import { TrackingMethodQuiz } from "@/components/mdx/tracking-method-quiz";
 import { TrackingDecisionChart } from "@/components/mdx/tracking-decision-chart";
 import { AiImportPrompt } from "@/components/mdx/ai-import-prompt";
 import { TryShelf } from "@/components/mdx/try-shelf";
+import { StepRow, Step, CardGrid, StoryCard, RuleCard, PickShelf } from "@/components/mdx/solution-blocks";
+import { MoreTimeScene, NeededNextScene, OverdueListScene } from "@/components/mdx/late-returns";
+import { ReceiptScene, ScanOutScene, ScanRuleScene, WrongItemScene } from "@/components/mdx/partial-returns";
+import { RoomSetups } from "@/components/mdx/room-setups";
+import { ApproveScene, HolderScene, LabelScene, RequestScene, ReturnScene, SceneNote, ScanScene } from "@/components/mdx/step-scenes";
 import { DownloadLink } from "@/components/analytics/download-link";
 import { isTemplateFile } from "@/lib/template-files";
 import type { ComponentPropsWithoutRef, JSX } from "react";
@@ -164,11 +170,33 @@ const components = {
     SummaryBox,
     ComparisonTable,
     RolePicker,
+    IssueFlow,
     InlineVideo,
     TrackingMethodQuiz,
     TrackingDecisionChart,
     AiImportPrompt,
     TryShelf,
+    StepRow,
+    RequestScene,
+    ApproveScene,
+    MoreTimeScene,
+    NeededNextScene,
+    OverdueListScene,
+    ReceiptScene,
+    ScanOutScene,
+    ScanRuleScene,
+    WrongItemScene,
+    RoomSetups,
+    ScanScene,
+    LabelScene,
+    ReturnScene,
+    HolderScene,
+    SceneNote,
+    Step,
+    CardGrid,
+    StoryCard,
+    RuleCard,
+    PickShelf,
 };
 
 /**
