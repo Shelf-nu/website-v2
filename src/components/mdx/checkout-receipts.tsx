@@ -109,7 +109,7 @@ export function PickTemplateScene() {
                 <div className="mt-1 rounded-md border border-border py-1 text-sm text-foreground shadow-sm">
                     <p className="px-3 py-1.5">Checklist</p>
                     <p className="bg-muted px-3 py-1.5 font-medium">Check-out receipt</p>
-                    <p className="px-3 py-1.5">Client quote</p>
+                    <p className="px-3 py-1.5">Client price list</p>
                 </div>
                 <span className="mt-4 block rounded-md bg-orange-700 px-3 py-2 text-center text-sm font-semibold text-white">Download PDF</span>
             </div>
