@@ -4,10 +4,7 @@ import { RelatedContent } from "./shared/related-content";
 
 import { Container } from "@/components/ui/container";
 import { CTA } from "@/components/sections/cta";
-import { ApprovalQueue } from "@/components/mdx/approval-queue";
-import { ReminderTrail } from "@/components/mdx/late-returns";
-
-const heroScenes = { "approval-queue": <ApprovalQueue />, "reminder-trail": <ReminderTrail /> };
+import { heroScenes } from "./shared/hero-scenes";
 
 interface LayoutProps {
     frontmatter: Frontmatter;

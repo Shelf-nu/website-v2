@@ -139,6 +139,7 @@
 - The first authenticator needs a 6-digit code emailed to the account address (10 minutes). Adding another, removing one and **Generate new codes** need a current authenticator code.
 - Ten single-use backup codes, shown once. **Using one turns 2FA off**: it removes all authenticators and codes and ends all sessions. It is not a second factor.
 - Five wrong codes on the web lock code entry for 15 minutes (`MAX_FAILED_CODE_ATTEMPTS`, `CODE_LOCK_MINUTES`). The phone app checks codes with Supabase directly, so this lock does not cover it.
+- **The reminder after sign-in** (verified 2026-12-31 against shelf.nu main @a69b8f7, shelf.nu#3643, `setup-prompt.server.ts`): web only, for people without an authenticator who do not use SSO. **Set up two-factor** asks again after one day if unfinished, **Not now** hides it for 7 days (`MFA_PROMPT_SNOOZE_DAYS`; the PR text says 30, the code says 7), **Don't ask again** is offered once the person has answered before. Skipping the onboarding step counts as **Not now**. It is a reminder, not a requirement: a workspace still cannot require 2FA.
 - Companion asks for the code after the password; setup and backup codes stay on the web. An app without the OTA is refused: "Update the Shelf app to sign in with two-factor authentication."
 - ❌ **Not available:** requiring 2FA for a whole workspace, passkeys, SMS codes. Never say an admin can enforce it.
 - **Changing the account email needs two codes**, one sent to the new address and one to the current address (`change-email.tsx`); the old address gets a notice.

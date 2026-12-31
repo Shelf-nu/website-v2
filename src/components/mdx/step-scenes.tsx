@@ -1,4 +1,4 @@
-import { Camera, Check, Laptop, QrCode, UserRound } from "lucide-react";
+import { Camera, Check, Laptop, Mic, QrCode, UserRound } from "lucide-react";
 
 /**
  * Small drawn app moments for the steps on solution pages. They use the app's
@@ -16,7 +16,7 @@ function Frame({ children }: { children: React.ReactNode }) {
 }
 
 function Item({ name, detail }: { name: string; detail: string }) {
-    const Icon = /laptop|macbook/i.test(name) ? Laptop : Camera;
+    const Icon = /laptop|macbook/i.test(name) ? Laptop : /recorder|microphone/i.test(name) ? Mic : Camera;
     return (
         <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground/70">
