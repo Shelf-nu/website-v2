@@ -21,6 +21,7 @@ import { TryShelf } from "@/components/mdx/try-shelf";
 import { StepRow, Step, CardGrid, StoryCard, RuleCard, PickShelf } from "@/components/mdx/solution-blocks";
 import { MoreTimeScene, NeededNextScene, OverdueListScene } from "@/components/mdx/late-returns";
 import { ReceiptScene, ScanOutScene, ScanRuleScene, WrongItemScene } from "@/components/mdx/partial-returns";
+import { PickTemplateScene, PullListScene, ReturnTotalsScene } from "@/components/mdx/checkout-receipts";
 import { RoomSetups } from "@/components/mdx/room-setups";
 import { ApproveScene, HolderScene, LabelScene, RequestScene, ReturnScene, SceneNote, ScanScene } from "@/components/mdx/step-scenes";
 import { DownloadLink } from "@/components/analytics/download-link";
@@ -186,6 +187,9 @@ const components = {
     ScanOutScene,
     ScanRuleScene,
     WrongItemScene,
+    PickTemplateScene,
+    PullListScene,
+    ReturnTotalsScene,
     RoomSetups,
     ScanScene,
     LabelScene,
