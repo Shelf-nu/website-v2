@@ -162,9 +162,9 @@ const DOES_NOT_HAPPEN_BY_ITSELF_RULES = [
   // PRODUCT-FACTS.md "Workspaces, locations and check-out".
   { re: /(reservation|booking) (begins|starts), custody transfers/i,
     why: "Nothing is checked out when the start time passes; someone checks the booking out (modules/booking/worker.server.ts has no check-out job)." },
-  { re: /see across all workspaces|cross-workspace visibility|central(ized)? oversight|\b(administrators?|admins?|management) (retains?|maintains?|keeps?) [^.\n]{0,40}(visibility|oversight|full picture)/i,
+  { re: /see across all workspaces|cross-workspace visibility|central(ized)? oversight|unified view across all teams|with workspace filtering|\b(administrators?|admins?|management|organization) (retains?|maintains?|keeps?) ((organi[sz]ation(al|-wide|-level)?|institution-wide|cross-department) (visibility|oversight)|(visibility|oversight) across (all|the|every)\b)/i,
     why: "Each workspace is separate and there is no combined view; people who work in several switch between them with one account." },
-  { re: /location,? and availability update automatically|QR scan(s|ning)? updates? (its |the )?locations? (instantly|automatically)|location can update automatically/i,
+  { re: /location,? and availability update automatically|QR scan(s|ning)? updates? (its |the )?locations? (instantly|automatically)|location can update automatically|updates? an asset's last known location/i,
     why: "A scan records where it happened; the asset's location changes only when someone updates it (Update location)." },
 ];
 
