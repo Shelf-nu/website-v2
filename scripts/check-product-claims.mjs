@@ -157,6 +157,19 @@ const OVERDUE_REMINDER_RULES = [
 
 INFRA_RULES.push(...OVERDUE_REMINDER_RULES);
 
+const DOES_NOT_HAPPEN_BY_ITSELF_RULES = [
+  // Added 2027-01-01 (pr-kb-analyzer run, shelf.nu main @a69b8f7). See
+  // PRODUCT-FACTS.md "Workspaces, locations and check-out".
+  { re: /(reservation|booking) (begins|starts), custody transfers/i,
+    why: "Nothing is checked out when the start time passes; someone checks the booking out (modules/booking/worker.server.ts has no check-out job)." },
+  { re: /see across all workspaces|cross-workspace visibility|central(ized)? oversight|\b(administrators?|admins?|management) (retains?|maintains?|keeps?) [^.\n]{0,40}(visibility|oversight|full picture)/i,
+    why: "Each workspace is separate and there is no combined view; people who work in several switch between them with one account." },
+  { re: /location,? and availability update automatically|QR scan(s|ning)? updates? (its |the )?locations? (instantly|automatically)|location can update automatically/i,
+    why: "A scan records where it happened; the asset's location changes only when someone updates it (Update location)." },
+];
+
+INFRA_RULES.push(...DOES_NOT_HAPPEN_BY_ITSELF_RULES);
+
 // NOTE: PRICE_RULES deliberately do NOT run over `content`. Blog posts and
 // comparison pages legitimately quote competitor pricing ("Reftab Business
 // $125/mo") and equipment budget ranges ("$1,200 - $1,800/yr") — those are

@@ -11,7 +11,7 @@ personas:
   - "education"
 canonicalUrl: "/solutions/multi-location-asset-tracking"
 date: "2026-03-12"
-updated: "2026-11-28"
+updated: "2027-01-01"
 seo:
   title: "Multi-Location Asset Tracking Software — Track Equipment Across Sites"
   description: "Track equipment across offices, warehouses, campuses, and job sites from one dashboard. QR scanning, location transfers, and custody tracking. Free to start, open source."
@@ -87,9 +87,9 @@ See: [Location Tracking](/features/location-tracking)
 
 ### Cross-Site Transfers via QR Scan
 
-When equipment moves between locations, a QR scan at the destination updates the asset record automatically. The transfer is timestamped, attributed to the person who scanned, and logged in the asset's activity history.
+When equipment moves between locations, the receiving site sets the scanner to **Update location**, scans what arrived and picks the site. The transfer is timestamped, attributed to the person who scanned, and logged in the asset's activity history.
 
-No forms, no emails, no manual spreadsheet updates. The receiving site scans the item and the system reflects reality.
+No forms, no emails, no manual spreadsheet updates.
 
 ---
 
@@ -119,7 +119,7 @@ See: [Bookings](/features/bookings)
 
 ### Workspaces for Organizational Separation
 
-For larger organizations where departments operate independently — IT, facilities, media, education — Shelf [workspaces](/features/workspaces) provide fully separated inventories. Each workspace has its own assets, users, locations, and settings. Administrators retain visibility across the entire organization without departments seeing each other's equipment.
+For larger organizations where departments operate independently — IT, facilities, media, education — Shelf [workspaces](/features/workspaces) provide fully separated inventories. Each workspace has its own assets, users, locations, and settings. Departments don't see each other's equipment, and administrators of several workspaces switch between them with one account. To see every site in one list, keep the sites as locations in one workspace.
 
 This is different from shared-folder approaches where everyone sees everything and access control becomes the bottleneck.
 
@@ -140,10 +140,10 @@ See: [Mobile Auditing](/solutions/mobile-asset-auditing)
 ## Key Features for Multi-Location Teams
 
 - **Hierarchical locations**: Up to 12 levels of nesting (region → building → room → shelf)
-- **QR-based transfers**: Scan at the new location to update the record instantly
+- **QR-based transfers**: Scan what arrived and pick the new location, one item or a whole batch
 - **Cross-site visibility**: One dashboard for all locations, with filters by site, category, and status
 - **Location-aware bookings**: Reserve equipment at specific sites with conflict prevention
-- **Workspaces**: Departmental separation with organization-wide admin visibility
+- **Workspaces**: Departmental separation, with one account for people who work in several
 - **Mobile auditing**: Scan-based inventory verification at any site
 - **Custom fields**: Track location-specific data (site manager, access hours, storage conditions)
 - **CSV import/export**: Bulk-load assets with location assignments from existing records
@@ -189,11 +189,11 @@ See: [Mobile Auditing](/solutions/mobile-asset-auditing)
 
 ### Can different locations have different administrators?
 
-Yes. Give each site its own [workspace](/features/workspaces) and it gets its own Administrators and Managers: a Manager runs that site's bookings, custody and audits without being able to change its settings, and adds or edits assets only if the workspace owner allows it, while the organization's administrators keep visibility across every site. Roles apply per workspace, not per location inside one workspace.
+Yes. Give each site its own [workspace](/features/workspaces) and it gets its own Administrators and Managers: a Manager runs that site's bookings, custody and audits without being able to change its settings, and adds or edits assets only if the workspace owner allows it, while an administrator you add to every site's workspace switches between them with one account. Roles apply per workspace, not per location inside one workspace.
 
 ### How do I transfer equipment between locations?
 
-Scan the asset's QR code at the new location. Shelf updates the location record automatically, with a timestamped log of the transfer and who performed it. No forms or approvals required unless you configure them.
+Set the scanner to **Update location**, scan the asset's QR code and pick the new location. Shelf logs the transfer with the time and who made it.
 
 ### Can I see all equipment across all locations in one view?
 
