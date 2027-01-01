@@ -233,7 +233,7 @@ const CORRECTED_CLAIMS = [
     why: "A check-out before the start is judged from now with or without Adjust Date, so a reservation in between refuses both (shelf.nu#3562)." },
   // Added 2026-12-29 (pr-kb-analyzer run, shelf.nu main @c900aeb).
   { re: /scan still registers the asset as Found|marks the pool as Found and reads/i,
-    unless: /audits\*{0,2} list|audit completion report/i,
+    unless: /(audits\*{0,2} list|audit completion report|\bphone\b|companion)[^.\n]{0,120}(scan still registers the asset as Found|marks the pool as Found and reads)|(scan still registers the asset as Found|marks the pool as Found and reads)[^.\n]{0,120}(audits\*{0,2} list|audit completion report)/i,
     why: "A pool scanned without a count reads Not counted, and one counted below the expected number Counted short; neither is Found on the overview or the receipt (shelf.nu#3566)." },
   { re: /kits can exist in three states/i,
     why: "On the web an available kit with an out-of-service asset reads Out of service (shelf.nu#3536)." },
