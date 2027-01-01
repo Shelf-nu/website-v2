@@ -23,6 +23,8 @@ If your organization requires a security review before adopting Shelf, the secti
 - **Single sign-on (SAML 2.0)** — identity-provider agnostic, with **Shibboleth**, **Microsoft Entra ID**, **Okta**, and **Google Workspace** supported as documented providers
 - **Group-to-role mapping** — Shelf roles (Administrator, Manager, Self service, Base) are driven by the groups your identity provider already maintains. Each role accepts one or more groups, matching is case-insensitive, and LDAP distinguished names are handled correctly. Where a user's groups map to more than one role, the higher role wins.
 - **Account creation on first sign-in** — people in a mapped group get an account the first time they sign in with SSO
+- **Two-factor authentication** — people who sign in with a password or an emailed code can add a second step with an authenticator app, on every plan. It is optional per person, comes with single-use backup codes, and five wrong codes pause code entry on the web for 15 minutes. People who sign in with SSO use the second step of their identity provider. See [how it works](/knowledge-base/two-factor-authentication).
+- **Confirmed email changes** — moving an account to a new email address needs a code from both the new and the current address
 - Role-based access control and organization-level permission management
 - User access managed through your identity provider
 

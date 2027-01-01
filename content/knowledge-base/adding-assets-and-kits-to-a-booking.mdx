@@ -3,7 +3,7 @@ title: "Adding Assets and Kits to a Booking"
 description: "This guide explains how to add equipment to a booking in Shelf, covering the process for adding both individual assets and pre-configured kits to time-based check-outs."
 category: "Bookings & Custody"
 date: "2024-06-01"
-updated: "2026-12-23"
+updated: "2026-12-30"
 layout: "knowledge-base"
 ---
 
@@ -76,6 +76,8 @@ If you or other users have configured one or more kits you'll be able to utilize
 If your workspace groups identical gear under [Asset Models](/glossary/asset-models), you can reserve a number of units of a model instead of picking units by name. Open **Manage assets** (or **Manage kits**) on the booking and switch to the **Models** tab.
 
 Each model is a row, like on the **Assets** tab, with its image, its name and its default category. A badge says how many units you can still reserve for the booking's dates, for example "3 of 5 available", or "2 more available" once the booking holds some.
+
+**A unit can be available and still not be back.** The count goes by dates, so a unit that is late from an earlier booking still counts for yours. When that happens, the row adds a badge such as "1 not returned yet". It turns amber when your reservation needs the late unit back before it starts. Hover it to see which booking has the unit, if your role lets you see everyone's bookings. It is a warning and does not stop you from reserving.
 
 1. Find the model with **Search models**
 2. Enter how many units you need and click **Add**

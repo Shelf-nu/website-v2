@@ -3,7 +3,7 @@ title: "Getting Started with Shelf Companion for iPhone"
 description: "Download, sign in, and start scanning with the free Shelf Companion app on iPhone, iPad and Android. Covers QR scanning, kits, audits, custody, bookings, the booking calendar, push notifications, and multi-workspace switching."
 category: "Getting Started"
 date: "2026-05-25"
-updated: "2026-12-24"
+updated: "2026-12-30"
 layout: "knowledge-base"
 seo:
   title: "Getting Started with Shelf Companion for iPhone — Quick Guide"
@@ -40,6 +40,8 @@ The app is published by **Shelf Asset Management, Inc.**, in the Productivity / 
 Open the app and tap **Sign in**. Use the same email and password you use at [app.shelf.nu](https://app.shelf.nu) — same workspace, same data, same permissions.
 
 If your team uses SSO, tap **Sign in** and the app opens your organization's SSO flow in a secure in-app browser — the same login screen you use on the web. Your identity provider handles the password, one-time code, and any multi-factor step, then returns you to the app signed in. This works on iPhone, iPad and Android. If you have not configured SSO yet, see [User roles and their permissions](/knowledge-base/user-roles-and-their-permissions) and the [SSO setup guide](/knowledge-base/sso-with-google-workspace).
+
+**If you use two-factor authentication**, the app asks for the 6-digit code from your authenticator app right after your password. This needs version 1.8.0 with the update of 29 December 2026: open the app, close it and open it again to take it. An older version answers *Update the Shelf app to sign in with two-factor authentication.* You [turn two-factor on](/knowledge-base/two-factor-authentication) on the web; **Settings → Two-factor authentication** opens that page.
 
 **Password sign-in on an SSO domain is refused.** If your email address is on a domain where your organization has switched on SSO, a password sign-in is turned away in the app as it is on the web: *"This email address signs in with single sign-on. Please use Login with SSO."* Sign in with SSO instead. The check runs on the server, so every app version follows it.
 
@@ -200,6 +202,8 @@ A kit added from the phone also keeps its grouping on the web booking page. Befo
 Reserved units that have no physical unit behind them yet are counted on the bookings list too. A row reads "0 assets · 5 reserved" rather than a bare "0 assets", so a booking built entirely from model reservations never looks empty. Those units are genuinely held and unavailable to anyone else.
 
 **Who made it, and what it is tagged with.** The booking detail names the person who created the booking on a **Created by** row, and shows the booking's [tags](/knowledge-base/what-is-a-tag-in-shelf-and-what-can-they-be-used-for) as chips in their workspace colours. The custodian and the creator are often different people, so both are worth reading before you act on someone else's booking.
+
+**A description can hold 5,000 characters.** Since the update of 29 December 2026 the description field on **New booking** and when you edit a booking shows a character count. If you type more, the booking is not saved and your text stays in the field, so you can shorten it.
 
 **A long description opens in full.** Since the update of 15 October 2026 a booking description longer than three lines ends in **Show more**; tap it to read the rest, and **Show less** to fold it back. Before that the text was cut off with no way to read the rest on the phone.
 

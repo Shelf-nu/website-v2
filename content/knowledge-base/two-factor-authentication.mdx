@@ -1,0 +1,95 @@
+---
+title: "Two-Factor Authentication: Add a Second Step to Your Sign-In"
+description: "Turn on two-factor authentication for your Shelf account with an authenticator app, save your backup codes, sign in on the web and on the phone, and get back in when you lose your phone."
+category: "Getting Started"
+date: "2026-12-30"
+updated: "2026-12-31"
+layout: "knowledge-base"
+keywords:
+  - "two-factor authentication"
+  - "2FA"
+  - "authenticator app"
+  - "backup codes"
+  - "multi-factor authentication"
+---
+
+With two-factor authentication on, signing in to Shelf takes two things: your usual first step (your password or an emailed one-time code) and a 6-digit code from an authenticator app on your phone. Someone who guesses or steals your password still cannot get in.
+
+It is optional, it is part of every plan including the free one, and each person turns it on for their own account. It works with any app that makes 6-digit codes, such as Google Authenticator, Microsoft Authenticator or 1Password.
+
+**You sign in with SSO?** Then this page is not for you. Your identity provider handles the second step, Shelf never asks for one, and you do not see the **Security** tab.
+
+## Turn it on
+
+You need your phone with an authenticator app, and access to the mailbox of your Shelf account.
+
+**If you use the Shelf Companion app, update it first.** You need version 1.8.0 with the update of 29 December 2026: install the latest version from the store, open the app, close it and open it again. An older version cannot ask for the code, so you could not sign in there.
+
+1. In the web app, click your name at the bottom of the sidebar, then **Account settings**
+2. Open the **Security** tab and click **Set up authenticator app**
+3. Click **Email me a code** and type the 6-digit code from the email into **Email code**. It works for 10 minutes
+4. Give the authenticator a **Name**, such as Phone, and click **Continue**
+5. Scan the QR code with your authenticator app. If you cannot scan it, type in the key shown next to it
+6. Enter the 6-digit code the app shows and click **Verify**
+7. Save the ten backup codes with **Copy** or **Download**, tick **I have saved these codes** and click **Done**
+
+![The Security tab in Account Details, with the Email code field, the Email me a code button, the Name field, and the Continue and Cancel buttons](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/two-factor-setup.webp)
+
+New accounts are offered the same setup once, right after onboarding. **Skip for now** leaves it for later.
+
+### The reminder after you sign in
+
+If you have no authenticator yet, Shelf asks after you sign in on the web whether you want to add one.
+
+- **Set up two-factor** opens the **Security** tab. If you do not finish, Shelf asks again after a day
+- **Not now** hides the question for 7 days. So does **Skip for now** after onboarding
+- **Don't ask again** ends it for good. You see this choice once you have answered the question before, or skipped the setup after onboarding
+
+You can still turn it on later in the **Security** tab. People who sign in with SSO are not asked.
+
+## Keep your backup codes safe
+
+The ten backup codes are your way back in if you lose your phone. Shelf shows them once and cannot show them again, so put them in a password manager or print them.
+
+A backup code does more than let you in: it **turns two-factor authentication off**. It removes every authenticator and the remaining backup codes, and signs you out everywhere. You then sign in with your first step alone and set it up again.
+
+The **Security** tab shows how many codes are left. **Generate new codes** gives you a fresh set of ten and cancels the old ones. It asks for a code from your authenticator app.
+
+## Sign in with it
+
+**On the web**, sign in as usual. Shelf then asks for the 6-digit code from your authenticator app. Enter it and click **Verify**.
+
+**On the phone**, the [Shelf Companion](/knowledge-base/shelf-ios-companion-getting-started) app asks for the code right after your password. Setting two-factor up and using a backup code are done on the web; the app has links to both.
+
+Five wrong codes on the web pause code entry for 15 minutes. The page says when you can try again.
+
+## Add or remove an authenticator
+
+You can have more than one, for example your phone and a tablet. Any of them works when you sign in.
+
+- **Add another authenticator** on the **Security** tab asks for a code from one you already have
+- **Remove**, next to an authenticator, asks for a code too. Removing the last one turns two-factor authentication off and deletes your backup codes
+
+Shelf emails you when an authenticator is added or removed, when new backup codes are made and when a backup code is used. If you get one of these and it was not you, reset your password right away and [contact support](/contact).
+
+## If you lose your phone
+
+1. Sign in on the web with your first step
+2. On the code page, click **Use a backup code instead** and enter one of your codes
+3. Sign in again, then set two-factor authentication up on your new phone
+
+No phone and no backup codes? [Contact support](/contact) from the email address of your account. Once we have confirmed the account is yours, we can reset two-factor authentication for you.
+
+## Good to know
+
+- **Resetting your password does not turn it off.** Shelf still asks for the code when you sign in with the new password.
+- **It is a personal choice.** A workspace cannot require it for all members today. If your organization needs a second step for everyone, [SSO](/features/sso) lets your identity provider enforce it.
+- **Text messages are not an option.** The code comes from an authenticator app.
+- **Self-hosting Shelf?** Your Supabase project needs TOTP switched on. The [Shelf documentation](https://docs.shelf.nu) has the settings.
+
+## Related Articles
+
+- [How to log in to the Shelf application](/knowledge-base/how-to-log-in-to-the-shelf-application)
+- [How to reset your password](/knowledge-base/how-to-reset-your-password-in-shelf)
+- [How to change your email address](/knowledge-base/how-to-change-your-email-address)
+- [Getting started with Shelf Companion](/knowledge-base/shelf-ios-companion-getting-started)

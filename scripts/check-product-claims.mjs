@@ -166,6 +166,13 @@ INFRA_RULES.push(...OVERDUE_REMINDER_RULES);
 // Corrected claims (website PR from the pr-kb-analyzer run of 2026-11-08,
 // verified against shelf.nu main @197f3b4). See PRODUCT-FACTS.md "Reports".
 const CORRECTED_CLAIMS = [
+  // Added 2026-12-30 (pr-kb-analyzer run, shelf.nu main @0e5e189).
+  { re: /verification (e-?mail|code) to your new (e-?mail )?address\b/i,
+    unless: /current (e-?mail )?address/i,
+    why: "Changing the account email needs a code from the new AND the current address (shelf.nu#3608)." },
+  { re: /(admins?|administrators?|owners?|workspaces?) can (require|enforce) (2fa|two-factor)|shelf (has no|does not (have|support|offer)) (2fa|two-factor)/i,
+    unless: /\b(no|neither) (admins?|administrators?|owners?|workspaces?) can (require|enforce)|does not (have|support|offer) (2fa|two-factor)( authentication)? (enforcement|requirements?)\b/i,
+    why: "Two-factor is available to every non-SSO user, per person; a workspace cannot require it (shelf.nu#3608)." },
   { re: /Select all (?:X|XX|N|\d+) (?:audits|assets|kits|bookings|items)\b/i,
     why: "The bulk-selection link reads 'Select all N entries', whatever the list holds, and sits beside the selected count; there is no banner (components/list/list-title.tsx, corrected 2026-12-28)." },
   { re: /(\*\*)?Release custody(\*\*)? and (\*\*)?Update asset model(\*\*)? warn only/i,
