@@ -3,7 +3,7 @@ title: "How to Choose a Tracking Method"
 description: "One of it, a fleet of it, or a bin of it? A four-question guide to picking individual assets, Asset Models, or quantity tracking for each item type."
 category: "Assets"
 date: "2026-07-03"
-updated: "2026-11-04"
+updated: "2026-12-31"
 layout: "knowledge-base"
 seo:
   title: "Individual Assets, Asset Models, or Quantity Tracking?"
@@ -58,7 +58,7 @@ Answer up to four questions for any item you are about to add, and you land on t
 | Consumables | Not suited | Not suited | One-way mode built for it |
 | History | Full history for that item | Full history and audit trail per unit | History and consumption log per pool |
 | Locations | The item sits at one location | Each unit sits at one location | The count can be split across locations |
-| Change later | Can join an Asset Model anytime | Can leave or switch models anytime | Fixed as quantity at creation |
+| Change later | Can join an Asset Model anytime | Can leave or switch models anytime | The record stays a count, but single units can become individual assets |
 
 All three methods work with [bookings](/features/bookings). Bookings are part of the Team plan; that includes reserving by model and reserving quantities.
 
@@ -92,18 +92,20 @@ The full feature tour is on [Consumables Tracking](/features/consumables-trackin
 
 <Callout type="info" title="One choice is permanent">
 
-You choose individual or quantity tracking when creating an item; that choice cannot be switched later, so decide per item type up front. Grouping under an Asset Model is the flexible part: individually tracked items can join, leave, or switch models at any time, one at a time on the asset's edit form or in bulk from the asset index **Actions** menu. Picked quantity and need a label on every unit after all? The steps are right below. The asset's edit form links here too, from **Picked the wrong one?** next to *"Tracking method cannot be changed after creation."*
+You choose individual or quantity tracking when creating an item; that choice cannot be switched later, so decide per item type up front. Grouping under an Asset Model is the flexible part: individually tracked items can join, leave, or switch models at any time, one at a time on the asset's edit form or in bulk from the asset index **Actions** menu. Picked quantity and need a label on some or all units after all? You can take units out of the stock and make each one its own asset. The steps are right below. The asset's edit form links here too, from **Picked the wrong one?** next to *"Tracking method cannot be changed after creation."*
 
 </Callout>
 
 ### Already created it as a quantity asset?
 
-There is no switch, but the fix is four steps. Say you set up "8 c-stands" as one quantity-tracked record and now want a QR label on every stand. Extra labels or barcodes on the pool will not do it: every code on a quantity-tracked record opens the same pool and the same count. You need one record per stand.
+The record itself stays a count, but you can turn its units into individual assets. Say you set up "8 c-stands" as one quantity-tracked record and now want a QR label on every stand. Extra labels or barcodes on the pool will not do it: every code on a quantity-tracked record opens the same pool and the same count. You need one record per stand.
 
-1. **Settings → Asset models → New**: create a model, for example "C-stand".
-2. **Assets → New asset → Bulk create from model**: pick the model, set the name template to `C-stand {i}` and the count to 8. Each unit gets its own QR code. A batch can hold up to 100 units.
+1. **Settings → Asset models → New**: create a model, for example "C-stand". You can skip this, but it lets you book "any 3 C-stands" later (bookings are on the Team plan).
+2. Open the stock record and choose **Actions → Create assets from stock**. Set **Number of assets** to 8, check the name and pick the model. Each unit gets its own QR code and copies the category, tags, value, custom fields and image, and the stock goes down by 8. One batch holds up to 25 units.
 3. On the assets list, select the new units and use **Actions → Download QR Codes** to print one label per unit.
-4. Delete the old quantity-tracked record once nothing is out on it. Its history goes with it, so do this before the pool has bookings you want to keep.
+4. Keep the stock record if you will add units to it again. Otherwise delete it once nothing is out on it. Its history goes with it, so keep it if it has bookings you want to look back at.
+
+Only free units can be taken: those in custody, in a kit or reserved by a booking have to come back first. You do not have to convert everything. Keeping 20 radios as stock and giving one its own record when it goes into service works the same way. See [Turning Stock Into Individual Assets](/knowledge-base/quantity-tracked-assets-and-consumables#turning-stock-into-individual-assets) for each field.
 
 From here on, a booking can reserve "3x C-stand" and you scan whichever three you grab at pickup.
 

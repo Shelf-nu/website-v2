@@ -3,7 +3,7 @@ title: "Quantity-Tracked Assets and Consumables"
 description: "Track fungible items by count instead of one record per unit — cables, gloves, supplies, and consumables. Set a quantity, a unit of measure, low-stock alerts, and how stock is consumed."
 category: "Assets"
 date: "2026-06-30"
-updated: "2026-12-28"
+updated: "2027-01-02"
 layout: "knowledge-base"
 seo:
   keywords:
@@ -90,6 +90,8 @@ On a **used-up (one-way)** asset the same row reads **Mark as consumed**, becaus
 
 Whatever you record as used up is **permanently removed from the asset's total quantity** and cannot be restored. Anything left over goes back into the available pool, so a crew that took 40 pairs of gloves and used 10 can hand the other 30 back in one action rather than writing off all 40.
 
+![Mark as consumed dialog: Units to release is 40 rolls, 10 of them used up, and the line below says 10 of 40 rolls will be removed from stock permanently and the remaining 30 go back to the available pool](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/mark-as-consumed-dialog.webp)
+
 If that person's units came from more than one location, the dialog asks the same two questions **per location**, one block each with the maximum that location's hold allows, and the used-up units come off the location they were taken from. See [Which location the units come from](#which-location-the-units-come-from).
 
 The asset's **Activity** tab records the outcome in the same words, for example *"ended Sarah's hold on 40 unit(s): 10 consumed and 30 returned to stock"*, and a consume that takes available stock to or below the min quantity triggers the usual [low-stock alert](#low-stock-alerts).
@@ -140,6 +142,27 @@ Placements say where the units are. For a pool kept at **two or more locations**
 **On the phone.** Since its update of 8 October 2026, the [Shelf Companion](/mobile-app) app asks too. On a pool kept at two or more locations, the **Assign** sheet shows a **From location** list, one row per location with what sits there and what is already committed, for example *4 pcs · 1 in custody*, plus **Unplaced** when the pool has unplaced units. It starts on the location with the most units left, and the quantity is capped at what the picked row has. Each holder's row says where their units came from, for example *1 from Camera Room · 1 from Studio*. The release sheet says where the units go back to, *Goes back to Studio, where the units came from.*, and when one person's units came from two or more places it lets you pick which to release. Booking check-out on the phone asks **Where do the units come from?**, the same question the web asks.
 
 Two phone paths still record no location: assigning custody to a batch from the app's **Scan** tab, and an app that has not taken the update yet. Neither is refused; the hold reads *location not recorded* on the web.
+
+### Turning Stock Into Individual Assets
+
+Many teams keep identical gear as one stock record until a unit goes into service, and then that unit needs its own label and history. **Create assets from stock** does this in one step on the web: it makes the new assets and lowers the stock by the same number.
+
+1. Open the quantity-tracked asset and choose **Actions → Create assets from stock**
+2. If the units sit in more than one place, pick a **From location**
+3. Enter the **Number of assets**, up to 25 at a time
+4. Check the **Name**. When you make several, each name gets a number after it, counting up from **Start at**, so a second batch can carry on at 26
+5. Pick an **Asset model (optional)** if the units belong to a [model](/glossary/asset-models)
+6. Click **Create assets**
+
+![Create assets from stock dialog for a pool of 24 walkie-talkies: From location reads Warehouse · 16 pcs, Number of assets is 4, up to 16 at a time from Warehouse, and each name gets a number from 1 to 4](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/create-assets-from-stock-dialog.webp)
+
+**What each new asset gets.** It is individually tracked and has its own QR code. It copies the description, category, tags, value, custom fields, main image and booking availability of the stock record, and it is placed at the location the unit came from. An unplaced unit starts without a location. Barcodes, kit membership, reminders and notes are not copied, so add a serial number or an existing barcode yourself.
+
+**Which units you can take.** Only free ones. Units in custody, in a kit or reserved by a booking stay in the stock, future bookings included. If bookings plan to take units from the location you picked, the dialog warns you first and still lets you continue.
+
+**It cannot be undone.** To put a unit back, delete the new asset and add one unit with **Adjust quantity**. The **Activity** tab of the stock record links to every asset made from it, and each new asset links back.
+
+Owners and Administrators can do this, on every plan. Managers can when the workspace owner lets them [add and edit assets](/knowledge-base/user-roles-and-their-permissions#letting-managers-add-and-edit-assets-and-kits). It is not in the Shelf Companion app.
 
 ### When Locations Hold More Than You Own
 
@@ -308,7 +331,7 @@ Quick adjustments are not the only thing recorded. Changing the quantity on the 
 
 ## Counting a pool in an audit
 
-An [audit](/knowledge-base/run-your-first-audit) treats a quantity-tracked asset as a pool, not a single item. Scanning its label on the web scan page opens **How many did you find?** with the units the audit expects prefilled: the units placed at the audited location, held in the audited kit or held by the audited person. An audit of selected assets, or a pool with none of its units in that scope, expects the whole pool. Enter the count or click **All here**, and the row reads **8 of 14 pcs** (a surplus reads **16 of 14 pcs (+2)**). A pool that was not on the audit's list has no expected number: the field starts blank and there is no **All here** button, so type the count. Scan again or click **Edit count** to correct it. The audit's statistics and the receipt gain a **Units counted** line. The Shelf Companion app asks for the count too from version 1.8.0, in its **Count units** sheet; a scan from an older app version marks the pool as Found and reads **Not counted**. See [Counting quantity-tracked stock](/knowledge-base/run-your-first-audit#counting-quantity-tracked-stock).
+An [audit](/knowledge-base/run-your-first-audit) treats a quantity-tracked asset as a pool, not a single item. Scanning its label on the web scan page opens **How many did you find?** with the units the audit expects prefilled: the units placed at the audited location, held in the audited kit or held by the audited person. An audit of selected assets, or a pool with none of its units in that scope, expects the whole pool. Enter the count or click **All here**, and the row reads **8 of 14 pcs** (a surplus reads **16 of 14 pcs (+2)**). A pool that was not on the audit's list has no expected number: the field starts blank and there is no **All here** button, so type the count. Scan again or click **Edit count** to correct it. A pool counted below the expected number is reported as **Counted short**, not as Found, on the audit's overview, the receipt and the completion email, with a units line such as *Units: 8 of 14 found, 6 short.* The Shelf Companion app asks for the count too from version 1.8.0, in its **Count units** sheet; its own figures still count a short pool as found. A scan from an older app version records no count, and the pool reads **Not counted**. See [Counting quantity-tracked stock](/knowledge-base/run-your-first-audit#counting-quantity-tracked-stock).
 
 ---
 
@@ -341,7 +364,7 @@ You can group individually tracked assets under an **[Asset Model](/glossary/ass
 
 For the full decision framework, including when a fleet of identical units belongs under an Asset Model, see [How to Choose a Tracking Method](/knowledge-base/how-to-choose-a-tracking-method).
 
-> **Need per-unit history on a pooled item?** Printing several QR labels for one quantity-tracked asset still points every label at the same pool — they all show and adjust the same count. If you need independent history per unit, track those items individually instead. Already created the pool? See [how to move from a pool to units](/knowledge-base/how-to-choose-a-tracking-method#already-created-it-as-a-quantity-asset).
+> **Need per-unit history on a pooled item?** Printing several QR labels for one quantity-tracked asset still points every label at the same pool — they all show and adjust the same count. If you need independent history per unit, track those items individually instead. Already created the pool? [Create assets from its stock](#turning-stock-into-individual-assets), or see [how to move a whole pool to units](/knowledge-base/how-to-choose-a-tracking-method#already-created-it-as-a-quantity-asset).
 
 ---
 

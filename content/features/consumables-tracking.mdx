@@ -12,7 +12,7 @@ personas:
   - "field"
 canonicalUrl: "/features/consumables-tracking"
 date: "2026-06-30"
-updated: "2026-11-19"
+updated: "2026-12-31"
 seo:
   title: "Consumables Tracking Software — Track Supplies by Quantity"
   description: "Track consumables and supplies by quantity alongside your assets. Units of measure, min-quantity low-stock alerts, Used-up or Returnable consumption, and quantity-aware custody, bookings, and kits — open source, free to start."
@@ -114,7 +114,7 @@ You can filter and sort by all three, and **Total quantity**, **Unit of measure*
 
 Quick adjustments aren't the only thing tracked. Changing a count on the asset edit form, or changing the **min quantity** threshold itself, writes its own entry to the asset's **Activity** tab with the old and new value and who made the change, and the decrements a booking check-in or a consumable hand-out applies are logged the same way, with consumed and returned units recorded separately. However stock moved, it left a trail, so "who took 40 cables and when" has an answer without anyone keeping a side spreadsheet.
 
-And when it is time to check the shelf against the record, an [audit](/features/audits) counts a pool by units: on the web scan page, scanning its label asks **How many did you find?** with the expected number prefilled, and the row reads **8 of 14 pcs**, surplus or shortfall included. The Shelf Companion app asks for the count the same way from version 1.8.0.
+And when it is time to check the shelf against the record, an [audit](/features/audits) counts a pool by units: on the web scan page, scanning its label asks **How many did you find?** with the expected number prefilled, and the row reads **8 of 14 pcs**, surplus or shortfall included. A pool below its expected number is reported as **Counted short** rather than found, on the audit's overview, its PDF receipt and the completion email. The Shelf Companion app asks for the count the same way from version 1.8.0.
 
 ---
 
@@ -128,6 +128,16 @@ Quantity-tracked stock plugs into the rest of Shelf:
 ![Three booking timelines across three weeks. One camera booked across weeks one and two blocks a second overlapping booking. A pool of ten sandbags allows three separate seven-unit bookings in three different weeks, because never more than seven are needed at once. The same pool turns away an eight-unit booking in a week that already has a seven-unit booking, because only three units are free that week.](/images/features/consumables/booking-by-dates.svg)
 
 Bookings — and quantity in bookings — are available on **Team plans**.
+
+---
+
+## From stock to its own record
+
+Some gear starts as a number on a shelf and becomes something you want to follow. You buy 20 identical radios and count them as stock. When one goes to a crew, it needs its own label and history.
+
+**Create assets from stock** does that in one step. Choose how many units, name them, and Shelf makes an individually tracked asset for each one, with its own QR code and a copy of the category, tags, value, custom fields and image. The stock goes down by the same number, and the two records link to each other. Units that are in custody, in a kit or reserved by a booking are left alone.
+
+See [Turning Stock Into Individual Assets](/knowledge-base/quantity-tracked-assets-and-consumables#turning-stock-into-individual-assets).
 
 ---
 
