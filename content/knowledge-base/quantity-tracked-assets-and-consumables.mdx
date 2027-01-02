@@ -3,7 +3,7 @@ title: "Quantity-Tracked Assets and Consumables"
 description: "Track fungible items by count instead of one record per unit — cables, gloves, supplies, and consumables. Set a quantity, a unit of measure, low-stock alerts, and how stock is consumed."
 category: "Assets"
 date: "2026-06-30"
-updated: "2026-12-31"
+updated: "2027-01-02"
 layout: "knowledge-base"
 seo:
   keywords:
@@ -90,6 +90,8 @@ On a **used-up (one-way)** asset the same row reads **Mark as consumed**, becaus
 
 Whatever you record as used up is **permanently removed from the asset's total quantity** and cannot be restored. Anything left over goes back into the available pool, so a crew that took 40 pairs of gloves and used 10 can hand the other 30 back in one action rather than writing off all 40.
 
+![Mark as consumed dialog: Units to release is 40 rolls, 10 of them used up, and the line below says 10 of 40 rolls will be removed from stock permanently and the remaining 30 go back to the available pool](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/mark-as-consumed-dialog.webp)
+
 If that person's units came from more than one location, the dialog asks the same two questions **per location**, one block each with the maximum that location's hold allows, and the used-up units come off the location they were taken from. See [Which location the units come from](#which-location-the-units-come-from).
 
 The asset's **Activity** tab records the outcome in the same words, for example *"ended Sarah's hold on 40 unit(s): 10 consumed and 30 returned to stock"*, and a consume that takes available stock to or below the min quantity triggers the usual [low-stock alert](#low-stock-alerts).
@@ -152,7 +154,7 @@ Many teams keep identical gear as one stock record until a unit goes into servic
 5. Pick an **Asset model (optional)** if the units belong to a [model](/glossary/asset-models)
 6. Click **Create assets**
 
-{/* TODO: Screenshot needed: the Create assets from stock dialog on a pool kept at two locations (PR #3433) */}
+![Create assets from stock dialog for a pool of 24 walkie-talkies: From location reads Warehouse · 16 pcs, Number of assets is 4, up to 16 at a time from Warehouse, and each name gets a number from 1 to 4](https://qliecghuzfchfjwaisyx.supabase.co/storage/v1/object/public/website-images/knowledgebase/create-assets-from-stock-dialog.webp)
 
 **What each new asset gets.** It is individually tracked and has its own QR code. It copies the description, category, tags, value, custom fields, main image and booking availability of the stock record, and it is placed at the location the unit came from. An unplaced unit starts without a location. Barcodes, kit membership, reminders and notes are not copied, so add a serial number or an existing barcode yourself.
 
